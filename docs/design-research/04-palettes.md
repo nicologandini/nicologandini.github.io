@@ -84,13 +84,3 @@ Used on the `design/severance-terminal` branch. The Refinement Floor direction d
 | Outie home, green objects, red dress (Medium fig. 12) | `#11130a` · `#323825` · `#e4d8cb` · `#5b5c46` · `#a59b80` · `#56170d` |
 
 Reading of the data: the severed floor lives between **cold white** (`#d4dee7`–`#f1f5f6`), **sage to carpet green** (`#507056`–`#8ba795`) and **deep teal-navy** (`#0b2824`–`#172432`). Saturated colour is rare and small: **cyan/blue** (`#02cafb`, `#0362d0`) on objects, **orange/red** on people.
-
-## 5. Reference: joinember.it (code + k-means)
-
-| Role | Hex |
-|------|-----|
-| Terminal screen | `#0000AA` (renders `#0202aa` / `#010180` through the scanlines) |
-| Ink | `#FFFFFF`, muted `rgba(255,255,255,.62)`, faint `rgba(255,255,255,.12)` |
-| Glow tint | `rgba(200,220,255,.7)`, `rgba(160,190,255,.3)` |
-| Image veil | `rgba(0,0,170,.16)` |
-| Intro photo, sky to snow (k-means) | `#3e3f84` · `#3f5192` · `#dbdee4` · `#6c8196` · `#3d6ba4` · `#a1acb1` |
