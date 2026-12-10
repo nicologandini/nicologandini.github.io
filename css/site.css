@@ -97,7 +97,6 @@ a { color: inherit; }
 #record dl { display: grid; grid-template-columns: 8ch 1fr; margin: 0; }
 #record dd { margin: 0; }
 #record a { text-underline-offset: 0.2em; }
-#record .status-mock { color: var(--orange); }
 
 /* ── The monitor: bezel around the viewport ─────────────────── */
 
@@ -360,7 +359,6 @@ a { color: inherit; }
   text-transform: uppercase;
   color: var(--ink-dim);
 }
-.status-mock { color: var(--orange); text-shadow: 0 0 8px rgba(255, 106, 43, 0.45); }
 
 .mdr-bins {
   flex-shrink: 0;
