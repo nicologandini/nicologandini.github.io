@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nicolò Gandini · Personnel File</title>
+  <meta name="description" content="Nicolò Gandini: computer science and engineering student at Politecnico di Milano and KTH. Projects and experience.">
+  <meta name="theme-color" content="#04101c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/vt323-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/michroma-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- The emblem, drawn once: the welcome screen and the top-left link both use it.
+       An oval globe (rim, two latitude lines, two meridian ovals broken around the name). -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <mask id="emblem-band"><rect width="1000" height="604" fill="#fff"/><rect x="150" y="222" width="700" height="160" fill="#000"/></mask>
+    <symbol id="emblem" viewBox="0 0 1000 604">
+      <g fill="none" stroke="currentColor" style="stroke-width: var(--emblem-line, 9px)">
+        <ellipse cx="500" cy="302" rx="435" ry="222"/>
+        <path d="M169 158 H831 M169 446 H831"/>
+        <g mask="url(#emblem-band)"><ellipse cx="500" cy="302" rx="125" ry="222"/><ellipse cx="500" cy="302" rx="290" ry="222"/></g>
+      </g>
+      <text x="500" y="337" text-anchor="middle" font-family="Michroma, sans-serif" font-size="92" letter-spacing="8" fill="currentColor" stroke="currentColor" stroke-linejoin="round" style="stroke-width: var(--emblem-type, 9px)">GANDINI</text>
+    </symbol>
+  </svg>
+
+  <!-- The monitor: the browser window is an MDR screen in its own bezel. js/terminal.js runs it. -->
+  <div id="monitor" class="monitor" hidden>
+    <div id="crt" class="crt">
+      <header class="mdr-top">
+        <a class="wordmark" href="#/" aria-label="Nicolò Gandini, home"><svg viewBox="0 0 1000 604" aria-hidden="true"><use href="#emblem"/></svg></a>
+        <span class="mdr-path"><a id="up" class="btn" href="#/" hidden>[0] UP</a><span id="path">NICOLÒ GANDINI.MDR</span></span>
+        <span class="mdr-progress"><span id="pct" aria-live="polite">0% refined</span><span class="meter-bar" aria-hidden="true"><i></i></span></span>
+        <a id="help-btn" class="btn help-btn" href="#/help" aria-label="Help: why this design and how to use it">[?]</a>
+        <button type="button" id="hum" class="hum" aria-pressed="false" aria-label="Office hum sound">
+          <span class="hum-label">HUM</span><span class="hum-switch" aria-hidden="true"></span>
+        </button>
+      </header>
+      <main id="floor" class="floor" tabindex="-1">
+        <div id="field" class="mdr-field" aria-hidden="true"></div>
+        <div class="mdr-status">
+          <span id="coords" aria-hidden="true">0x000000 : 0x000000</span>
+          <span id="mock" class="status-mock"></span>
+          <span id="tip"></span>
+        </div>
+        <nav id="bins" class="mdr-bins" aria-label="Sections"></nav>
+      </main>
+      <footer class="crt-foot">
+        <a href="https://github.com/nicologandini" rel="me noopener" target="_blank">[ GITHUB ]</a>
+        <a href="https://www.linkedin.com/in/nicolo-gandini" rel="me noopener" target="_blank">[ LINKEDIN ]</a>
+      </footer>
+      <!-- Welcome: shown once per visit. A hand-drawn homage to the show's emblem, with the surname inside. -->
+      <div id="welcome" class="welcome" aria-hidden="true" hidden>
+        <svg class="welcome-mark" viewBox="0 0 1000 604"><use href="#emblem"/></svg>
+        <span class="meter-bar"><i style="--p: 100"></i></span>
+      </div>
+      <div class="dead-pixel" aria-hidden="true"></div>
+      <div class="power-on" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="bezel-plate" aria-hidden="true">GANDINI <span>·</span> MODEL 04</div>
+    <span class="power-led" aria-hidden="true"></span>
+  </div>
+
+  <!--
+    The record: the site's only copy of the content. Readable as-is without
+    JavaScript; with JavaScript the terminal reads it and this stays hidden.
+    MOCK CONTENT for design review: confirm every entry before publishing.
+  -->
+  <main id="record">
+    <header data-view="home">
+      <h1>Nicolò Gandini</h1>
+      <p class="status">N. Gandini / Computer science &amp; engineering / Stockholm – Milano</p>
+      <p class="status">Personnel file open. Please enjoy each file equally.</p>
+      <!-- Remove this line once every entry below is confirmed. -->
+      <p class="status status-mock">Record status: sample data, pending review.</p>
+      <aside class="now" aria-labelledby="now-title">
+        <h2 id="now-title">now refining</h2>
+        <p>MSc thesis, KTH Royal Institute of Technology</p>
+        <p data-progress="64">64% refined</p>
+        <p>Last shipped: Gobbo, a macOS menu bar app</p>
+      </aside>
+    </header>
+
+    <section id="projects" data-label="Projects" data-hint="7 files to refine">
+      <h2>Projects</h2>
+      <p>Seven files. Some numbers are scary. Refine them.</p>
+
+      <article data-key="gobbo">
+        <h3>Gobbo</h3>
+        <dl><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>Solo</dd><dt>Stack</dt><dd>Swift, WebKit</dd></dl>
+        <p>A small macOS menu bar app that reminds you to stretch, drink water and walk, without stealing focus. Ships as a DMG and updates itself.</p>
+        <p class="links"><a href="https://github.com/nicologandini/gobbo">Code</a> <a href="https://github.com/nicologandini/gobbo/releases/latest">Download</a></p>
+      </article>
+
+      <article data-key="smup">
+        <h3>Social MatchUP</h3>
+        <dl><dt>Year</dt><dd>2024</dd><dt>Role</dt><dd>Team</dd><dt>Stack</dt><dd>Unity, Meta Quest 3, LLM</dd></dl>
+        <p>A cooperative game that helps children with neurodevelopmental disorders practise communication and cooperation. AR and VR run in the same Quest 3 headset, with a language model embodied as a virtual assistant.</p>
+        <p class="links"><a href="https://github.com/nicologandini/AUI-SMUP-2024">Code</a></p>
+      </article>
+
+      <article data-key="shelfie">
+        <h3>My Shelfie</h3>
+        <dl><dt>Year</dt><dd>2023</dd><dt>Role</dt><dd>Team of 4</dd><dt>Stack</dt><dd>Java, JavaFX, RMI, sockets</dd></dl>
+        <p>The My Shelfie board game as a client-server application in MVC, playable over a local network. Custom algorithms score the cards in the shelf matrix.</p>
+        <p class="links"><a href="https://github.com/younesbam/IS23-AM16">Code</a></p>
+      </article>
+
+      <article data-key="stations">
+        <h3>Service Stations</h3>
+        <dl><dt>Year</dt><dd>2023</dd><dt>Role</dt><dd>Solo</dd><dt>Stack</dt><dd>C</dd></dl>
+        <p>Route planning along a highway of service stations: graph and tree structures plus Dijkstra, under strict time and memory limits, checked with GDB, AddressSanitizer and Valgrind over 100+ test inputs.</p>
+        <p class="links"><a href="https://github.com/nicologandini/API-project-service-stations">Code</a></p>
+      </article>
+
+      <article data-key="vhdl">
+        <h3>Memory Module</h3>
+        <dl><dt>Year</dt><dd>2023</dd><dt>Role</dt><dd>Solo</dd><dt>Stack</dt><dd>VHDL</dd></dl>
+        <p>A hardware module with pointer-like behaviour that reads from and writes to a memory, written in VHDL for the digital logic design course.</p>
+        <p class="links"><a href="https://github.com/nicologandini/vhdl-RL-project">Code</a></p>
+      </article>
+
+      <article data-key="forest">
+        <h3>Forest Classifier</h3>
+        <dl><dt>Year</dt><dd>2025</dd><dt>Role</dt><dd>Solo</dd><dt>Stack</dt><dd>Python, scikit-learn</dd></dl>
+        <p>A classifier trained on a labelled dataset and used to infer the labels of an unlabelled evaluation set.</p>
+        <p class="links"><a href="https://github.com/nicologandini/random-forest-classifier">Code</a></p>
+      </article>
+
+      <article data-key="nlp">
+        <h3>Subnet 13 NLP</h3>
+        <dl><dt>Year</dt><dd>2025</dd><dt>Role</dt><dd>Solo</dd><dt>Stack</dt><dd>Python, NLP</dd></dl>
+        <p>An NLP pipeline over a Reddit dataset collected on Bittensor subnet 13.</p>
+        <p class="links"><a href="https://github.com/nicologandini/nlp-on-bittensor-subnet-13">Code</a></p>
+      </article>
+    </section>
+
+    <section id="experience" data-label="Experience" data-hint="work, school, outside">
+      <h2>Experience</h2>
+
+      <section id="work">
+        <h3>Work</h3>
+        <article>
+          <h4>PLC Programmer, Automation Solution S.r.l.</h4>
+          <p class="meta">Busto Arsizio, Italy · Sep 2018 – Dec 2020</p>
+          <ul>
+            <li>Developed and deployed 20+ automation projects for automated warehouses, power plants and cooling systems, in Ladder and Structured Control Language.</li>
+            <li>Designed SCADA and HMI screens: fewer pages, and a clearer picture of the plant at work.</li>
+            <li>Ran the customer process from design to plant start-up, cutting launch time by 10%.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="school">
+        <h3>School</h3>
+        <article>
+          <h4>MSc Computer Science and Engineering, KTH Royal Institute of Technology</h4>
+          <p class="meta">Stockholm, Sweden · double degree · in progress</p>
+        </article>
+        <article>
+          <h4>MSc Computer Science and Engineering, Politecnico di Milano</h4>
+          <p class="meta">Milano, Italy · double degree · in progress</p>
+        </article>
+        <article>
+          <h4>BSc Engineering of Computing Systems, Politecnico di Milano</h4>
+          <p class="meta">Milano, Italy · Sep 2024</p>
+        </article>
+      </section>
+
+      <section id="outside">
+        <h3>Outside work</h3>
+        <article>
+          <h4>Tech Europe Stockholm, Agentic AI Hackathon</h4>
+          <p class="meta">Stockholm · Oct 2026</p>
+          <ul><li>Built Cacio e Pepe, a synthetic product-testing lab: simulated users stress-test a product before real customers do.</li></ul>
+        </article>
+        <article>
+          <h4>Member, Entrepreneurship Club Polimi</h4>
+          <p class="meta">Milano</p>
+        </article>
+        <article>
+          <h4>Volunteer, Fondazione Sun Leonardo</h4>
+          <p class="meta">Milano</p>
+          <ul><li>Helped students with schoolwork and ran the till for school supplies.</li></ul>
+        </article>
+      </section>
+    </section>
+
+    <section id="about" data-label="About" data-hint="outie facts">
+      <h2>About</h2>
+      <p>I study computer science and engineering between Politecnico di Milano and KTH in Stockholm. Before that I spent two years programming PLCs for warehouses, power plants and cooling systems, which taught me that software has to survive the real world.</p>
+      <p>I like algorithms, software design, and small tools that make a day better. Lately: AI agents, developer tooling, and the startup world.</p>
+      <section id="outie">
+        <h3>Outie facts</h3>
+        <ul>
+          <li>Moved from Milano to Stockholm for a double degree.</li>
+          <li>Wrote a menu bar app so my back would stop hurting.</li>
+          <li>Prefers a cold corridor and a warm idea.</li>
+        </ul>
+      </section>
+    </section>
+
+    <section id="contact" data-label="Contact" data-hint="clock out somewhere useful">
+      <h2>Contact</h2>
+      <p>The fastest way to reach me is LinkedIn. The code lives on GitHub.</p>
+      <ul>
+        <li>GitHub: github.com/nicologandini</li>
+        <li>LinkedIn: linkedin.com/in/nicolo-gandini</li>
+      </ul>
+      <p class="links"><a href="https://github.com/nicologandini" rel="me">GitHub</a> <a href="https://www.linkedin.com/in/nicolo-gandini" rel="me">LinkedIn</a></p>
+    </section>
+
+    <!-- Help: about the site itself, so it is not a cluster or a bin. Opened with [?] or the ? key. -->
+    <section id="help" data-label="Help">
+      <h2>Help</h2>
+      <section id="why">
+        <h3>Why this design</h3>
+        <p>This site is a homage to Severance, the TV series. Its office looks like the future as imagined in the 1970s: beige plastic computers, glowing blue screens, long white corridors. The style has a name: cassette futurism.</p>
+        <p>In the show, the Macrodata Refinement team sorts "scary" numbers into bins without ever learning what they mean. Here it works the other way round: the numbers hide my work, and refining them shows you what is inside.</p>
+        <p>The rules come from that world. Navy and cyan like an old CRT, one warm orange for what needs your attention, a terminal typeface, and motion that steps like old hardware instead of gliding.</p>
+      </section>
+      <section id="how">
+        <h3>How to use it</h3>
+        <ul>
+          <li>Move over the numbers, or tap them. The clusters that look nervous are the scary ones.</li>
+          <li>Click a cluster or its bin, or press its number, to refine it.</li>
+          <li>Projects opens a second floor with one cluster per project.</li>
+          <li>Esc, 0 or Backspace closes a file or goes back up.</li>
+          <li>The percentage at the top counts what you have refined on this visit.</li>
+          <li>HUM switches every sound on or off.</li>
+          <li>[?] or the ? key opens this page.</li>
+        </ul>
+      </section>
+      <section id="credits">
+        <h3>Credits</h3>
+        <ul>
+          <li>A fan homage, not affiliated with or endorsed by Apple TV+ or the makers of Severance.</li>
+          <li>The globe emblem (on the welcome screen and top left) is a hand-drawn homage to the show's logo, with my surname in place of the company name. Every other drawing on the site is original.</li>
+          <li>Type: VT323 and Michroma, both under the SIL Open Font License.</li>
+          <li>Plain HTML, CSS and JavaScript. The sounds are synthesised in the browser.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/sound.js" defer></script>
+  <script src="js/refine.js" defer></script>
+  <script src="js/terminal.js" defer></script>
+</body>
+</html>
