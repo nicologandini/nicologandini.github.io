@@ -1,6 +1,6 @@
 ---
 name: Nicolò Gandini · Personnel File
-description: The browser window is an MDR monitor in cream moulded plastic. Inside, the record is a field of numbers you refine into bins.
+description: The browser window is an MDR monitor in old off-white moulded plastic. Inside, the record is a field of numbers you refine into bins.
 colors:
   navy: "#04101c"
   navy-lift: "#0b2338"
@@ -10,11 +10,10 @@ colors:
   ink-faint: "rgba(196, 245, 255, 0.16)"
   cyan: "#62d8f7"
   orange: "#ff6a2b"
-  plastic: "#e8e2d3"
-  plastic-light: "#f1ecdf"
-  plastic-shade: "#d8d0bc"
-  plastic-rim: "#cbc3b0"
-  plastic-ink: "#5e5746"
+  plastic: "#eceae3"
+  plastic-light: "#f6f5f0"
+  plastic-shade: "#dbd8ce"
+  plastic-rim: "#cdcac0"
 typography:
   terminal:
     fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -53,11 +52,6 @@ typography:
     fontSize: "clamp(14px, 1.1vw, 17px)"
     fontWeight: 400
     letterSpacing: "0.08em"
-  brand-plate:
-    fontFamily: "Michroma, Eurostile, Microgramma, sans-serif"
-    fontSize: "10px"
-    fontWeight: 400
-    letterSpacing: "0.42em"
   record-title:
     fontFamily: "Michroma, Eurostile, Microgramma, sans-serif"
     fontSize: "20px"
@@ -74,7 +68,7 @@ rounded:
   glass: "clamp(14px, 3vw, 40px) / clamp(16px, 3.6vw, 48px)"
 spacing:
   bezel: "clamp(10px, 2.4vw, 36px)"
-  plate-strip: "14px"
+  chin: "14px"
   pad-x: "clamp(14px, 3vw, 48px)"
   gap: "0.5em"
   indent: "2ch"
@@ -138,9 +132,6 @@ components:
     padding: "0.3em 0.2em"
   footer-link-hover:
     textColor: "{colors.ink}"
-  brand-plate:
-    textColor: "{colors.plastic-ink}"
-    typography: "{typography.brand-plate}"
 ---
 
 # Design System: Nicolò Gandini · Personnel File
@@ -149,14 +140,14 @@ components:
 
 **Creative North Star: "The Refinement Floor"**
 
-The browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are "scary", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.
+The browser window is the monitor. An old off-white moulded-plastic bezel, a little grimy, rims every edge of the viewport, lit from above and shaded toward its base. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are "scary", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.
 
 The world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Nothing on the monitor is warm: the screen is all phosphor, the case all cream.
 
 The world is an homage, not a brand: the show is named only in the help file, and none of its logos or assets appear. The globe emblem is the one drawn homage, hand-made with the surname in place of the company name. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.
 
 **Key Characteristics:**
-- Two materials, never mixed: cream plastic outside the glass, navy and phosphor inside it.
+- Two materials, never mixed: off-white plastic outside the glass, navy and phosphor inside it.
 - Two voices: VT323 for everything the screen says, Michroma for names pressed or printed on the hardware.
 - A text-only symbol vocabulary: `[ ]`, `[n]`, `> `, `- `, `·`, a block cursor and one 5x5 pixel X. The globe emblem is the one drawn mark.
 - Inversion is the only emphasis: tags, hot bins, the active tab and hovered controls are ink blocks.
@@ -165,7 +156,7 @@ The world is an homage, not a brand: the show is named only in the help file, an
 
 ## Colors
 
-A cream plastic case around navy-black glass lit by one cyan-white phosphor.
+An off-white plastic case around navy-black glass lit by one cyan-white phosphor.
 
 ### Primary
 - **Phosphor Ink** (`ink`): the screen's only text colour, the stroke of every frame, rule and meter, the field's digits, and the fill of every inverse block (tags, hot and hovered bins, the active tab, window title bars, hovered buttons and the wordmark on hover).
@@ -184,14 +175,13 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor.
 - **Cassette Plastic** (`plastic`): the bezel body and the page ground behind the monitor.
 - **Lit Plastic** (`plastic-light`) and **Plastic Shade** (`plastic-shade`): the top and base of the bezel's vertical gradient; the shade also forms the outer ring around the glass.
 - **Glass Rim** (`plastic-rim`): the inner ring where plastic meets glass.
-- **Plate Ink** (`plastic-ink`): the brand plate's lettering, darkened to clear 4.5:1 on the shaded base it sits on.
 
 ### Named Rules
 **The One Warm Thing Rule.** Orange is the only warm hue, and it stays in the favicon. Nothing on the page is orange: no buttons, links, headings, hovers, highlights or indicator lights.
 
 **The Single Phosphor Rule.** Text on the glass is one ink at three strengths: full, 64%, and 16% for rules only. Emphasis is inversion (ink block, navy text), never a second colour, a heavier weight or a size jump.
 
-**The Plastic Outside Rule.** Plastic tokens live only on the bezel (body, rim, plate, LED housing) and screen tokens only inside the glass. The two meet at the rim ring and nowhere else.
+**The Plastic Outside Rule.** Plastic tokens live only on the bezel (body and rim) and screen tokens only inside the glass. The two meet at the rim ring and nowhere else.
 
 ## Typography
 
@@ -211,11 +201,10 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor.
 - **HUM and `[?]`** (0.8em, tracked 0.12em, uppercase).
 - **Footer link** (`clamp(14px, 1.1vw, 17px)`, tracked 0.08em).
 - **Emblem lettering** (Michroma 400, 92 units in the emblem's 1000-unit box, tracked 8 units, stroked to weight): `GANDINI` inside the globe. It is drawn artwork, so it scales with the emblem, not with the type ramp.
-- **Brand plate** (Michroma 400, 10px, 8px on phones, tracked 0.42em, uppercase): `GANDINI · MODEL 04` on the bezel.
 - **Record** (no JavaScript): VT323 22px, line-height 1.5, in a 68ch column; Michroma 20px tracked 0.3em for the title.
 
 ### Named Rules
-**The Two Voices Rule.** VT323 speaks: every sentence, control, label, digit and file. Michroma names: the emblem's lettering, the brand plate and the record's title. Set as type, Michroma is always uppercase and tracked 0.3em or wider; the emblem's lettering is drawn artwork and keeps its own tight tracking. Michroma never sets a sentence.
+**The Two Voices Rule.** VT323 speaks: every sentence, control, label, digit and file. Michroma names: the emblem's lettering and the record's title. Set as type, Michroma is always uppercase and tracked 0.3em or wider; the emblem's lettering is drawn artwork and keeps its own tight tracking. Michroma never sets a sentence.
 
 **The Character Grid Rule.** The screen is a character grid. Ligatures are off (`font-variant-ligatures: none`). Indents, gutters and key columns are measured in `ch`: 2ch hanging indents, 4ch for sub-points, an 8ch key column, 1ch gaps. Hierarchy comes from case and inversion; smaller sizes (0.7em to 0.84em) only demote.
 
@@ -223,7 +212,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor.
 
 ## Layout
 
-**The monitor.** The monitor is fixed to the viewport. The bezel is `bezel` on the top and sides, and `bezel` plus a 14px `plate-strip` at the base, where the brand plate is centred. The glass fills the rest, with elliptical corners.
+**The monitor.** The monitor is fixed to the viewport. The bezel is `bezel` on the top and sides, and `bezel` plus a 14px `chin` at the base, like an old monitor's thicker base. The glass fills the rest, with elliptical corners.
 
 **The glass.** A full-height column with four bands:
 1. **Top bar.** A 2px ink frame, `max(clamp(12px, 2vw, 26px), 1em + 4px)` below the glass edge and inset by `pad-x`. It holds the emblem badge on the left, the file path in the centre (`[0] UP` before it when drilled down), the percent refined with a 6em meter, `[?]`, and HUM on the right.
@@ -241,7 +230,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor.
 
 ## Elevation & Depth
 
-Two kinds of depth, one per material. The plastic is lit from above: a vertical gradient from lit plastic to shade, a 1px white emboss under the plate lettering, and a small inset shadow on the LED. The glass is flat and gets its depth from light. Text and frames emit a phosphor halo, and the ground blooms radially. A 70px inset vignette darkens the rim, scanlines sit over every layer, and a soft highlight rests at the upper left. The only object that casts a shadow on the glass is the file window, because it floats over the digits.
+Two kinds of depth, one per material. The plastic is lit from above: a vertical gradient from lit plastic to shade, a fine grime grain over all of it (an SVG noise tile at 160px), and faint brown wear where hands rest: the base and the corners. The glass is flat and gets its depth from light. Text and frames emit a phosphor halo, and the ground blooms radially. A 70px inset vignette darkens the rim, scanlines sit over every layer, and a soft highlight rests at the upper left. The only object that casts a shadow on the glass is the file window, because it floats over the digits.
 
 ### Shadow Vocabulary
 - **Phosphor glow** (`text-shadow: 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)`): all text on the glass at rest. Removed inside inverse blocks.
@@ -249,7 +238,6 @@ Two kinds of depth, one per material. The plastic is lit from above: a vertical 
 - **Small glow** (`box-shadow: 0 0 6px rgba(98,216,247,.8)`): the block cursor and the HUM knob.
 - **Window lift** (`box-shadow: 0 0 14px rgba(98,216,247,.22), 0 18px 40px rgba(0,0,0,.55)`): the file window only.
 - **Glass rim** (`box-shadow: 0 0 0 3px plastic-rim, 0 0 0 5px plastic-shade, inset 0 0 70px rgba(0,0,0,.75)`): the seam between the plastic and the glass, plus the vignette.
-- **Plate emboss** (`text-shadow: 0 1px 0 rgba(255,255,255,.6)`): brand plate lettering.
 - **Scanlines** (`repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.26) 2px 4px)`): one layer over the whole glass.
 
 ### Named Rules
@@ -266,8 +254,7 @@ Square by default. Major frames are 2px ink strokes: the top bar, the field's ru
 Every control on the glass is a bracketed word, a number, or a framed instrument. Every hovered, hot or active state is the same inversion, applied instantly: ink block, navy text, glow off.
 
 ### Monitor Bezel
-- **Body:** the cream plastic gradient on all four edges. The base is 14px deeper and carries the plate.
-- **Brand plate:** `GANDINI · MODEL 04` in Michroma plate ink with the emboss, centred on the base. Decorative and hidden from assistive tech.
+- **Body:** the off-white plastic gradient on all four edges, with the grime grain and the corner and base wear. The base is 14px deeper.
 
 ### Top Bar
 A 2px ink frame holding the wordmark, the file path, the refined percentage with its meter, the `[?]` help link, and HUM, all uppercase with glow. Below 600px the percentage drops its meter so `[?]` and HUM fit.
@@ -354,7 +341,7 @@ All sound is synthesized with Web Audio; there are no audio files. Nothing plays
 ## Do's and Don'ts
 
 ### Do:
-- **Do** frame the whole viewport in the cream bezel (`bezel` on the top and sides, plus the 14px plate strip at the base) and keep every screen element inside the glass.
+- **Do** frame the whole viewport in the off-white bezel (`bezel` on the top and sides, plus the 14px chin at the base) and keep every screen element inside the glass.
 - **Do** show every hot, hovered or active state as the ink-block inversion: tags, bins, the active tab, buttons, the wordmark.
 - **Do** mark refined work by going hollow (navy fill, dim text, dashed border), never by a new colour.
 - **Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.
@@ -372,5 +359,5 @@ All sound is synthesized with Web Audio; there are no audio files. Nothing plays
 - **Don't** add rounded cards, filled panels or extra cast shadows on the glass. Frames are 2px or 1px square ink strokes, and the file window is the one object that lifts.
 - **Don't** add icon fonts or pictogram glyphs; the symbol set is `[ ]`, `[n]`, `> `, `- `, `·`, the block cursor and the 5x5 pixel X, plus the globe emblem as the one drawn mark.
 - **Don't** ease UI transitions smoothly or add a third continuous motion beside the power-on and the pour.
-- **Don't** remove the phosphor glow, the scanlines or the cream bezel to satisfy a generic dark-glow, stripes or cream-palette check. They are the world's materials and are sanctioned in `.impeccable/config.json`.
+- **Don't** remove the phosphor glow, the scanlines or the plastic bezel to satisfy a generic dark-glow, stripes or cream-palette check. They are the world's materials and are sanctioned in `.impeccable/config.json`.
 - **Don't** use the show's logos or assets, or name it outside the help file; the world is an homage, not a brand.
