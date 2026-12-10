@@ -507,6 +507,9 @@
 
   humBtn.setAttribute('aria-pressed', String(Sound.on));
   humBtn.addEventListener('click', () => humBtn.setAttribute('aria-pressed', String(Sound.toggle())));
+  // Every other button and link clicks with the select blip; crates already sound through pick(),
+  // and tags never let the click reach the page.
+  addEventListener('click', (e) => { if (e.target.closest('a, button') && !e.target.closest('.bin')) Sound.select(); });
 
   // ── Boot: the tube powers on, then the field warms up ─────────
   monitor.hidden = false;

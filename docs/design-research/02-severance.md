@@ -22,7 +22,7 @@ The look the user loves and wants the site to carry. These are notes and short q
 - Helly's gown crosses blue and green stripes: duality.
 - The dominant mood is icy blue and white: "our need to isolate and freeze ourselves against pain."
 
-**Rule for us:** the corridor and the terminal are cold (white, green carpet, navy, cyan). Orange appears only as a deliberate human glint: the chair, the dead pixel, the "sample data" marker.
+**Rule for us:** the screen is cold (navy, cyan) and the case is off-white plastic. Orange appears only as the favicon's pixel.
 
 ## Composition
 
@@ -32,7 +32,7 @@ The look the user loves and wants the site to carry. These are notes and short q
 - **Negative space**: long white corridors, windowless rooms, "the hallways get wider" the deeper you go ("miles" underground).
 - Medium's closing question: "What's the meaning of those completely white, spacious hallways?"
 
-**Rule for us:** the lobby is a strict one-point corridor with the desk at the vanishing point. The terminal keeps a left text column with deliberate emptiness on the right.
+**Rule for us:** the floor is centred and calm: one field of numbers, one row of crates, wide margins.
 
 ## Form, objects, architecture
 

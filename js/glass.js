@@ -51,7 +51,6 @@
     map.setAttribute('width', w + 2 * PAD);
     map.setAttribute('height', h + 2 * PAD);
     map.setAttribute('href', href);
-    map.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', href);
     bend.setAttribute('scale', scale);
   }
 

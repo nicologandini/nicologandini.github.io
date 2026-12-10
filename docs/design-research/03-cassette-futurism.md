@@ -30,7 +30,7 @@ Games often listed alongside: Alien: Isolation, Duskers, Fallout terminals.
 
 | Trait | Where it lives |
 |-------|----------------|
-| Convex CRT, toy-like plastic, trackball | The workstation at the end of the corridor (`--plastic: #e8e2d3`, trackball on the keyboard) |
+| Convex CRT, toy-like plastic, trackball | The monitor bezel around the whole site (`--plastic: #eceae3`) |
 | Monochrome phosphor screen | The terminal: one ink colour (cyan) on navy, with glow and scanlines |
 | Cryptic labels and readouts | `PROJECTS.MDR`, hex coordinates, `% refined`, `.file` names |
 | Physical-switch behaviour | The HUM switch and window reveals move in `steps()` |

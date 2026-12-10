@@ -11,7 +11,7 @@ Chosen since: the terminal is **Severance MDR navy with cyan phosphor**, and pro
 |------|---------------|
 | [02-severance.md](02-severance.md) | Severance design notes: colour logic, composition, form, architecture, props, typefaces, MDR screen grammar, influences |
 | [03-cassette-futurism.md](03-cassette-futurism.md) | The cassette-futurism trope: traits, Severance's entry, how it maps onto this site |
-| [04-palettes.md](04-palettes.md) | Every palette in hex: this site (terminal + corridor), the Severance swatches drawn by the Medium author, k-means from set photos |
+| [04-palettes.md](04-palettes.md) | Every palette in hex: this site (terminal + bezel), the Severance swatches drawn by the Medium author, k-means from set photos |
 | [palette.html](palette.html) | The same palettes as a visual swatch board (open it in a browser) |
 | [05-symbols-and-type.md](05-symbols-and-type.md) | Type, the symbol vocabulary, and the style rules |
 | [symbols/](symbols/) | SVG drawings of each symbol (our own work) |

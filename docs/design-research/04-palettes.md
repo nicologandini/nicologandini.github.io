@@ -17,12 +17,12 @@ How the values were taken:
 | Phosphor ink | `#c4f5ff` | `--ink` | Body text, borders, inverse fills (~15:1) |
 | Muted ink | `rgba(196,245,255,.64)` | `--ink-dim` | Hints, meta, footer (~6.5:1) |
 | Faint rule | `rgba(196,245,255,.16)` | `--ink-faint` | Hairlines, scrollbar |
-| Phosphor glow | `#62d8f7` | `--cyan` | Only inside text-shadow, drop-shadow and the window halo |
-| Warm glint | `#ff6a2b` | `--orange` | The dead pixel. Temporarily also the "sample data" line (~6.6:1). Never a UI colour |
+| Phosphor glow | `#62d8f7` | (no token) | Only inside text-shadow, drop-shadow and the window halo, as `rgba(98,216,247,…)` |
+| Warm glint | `#ff6a2b` | (no token) | Only the favicon's pixel. Never a UI colour |
 
 ## 1b. This site: the monitor bezel (Refinement Floor direction)
 
-The browser window is drawn as the monitor. Its toy plastic is the same family as the corridor's CRT plastic.
+The browser window is drawn as the monitor.
 
 | Role | Hex | Token |
 |------|-----|-------|
@@ -31,30 +31,7 @@ The browser window is drawn as the monitor. Its toy plastic is the same family a
 | Shaded base | `#dbd8ce` | `--plastic-shade` |
 | Seam at the glass | `rgba(24,22,17,.8)` | (no token) |
 
-## 2. This site: the corridor (lobby)
-
-Used on the `design/severance-terminal` branch. The Refinement Floor direction drops the corridor.
-
-| Role | Hex | Token |
-|------|-----|-------|
-| Walls | `#edf1ef` | `--wall` |
-| End wall | `#f3f6f5` | |
-| Baseboard | `#ccd5d1` / `#b4c0bb` | |
-| Ceiling grid | `#dfe5e3` + lines `#c6cfcb` | |
-| Light panel | `#fbfeff` | |
-| Carpet | `#42604c` | `--carpet` |
-| Door | `#e3e9e6`, frame `#c5cfcb` | |
-| Blade sign | `#f8faf9`, border `#b9c4c0`, ink `#22332f` | |
-| Wall sign ink | `#52645e` | `--sign-ink` |
-| Desk laminate / legs | `#f3f5f2` / `#dbe2de` | |
-| Desk partition | `#9fb4a9` | `--divider` |
-| Toy plastic (CRT, keyboard) | `#e8e2d3` | `--plastic` |
-| Trackball | `#25363c`, highlight `#5f7a82` | |
-| Chair (the only warm object) | `#e2552c` | `--chair` |
-| Chair metal | `#2b3533` | |
-| Hanging sign | `#0f2a31` ground, `#e9f6f8` text | `--lobby-ink` |
-
-## 3. Severance: palettes drawn by the Medium author (swatch)
+## 2. Severance: palettes drawn by the Medium author (swatch)
 
 | Palette | Colours |
 |---------|---------|
@@ -62,7 +39,7 @@ Used on the `design/severance-terminal` branch. The Refinement Floor direction d
 | Lumon corporate palette (MDR office) | `#689169` carpet green · `#d8dde3` cold white · `#162238` suit navy |
 | Emotional palette (music-dance experience) | `#f64166` coral red · `#f68048` orange · `#c4c67a` olive yellow |
 
-## 4. Severance: dominant colours from frames and set photos (k-means)
+## 3. Severance: dominant colours from frames and set photos (k-means)
 
 | Image | Dominant colours (share) |
 |-------|--------------------------|
