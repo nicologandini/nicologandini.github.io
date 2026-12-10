@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette board · nicologandini.github.io</title>
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; padding: 32px; background: #eef2f0; color: #0f2a31; font: 15px/1.4 ui-monospace, Menlo, monospace; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 14px; margin: 36px 0 10px; text-transform: uppercase; letter-spacing: .12em; }
+  p { margin: 0 0 8px; max-width: 70ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sw { width: 128px; border: 1px solid rgba(0,0,0,.12); background: #fff; }
+  .sw i { display: block; height: 72px; }
+  .sw span { display: block; padding: 6px 8px 8px; font-size: 12px; }
+  .sw b { display: block; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Palette board</h1>
+<p>Every colour from <code>04-palettes.md</code> as a swatch. Sources and method are in that file.</p>
+<div id="board"></div>
+<script>
+const groups = [
+  ['This site: terminal', [['#04101c','screen ground'],['#0b2338','screen lift'],['#020910','screen edge'],['#c4f5ff','phosphor ink'],['#62d8f7','glow'],['#ff6a2b','warm glint']]],
+  ['This site: corridor', [['#edf1ef','walls'],['#dfe5e3','ceiling'],['#fbfeff','light panel'],['#42604c','carpet'],['#9fb4a9','partition'],['#e8e2d3','toy plastic'],['#25363c','trackball'],['#e2552c','chair'],['#0f2a31','hanging sign'],['#22332f','sign ink']]],
+  ['Severance: main (Medium swatch)', [['#d9e2eb','icy white'],['#02cafb','balloon cyan'],['#0362d0','Lumon blue']]],
+  ['Severance: corporate (Medium swatch)', [['#689169','carpet green'],['#d8dde3','cold white'],['#162238','suit navy']]],
+  ['Severance: emotional (Medium swatch)', [['#f64166','coral red'],['#f68048','orange'],['#c4c67a','olive yellow']]],
+  ['Severance: MDR office (k-means)', [['#8ba795',''],['#a1bbab',''],['#b9ccc4',''],['#e7f2f2',''],['#738f7c',''],['#43504d','']]],
+  ['Severance: desk pod from above (k-means)', [['#507056','carpet'],['#29463c',''],['#edf3f2','desks'],['#ccd5d5',''],['#92a2a4',''],['#517083','']]],
+  ['Severance: white corridor (k-means)', [['#d4dee7',''],['#c1cfd7',''],['#9dafb8',''],['#172432','suit'],['#0591e9','balloons'],['#f8fafc','']]],
+  ['Severance: glass award, dark wall (k-means)', [['#0b2824',''],['#a4bfc4',''],['#7b969e',''],['#0c363f',''],['#396474',''],['#4ea7d7','']]],
+  ['Reference: joinember.it', [['#0000aa','DOS blue'],['#ffffff','ink'],['#3e3f84','sky'],['#3f5192','sky'],['#dbdee4','snow'],['#6c8196','haze']]],
+];
+const board = document.getElementById('board');
+for (const [title, cols] of groups) {
+  const h = document.createElement('h2'); h.textContent = title; board.append(h);
+  const row = document.createElement('div'); row.className = 'row';
+  for (const [hex, name] of cols) {
+    const s = document.createElement('div'); s.className = 'sw';
+    s.innerHTML = `<i style="background:${hex}"></i><span><b>${hex}</b>${name}</span>`;
+    row.append(s);
+  }
+  board.append(row);
+}
+</script>
+</body>
+</html>
