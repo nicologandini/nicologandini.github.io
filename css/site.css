@@ -466,6 +466,9 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--navy); text-shadow: none; outline: none; }
+/* The reward at 100%: the one control in the status row, so it is an inverse chip at rest. */
+.clock-out { margin-left: 0.6em; background: var(--ink); color: var(--navy); text-shadow: none; }
+.clock-out:hover, .clock-out:focus-visible { outline: 1px dashed var(--ink); outline-offset: 2px; }
 
 .ln { max-width: 64ch; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ln.pending { display: none; }

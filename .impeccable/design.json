@@ -336,6 +336,11 @@
         "purpose": "Cluster digits drain nearest-first into the open crate: sideways ease-out, then a quadratic ease-in plunge (canvas)."
       },
       {
+        "name": "calm-sweep",
+        "value": "(x + y) × 0.9ms per digit",
+        "purpose": "At 100% refined the digits roll to zero in a sweep from the top-left, then rest at half strength."
+      },
+      {
         "name": "crate-lid",
         "value": "0.15s steps(3), flaps to ±125deg",
         "purpose": "Bin .is-open: the crate's two lid flaps swing open while the pour goes in and stay open until the file has risen out."

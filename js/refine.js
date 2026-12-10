@@ -33,6 +33,7 @@
     let dpr = 1, cell = 40;
     let digits = [], centers = [];
     let pointer = null, hot = -1, raf = 0, live = true;
+    let calmAt = 0;   // when the floor went quiet (everything refined); 0 while work is left
 
     function layout() {
       const r = root.getBoundingClientRect();
@@ -68,7 +69,7 @@
             if (d < best) { best = d; c = i; }
           });
           const born = warm ? performance.now() + Math.random() * 900 : 0;
-          digits.push({ x: ox + x * cell, y: oy + y * cell, v: (Math.random() * 10) | 0, ph: Math.random() * 6.283, c, a: warm ? 0 : 1, fly: null, born });
+          digits.push({ x: ox + x * cell, y: oy + y * cell, v: calmAt ? 0 : (Math.random() * 10) | 0, ph: Math.random() * 6.283, c, a: warm ? 0 : 1, fly: null, born });
         }
       }
       warm = false;   // only the first layout warms up; resizes redraw at full strength
@@ -79,7 +80,7 @@
     // Returns true while something is still moving that reduced motion must finish.
     function draw(now) {
       const t = now / 1000;
-      const still = reduce.matches;
+      const still = reduce.matches || calmAt > 0;
       const lens = 2 * (cell * 1.4) ** 2;
       let busy = false;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -129,7 +130,12 @@
           busy = true;
         }
 
-        ctx.globalAlpha = a * (scary || d.fly ? 1 : 0.78);
+        // The quiet floor: the digits roll to zero in a sweep from the top-left, then rest dim.
+        if (calmAt && d.v) {
+          if (reduce.matches || now >= calmAt + (d.x + d.y) * 0.9) d.v = 0;
+          else busy = true;
+        }
+        ctx.globalAlpha = a * (scary || d.fly ? 1 : calmAt ? 0.5 : 0.78);
         if (clip) {
           // Nothing shows below the mouth: the digit has gone in.
           ctx.save();
@@ -149,7 +155,7 @@
       raf = 0;
       if (!live) return;
       const busy = draw(now);
-      if ((!reduce.matches || busy) && !document.hidden) raf = requestAnimationFrame(loop);
+      if ((!(reduce.matches || calmAt) || busy) && !document.hidden) raf = requestAnimationFrame(loop);
     }
     function kick() { if (!raf && live) raf = requestAnimationFrame(loop); }
 
@@ -188,6 +194,7 @@
 
     return {
       setHot,
+      calm() { if (!calmAt) { calmAt = performance.now(); kick(); } },
       // Pours cluster i into its bin, nearest digit first; drop(k, n) fires as the k-th of n goes in.
       refine(i, then, drop = () => {}) {
         const b = bins[i].getBoundingClientRect();

@@ -331,13 +331,16 @@ A `HUM` label beside a 1.9em × 0.9em slot with a 1px frame and a glowing ink kn
 ### Block Cursor
 A 0.55em × 0.95em ink block with the small glow. It blinks with `steps(1)` on a 1s cycle, rides the end of the line being typed, and rests after the last line.
 
+### Completion (100% refined)
+When every section and every project is refined, and the floor is in view (no file open), the floor goes quiet. The field stops drifting, the digits roll to `0` in a sweep from the top-left (about 1.5s), and the floor rests at half strength. The hum fades out over a few seconds and stays off for the visit; clicks still sound. The status row reads `ALL FILES REFINED. YOU MAY CLOCK OUT.` with a `[ CLOCK OUT ]` inverse chip that opens the LinkedIn link from the record. A reload at 100% starts quiet. Reduced motion: the zeros appear at once.
+
 ### Motion Grammar
 - **The pour (the second continuous motion):** see Bins. It is the site's focal moment: the digits are visibly carried into the crate they belong to, the fill rises as they arrive, and the file then rises out of the same crate.
 - **Power-on (the first eased motion):** a bright line opens to fill the tube over 0.75s on `cubic-bezier(0.7, 0, 0.3, 1)`, then the flash fades over 0.5s with ease-out, and the field warms up.
 - **Stepped everything else:** windows wipe in `steps(6)`, meters fill in `steps(8)` and the HUM knob moves in `steps(3)`. The warm-up fades in quarter steps; a crate's lid opens and shuts in `steps(3)`, and the rise grows in 6 steps. The cursor and the glass flicker use `steps(1)`; the flicker dims the highlight to 60% for one beat in an 8s loop. Colour swaps on controls are instant.
 - **Living field:** the digits' drift, breathing and lens are continuous, because they are the material of the field rather than UI transitions.
 - **Typing:** files type at no less than 90 characters per second, and fast enough that none takes longer than about 2.2s. A key click plays every third character. Any key or click completes the typing.
-- **Reduced motion:** no power-on, no warm-up, no pour and no rise. The welcome emblem shows static for 1.4s, then cuts away. The field holds still but keeps the 1.35x and ×1.25 scaling. Windows appear without a wipe and typing is instant. The cursor and the glass do not flicker, and meters jump.
+- **Reduced motion:** no power-on, no warm-up, no pour, no rise, and the completion zeros appear at once. The welcome emblem shows static for 1.4s, then cuts away. The field holds still but keeps the 1.35x and ×1.25 scaling. Windows appear without a wipe and typing is instant. The cursor and the glass do not flicker, and meters jump.
 
 ### Sound
 All sound is synthesized with Web Audio; there are no audio files. Nothing plays before a visitor gesture. HUM silences everything, and the choice persists.

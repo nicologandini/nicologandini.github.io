@@ -28,6 +28,8 @@
   // Refined keys: a section id ("experience") or a project ("p:gobbo").
   const refined = new Set(JSON.parse(sessionStorage.getItem('refined-floor') || '[]'));
   const TOTAL = views.length + files.length;
+  const complete = () => refined.size >= TOTAL;
+  const linkedin = record.querySelector('#contact a[href*="linkedin"]').href;
 
   let level = null;      // 'root' | 'projects'
   let items = [];        // what the current field's clusters and bins stand for
@@ -271,9 +273,8 @@
     const pct = Math.round((refined.size / TOTAL) * 100);
     pctEl.textContent = `${pct}% refined`;
     $('.mdr-progress .meter-bar i').style.setProperty('--p', pct);
-    tipEl.textContent = pct === 100
-      ? 'All files refined. Thank you for your diligence.'
-      : `${touch ? 'Tap' : 'Hover'} the scary numbers · [1-${items.length}] to refine`;
+    if (complete()) tipEl.replaceChildren('All files refined. You may clock out.', link(linkedin, '[ CLOCK OUT ]', 'btn clock-out'));
+    else tipEl.textContent = `${touch ? 'Tap' : 'Hover'} the scary numbers · [1-${items.length}] to refine`;
     sessionStorage.setItem('refined-floor', JSON.stringify([...refined]));
   }
 
@@ -470,6 +471,8 @@
     if (!openWin) floor.focus({ preventScroll: true });
     if (riseFrom) riseFrom.closest('.bin').classList.remove('is-open');   // a drill-down opens no file
     riseFrom = null;
+    // Everything refined: once the floor is in view, it goes quiet.
+    if (complete() && !openWin) { field.calm(); Sound.quiet(); }
   }
   addEventListener('hashchange', route);
 
