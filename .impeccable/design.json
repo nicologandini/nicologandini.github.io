@@ -168,21 +168,6 @@
           "#ccc9c1",
           "#efeeec"
         ]
-      },
-      "plastic-rim": {
-        "role": "neutral",
-        "displayName": "Glass Rim",
-        "canonical": "oklch(83.9% 0.014 93.0)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#27251f",
-          "#464236",
-          "#666154",
-          "#878274",
-          "#aaa597",
-          "#ccc9c1",
-          "#efeeec"
-        ]
       }
     },
     "typographyMeta": {
@@ -246,8 +231,8 @@
       },
       {
         "name": "glass-rim",
-        "value": "0 0 0 3px #cdcac0, 0 0 0 5px #dbd8ce, inset 0 0 70px rgba(0, 0, 0, 0.75)",
-        "purpose": "Seam between plastic and glass, plus the vignette."
+        "value": "0 0 0 2px rgba(24, 22, 17, 0.8), inset 0 0 90px rgba(0, 0, 0, 0.8), inset 0 0 16px rgba(0, 0, 0, 0.6)",
+        "purpose": "Dark seam where tube meets plastic; the convex glass falls off into shadow at its edges."
       },
       {
         "name": "scanlines",
@@ -429,7 +414,7 @@
       "name": "Monitor Bezel",
       "kind": "custom",
       "refersTo": "brand-plate",
-      "description": "Old off-white plastic, a little grimy (noise grain, wear at the base and corners), lit from above; rim rings around the glass.",
+      "description": "Old off-white plastic, a little grimy (noise grain, wear at the base and corners), lit from above; a bevel slopes into the tube; a deeper chin carries the striped REFINEX maker's mark (a made-up brand).",
       "html": "<div class=\"ds-mon\"><div class=\"ds-glass\"><span class=\"ds-status\">RECORD STATUS: SAMPLE DATA, PENDING REVIEW.</span></div><div class=\"ds-plate\">GANDINI <span>·</span> MODEL 04</div><span class=\"ds-led\"></span></div>",
       "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-mon{position:relative;height:220px;padding:24px 24px 38px;background:linear-gradient(180deg,var(--plastic-light) 0%,var(--plastic) 40%,var(--plastic-shade) 100%)} .ds-glass{height:100%;display:grid;place-items:center;border-radius:26px / 30px;background:radial-gradient(125% 100% at 50% 44%,#0b2338 0%,var(--navy) 60%,#020910 100%);box-shadow:0 0 0 3px var(--plastic-rim),0 0 0 5px var(--plastic-shade),inset 0 0 70px rgba(0,0,0,.75);background-clip:padding-box;position:relative;overflow:hidden} .ds-glass::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.26) 2px 4px)} .ds-status{font-family:VT323,monospace;font-size:15px;letter-spacing:.1em;color:var(--orange);text-shadow:0 0 8px rgba(255,106,43,.45)} .ds-plate{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-family:Michroma,Eurostile,sans-serif;font-size:10px;letter-spacing:.42em;color:var(--plastic-ink);text-shadow:0 1px 0 rgba(255,255,255,.6);white-space:nowrap} .ds-plate span{margin:0 .4em} .ds-led{position:absolute;right:42px;bottom:16px;width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 6px rgba(255,106,43,.9),inset 0 -1px 1px rgba(0,0,0,.25)}"
     }
@@ -458,7 +443,7 @@
       },
       {
         "name": "The Plastic Outside Rule",
-        "body": "Plastic tokens live only on the bezel (body and rim) and screen tokens only inside the glass. The two meet at the rim ring and nowhere else.",
+        "body": "Plastic tokens live only on the bezel (body and bevel) and screen tokens only inside the glass. The two meet at the rim ring and nowhere else.",
         "section": "colors"
       },
       {
@@ -488,7 +473,7 @@
       }
     ],
     "dos": [
-      "**Do** frame the whole viewport in the off-white bezel (`bezel` on the top and sides, plus the 14px chin at the base) and keep every screen element inside the glass.",
+      "**Do** frame the whole viewport in the off-white bezel (`bezel` on the top and sides, plus the deeper chin at the base) and keep every screen element inside the glass.",
       "**Do** show every hot, hovered or active state as the ink-block inversion: tags, bins, the active tab, buttons, the wordmark.",
       "**Do** mark refined work by going hollow (navy fill, dim text, dashed border), never by a new colour.",
       "**Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.",

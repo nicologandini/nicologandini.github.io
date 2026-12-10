@@ -18,9 +18,12 @@
   // The pour into a bin: the cluster holds still, then drains one digit every GAP ms,
   // each taking FLY ms to reach the bin's mouth.
   const HOLD = 90, GAP = 24, FLY = 460;
+  // The glass bulges like a CRT tube: the field bows outward (barrel), and digits shrink and dim toward its edges.
+  const BULGE = 0.03, SHRINK = 0.1, FADE = 0.18;
 
   // opts: maxCell (largest digit cell in px), warm (digits fade in as the tube warms up),
-  // onLayout(centers) after every layout, with each cluster's centre in field coordinates.
+  // onLayout(centers, cell, oy, warp) after every layout, with each cluster's flat centre in field
+  // coordinates; warp(x, y) gives where a flat point shows on the bulging glass.
   function mount({ root, field, bins, refined, onPick, onHot, onPoint, onLayout, maxCell = 52, warm = false }) {
     const canvas = document.createElement('canvas');
     canvas.className = 'mdr-canvas';
@@ -31,7 +34,8 @@
     const ctx = canvas.getContext('2d');
     const count = bins.length;
     let dpr = 1, cell = 40;
-    let digits = [], centers = [];
+    let digits = [], centers = [], seen = [];   // seen: cluster centres as they show on the glass
+    let mx0 = 0, my0 = 0;   // the field's middle, where the bulge is centred
     let pointer = null, hot = -1, raf = 0, live = true;
     let calmAt = 0;   // when the floor went quiet (everything refined); 0 while work is left
 
@@ -44,6 +48,8 @@
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${f.width}px`;
       canvas.style.height = `${h}px`;
+      mx0 = f.width / 2;
+      my0 = f.height / 2;
       cell = Math.max(28, Math.min(maxCell, f.width / 20));
       const cols = Math.max(5, Math.floor(f.width / cell));
       const rows = Math.max(3, Math.floor((f.height - 8) / cell));
@@ -73,8 +79,16 @@
         }
       }
       warm = false;   // only the first layout warms up; resizes redraw at full strength
-      if (onLayout) onLayout(centers.map((k) => ({ x: k.x, y: k.y })), cell, oy);
+      seen = centers.map((k) => warp(k.x, k.y));
+      if (onLayout) onLayout(centers.map((k) => ({ x: k.x, y: k.y })), cell, oy, warp);
       kick();
+    }
+
+    // Where a flat field point shows on the bulging glass, and r2, its squared distance from the middle (0 to 2).
+    function warp(x, y) {
+      const nx = (x - mx0) / mx0, ny = (y - my0) / my0, r2 = nx * nx + ny * ny;
+      const k = 1 - BULGE * r2;
+      return { x: mx0 + (x - mx0) * k, y: my0 + (y - my0) * k, r2 };
     }
 
     // Returns true while something is still moving that reduced motion must finish.
@@ -101,6 +115,10 @@
             y += Math.cos(t * 11 + d.ph) * cell * 0.03;
           }
         }
+        const w = warp(x, y);
+        x = w.x; y = w.y;
+        s *= 1 - SHRINK * w.r2;
+        a *= 1 - FADE * w.r2;
         if (pointer && !d.fly) {
           const dx = x - pointer.x, dy = y - pointer.y;
           s += 1.15 * Math.exp(-(dx * dx + dy * dy) / lens);
@@ -165,7 +183,7 @@
     };
     function nearest(p) {
       let best = -1, bd = cell * 1.7;
-      centers.forEach((k, i) => {
+      seen.forEach((k, i) => {
         const d = Math.hypot((p.x - k.x) * 0.75, p.y - k.y);
         if (d < bd) { bd = d; best = i; }
       });
@@ -206,8 +224,9 @@
         const s0 = 1.35 * (hot === i ? 1.25 : 1) * 1.12;
         let landed = 0;
         mine.forEach((d, k) => {
+          const w = warp(d.x, d.y);
           d.fly = {
-            x0: d.x, y0: d.y, x1: mx + ((k % 3) - 1) * cell * 0.2, y1: mouth + cell * 0.6, mouth, s0,
+            x0: w.x, y0: w.y, x1: mx + ((k % 3) - 1) * cell * 0.2, y1: mouth + cell * 0.6, mouth, s0: s0 * (1 - SHRINK * w.r2),
             t0: now + HOLD + k * GAP, dur: FLY, drop: () => drop(++landed, mine.length),
           };
         });

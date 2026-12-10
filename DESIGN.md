@@ -13,7 +13,6 @@ colors:
   plastic: "#eceae3"
   plastic-light: "#f6f5f0"
   plastic-shade: "#dbd8ce"
-  plastic-rim: "#cdcac0"
 typography:
   terminal:
     fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -68,7 +67,8 @@ rounded:
   glass: "clamp(14px, 3vw, 40px) / clamp(16px, 3.6vw, 48px)"
 spacing:
   bezel: "clamp(10px, 2.4vw, 36px)"
-  chin: "14px"
+  chin: "clamp(20px, 2.6vw, 34px)"
+  bevel: "clamp(4px, 0.9vw, 12px)"
   pad-x: "clamp(14px, 3vw, 48px)"
   gap: "0.5em"
   indent: "2ch"
@@ -174,14 +174,13 @@ An off-white plastic case around navy-black glass lit by one cyan-white phosphor
 - **Glass Bloom** (`navy-lift`) and **Glass Edge** (`navy-deep`): the radial fall-off of the glass, brightest slightly above centre and darkest at the rim. Glass Edge is also the power-on backdrop.
 - **Cassette Plastic** (`plastic`): the bezel body and the page ground behind the monitor.
 - **Lit Plastic** (`plastic-light`) and **Plastic Shade** (`plastic-shade`): the top and base of the bezel's vertical gradient; the shade also forms the outer ring around the glass.
-- **Glass Rim** (`plastic-rim`): the inner ring where plastic meets glass.
 
 ### Named Rules
 **The One Warm Thing Rule.** Orange is the only warm hue, and it stays in the favicon. Nothing on the page is orange: no buttons, links, headings, hovers, highlights or indicator lights.
 
 **The Single Phosphor Rule.** Text on the glass is one ink at three strengths: full, 64%, and 16% for rules only. Emphasis is inversion (ink block, navy text), never a second colour, a heavier weight or a size jump.
 
-**The Plastic Outside Rule.** Plastic tokens live only on the bezel (body and rim) and screen tokens only inside the glass. The two meet at the rim ring and nowhere else.
+**The Plastic Outside Rule.** Plastic tokens live only on the bezel (body and rim) and screen tokens only inside the glass. The two meet at the bevel and its dark seam, and nowhere else.
 
 ## Typography
 
@@ -212,7 +211,7 @@ An off-white plastic case around navy-black glass lit by one cyan-white phosphor
 
 ## Layout
 
-**The monitor.** The monitor is fixed to the viewport. The bezel is `bezel` on the top and sides, and `bezel` plus a 14px `chin` at the base, like an old monitor's thicker base. The glass fills the rest, with elliptical corners.
+**The monitor.** The monitor is fixed to the viewport. The bezel is `bezel` on the top and sides, and `bezel` plus a deeper `chin` at the base (20–34px), like an old monitor's thicker base, where the maker's mark sits. The glass fills the rest, with elliptical corners.
 
 **The glass.** A full-height column with four bands:
 1. **Top bar.** A 2px ink frame, `max(clamp(12px, 2vw, 26px), 1em + 4px)` below the glass edge and inset by `pad-x`. It holds the emblem badge on the left, the file path in the centre (`[0] UP` before it when drilled down), the percent refined with a 6em meter, `[?]`, and HUM on the right.
@@ -237,7 +236,9 @@ Two kinds of depth, one per material. The plastic is lit from above: a vertical 
 - **Field glow** (`filter: drop-shadow(0 0 3px rgba(98,216,247,.75))`): the canvas of digits.
 - **Small glow** (`box-shadow: 0 0 6px rgba(98,216,247,.8)`): the block cursor and the HUM knob.
 - **Window lift** (`box-shadow: 0 0 14px rgba(98,216,247,.22), 0 18px 40px rgba(0,0,0,.55)`): the file window only.
-- **Glass rim** (`box-shadow: 0 0 0 3px plastic-rim, 0 0 0 5px plastic-shade, inset 0 0 70px rgba(0,0,0,.75)`): the seam between the plastic and the glass, plus the vignette.
+- **Bevel** (`.monitor::before`, `bevel` wide): the plastic slopes down into the tube, a vertical gradient from shadow under the top lip (`#9f9b8e`) to light at the base (`#f5f3ed`), with a 2px inset shadow and a 1px white lip.
+- **Glass seam and bulge** (`box-shadow: 0 0 0 2px rgba(24,22,17,.8), inset 0 0 90px rgba(0,0,0,.8), inset 0 0 16px rgba(0,0,0,.6)`): a dark seam where tube meets plastic, and the convex glass falling off into shadow at its edges.
+- **Glass sheen** (`.crt::after`): a soft reflection at the top left, a faint dome of light across the top, and corners darkened to 32%, so the glass reads convex.
 - **Scanlines** (`repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.26) 2px 4px)`): one layer over the whole glass.
 
 ### Named Rules
@@ -254,7 +255,9 @@ Square by default. Major frames are 2px ink strokes: the top bar, the field's ru
 Every control on the glass is a bracketed word, a number, or a framed instrument. Every hovered, hot or active state is the same inversion, applied instantly: ink block, navy text, glow off.
 
 ### Monitor Bezel
-- **Body:** the off-white plastic gradient on all four edges, with the grime grain and the corner and base wear. The base is 14px deeper.
+- **Body:** the off-white plastic gradient on all four edges, with the grime grain and the corner and base wear. The base is deeper (`chin`).
+- **Bevel:** the slope down into the tube, in shadow at the top and lit at the base, with a dark seam at the glass.
+- **Maker's mark:** `REFINEX`, a made-up brand, in Michroma thickened by a 7-unit stroke and cut by four horizontal gaps into five bands, like the striped logos on old computers. Charcoal `#4a4842` with a 1px white drop shadow below, so it reads pressed into the plastic. It sits in the chin, aligned with the glass's left curve, 11–18px tall. Decorative and hidden from assistive tech.
 
 ### Top Bar
 A 2px ink frame holding the wordmark, the file path, the refined percentage with its meter, the `[?]` help link, and HUM, all uppercase with glow. Below 600px the percentage drops its meter so `[?]` and HUM fit.
@@ -263,6 +266,7 @@ A 2px ink frame holding the wordmark, the file path, the refined percentage with
 The top-left home link is the same globe emblem as the welcome screen, from one shared SVG `<symbol id="emblem">` drawn in `currentColor`. It is a badge laid over the top bar: its box keeps the bar's height (1.4em) and reserves the emblem's width (6.5em, 5.2em under 600px), and the emblem overhangs the bar above and below. A navy oval with a soft edge sits under it and hides the bar's frame where the badge covers it. The bar's top margin is at least the overhang (`1em + 4px`), so the badge never leaves the glass. Lines are heavier than on the welcome screen (`--emblem-line: 16px`, `--emblem-type: 12px` in emblem units), with a small cyan drop-shadow glow. Hover and focus invert it: a solid ink oval behind a navy emblem. The favicon still shows the older outlined capsule on navy with an orange pixel.
 
 ### Refinement Field (signature)
+- **Bulge:** the field is drawn on convex glass. Every point is pulled toward the field's middle by 3% of its squared distance from it (barrel), and digits shrink by up to 20% and dim by up to 36% toward the corners. Clicks, tags and the pour all use the bulged positions.
 - **Digits:** VT323 digits on a grid, each drifting slightly on its own phase. Calm digits draw at 78% strength. Scary digits draw at full strength, render at 1.35x at rest and breathe by about 7%. They also jitter faintly.
 - **Hot:** pointing near a cluster, or at its bin, heats both. The cluster grows by another ×1.25 with a fast shiver. Its tag and bin turn hot, and the cursor changes from crosshair to pointer.
 - **Lens:** the pointer swells the digits under it, by up to 2.15x at the centre and falling off over about 1.4 cells.
@@ -341,7 +345,7 @@ All sound is synthesized with Web Audio; there are no audio files. Nothing plays
 ## Do's and Don'ts
 
 ### Do:
-- **Do** frame the whole viewport in the off-white bezel (`bezel` on the top and sides, plus the 14px chin at the base) and keep every screen element inside the glass.
+- **Do** frame the whole viewport in the off-white bezel (`bezel` on the top and sides, plus the deeper chin at the base) and keep every screen element inside the glass.
 - **Do** show every hot, hovered or active state as the ink-block inversion: tags, bins, the active tab, buttons, the wordmark.
 - **Do** mark refined work by going hollow (navy fill, dim text, dashed border), never by a new colour.
 - **Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.
