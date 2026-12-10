@@ -4,7 +4,7 @@
   let ctx = null;
   let hum = null;
   let lastDrop = 0;
-  let calm = false;   // the floor is fully refined: the office air stays off
+  let calm = false;   // the floor is fully refined: the background chord stays off
   let on = localStorage.getItem('hum') !== 'off';
 
   function audio() {
@@ -17,41 +17,48 @@
     return ctx;
   }
 
-  // Office air: low brown noise plus the faint 120 Hz buzz of fluorescent tubes.
+  // Background: a quiet chord from an old synth on a worn cassette. Soft low triangles in detuned pairs
+  // (D minor 7) through a gentle low-pass; the tape wobbles a few cents and the chord swells slowly.
+  // No noise and no high notes, so it sits under the page instead of on top of it.
   function startHum() {
     if (hum || !on || calm) return;
     const c = audio();
     if (!c) return;
-    const len = c.sampleRate * 4;
-    const buf = c.createBuffer(1, len, c.sampleRate);
-    const d = buf.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < len; i++) {
-      last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
-      d[i] = last * 3.5;
-    }
-    const noise = c.createBufferSource();
-    noise.buffer = buf;
-    noise.loop = true;
-    const lp = c.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 380;
     const out = c.createGain();
     out.gain.value = 0;
-    const tubes = [[120, 0.006], [240, 0.0025]].map(([f, g]) => {
+    const lp = c.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 900;
+    lp.connect(out).connect(c.destination);
+    const level = c.createGain();   // the swell: 0.7 ± 0.3, about 9 s a breath
+    level.gain.value = 0.7;
+    level.connect(lp);
+    const breath = c.createOscillator();
+    breath.frequency.value = 0.11;
+    const breathDepth = c.createGain();
+    breathDepth.gain.value = 0.3;
+    breath.connect(breathDepth).connect(level.gain);
+    const wow = c.createOscillator();   // tape wow: every voice bends together by ±6 cents
+    wow.frequency.value = 0.35;
+    const wowDepth = c.createGain();
+    wowDepth.gain.value = 6;
+    wow.connect(wowDepth);
+    const voices = [146.83, 220, 261.63, 349.23].flatMap((f) => [-4, 4].map((cents) => {
       const o = c.createOscillator();
-      const og = c.createGain();
+      o.type = 'triangle';
       o.frequency.value = f;
-      og.gain.value = g;
-      o.connect(og).connect(out);
+      o.detune.value = cents;
+      wowDepth.connect(o.detune);
+      const g = c.createGain();
+      g.gain.value = 0.09;
+      o.connect(g).connect(level);
       o.start();
       return o;
-    });
-    noise.connect(lp).connect(out);
-    out.connect(c.destination);
-    noise.start();
-    out.gain.linearRampToValueAtTime(0.11, c.currentTime + 1.6);
-    hum = { out, sources: [noise, ...tubes] };
+    }));
+    breath.start();
+    wow.start();
+    out.gain.linearRampToValueAtTime(0.055, c.currentTime + 2.5);   // about -44 dBFS: under the page, not on it
+    hum = { out, sources: [breath, wow, ...voices] };
   }
 
   function stopHum(fade = 0.12) {

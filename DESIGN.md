@@ -336,7 +336,7 @@ When every section and every project is refined, and the floor is in view (no fi
 
 ### Sound
 All sound is synthesized with Web Audio; there are no audio files. Nothing plays before a visitor gesture. HUM silences everything, and the choice persists.
-- **Office hum:** low brown noise through a 380Hz low-pass with a faint fluorescent buzz, fading in over 1.6s.
+- **Background chord:** an old synth on a worn cassette. D minor 7 (D3, A3, C4, F4) in soft triangle waves, each note a pair detuned ±4 cents, through a 900Hz low-pass. Tape wow bends every voice ±6 cents at 0.35Hz, and the chord swells ±30% over about 9s. It fades in over 2.5s to about −44 dBFS. No noise and no high notes, so it stays under the page.
 - **Key click:** a 12ms band-passed noise tick at 3.2kHz while text types.
 - **Select:** a 360Hz tone (80ms) with a short 1.8kHz tick.
 - **Refine:** three rising tones (520Hz, 660Hz, 880Hz) 70ms apart.
