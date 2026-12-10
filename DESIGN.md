@@ -277,7 +277,7 @@ Every control on the glass is a bracketed word, a number, or a framed instrument
 - **Power LED:** a 7px orange circle with glow, at the base's right.
 
 ### Top Bar
-A 2px ink frame holding the wordmark, the file path, the refined percentage with its meter, and HUM, all uppercase with glow.
+A 2px ink frame holding the wordmark, the file path, the refined percentage with its meter, the `[?]` help link, and HUM, all uppercase with glow. Below 600px the percentage drops its meter so `[?]` and HUM fit.
 
 ### Wordmark Capsule
 `GANDINI` in Michroma, tracked 0.34em, in a 2px ink pill. Hover and focus invert it to an ink pill with navy text. It links home. The favicon repeats it: an outlined capsule on navy with an orange pixel inside.
@@ -323,6 +323,12 @@ These are real `role="tab"` buttons. A file with more than one sub-section gets 
 ### Bracketed Buttons and Footer Links
 Text in brackets, uppercase, square, with no border. Hover and focus invert to an ink block; the inversion replaces the focus outline. Footer links (`[ GITHUB ]`, `[ LINKEDIN ]`) are dim at rest and full ink with glow on hover. Everywhere else, focus is a 1px dashed outline in the current colour at a 3px offset.
 
+### Welcome Emblem
+Once per visit (sessionStorage `welcomed`), after the power-on, a full-screen layer on the screen ground shows the emblem: an oval globe (rim, two straight latitude lines, two meridian ovals broken around the name) with `GANDINI` in Michroma thickened by a 9-unit ink stroke, plus a stepped meter that fills in `steps(8)`. It is the owner's chosen homage to the show's emblem, drawn as inline SVG; the help page credits it. It holds about 1.5s, then wipes away in `steps(6)`. Any key or click skips it, and the skipping key never picks a bin. Width `clamp(280px, 44vw, 640px)`.
+
+### Help
+`[?]` in the top bar, the `?` key, or `#/help` opens `help.file`: three tabs (Why this design, How to use it, Credits) read from the `#help` section of the record. Help is about the site, so it has no cluster or bin and never counts toward the percentage.
+
 ### HUM Switch
 A `HUM` label beside a 1.9em × 0.9em slot with a 1px frame and a glowing ink knob. When on, the knob sits right at full ink. When off, it sits left and everything dims with no glow. The knob travels in 3 steps over 0.2s. It is a toggle button with `aria-pressed`.
 
@@ -345,6 +351,8 @@ All sound is synthesized with Web Audio; there are no audio files. Nothing plays
 - **Key click:** a 12ms band-passed noise tick at 3.2kHz while text types.
 - **Select:** a 360Hz tone (80ms) with a short 1.8kHz tick.
 - **Refine:** three rising tones (520Hz, 660Hz, 880Hz) 70ms apart.
+- **Drop:** each digit that lands in its bin plinks (a 50ms tone between 300 and 480Hz), at most one every 45ms so a cluster patters.
+- **Bin close:** when the last digit lands, a 150Hz tone (200ms) with a short 500Hz noise thud.
 
 ## Do's and Don'ts
 

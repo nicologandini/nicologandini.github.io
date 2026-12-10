@@ -1,6 +1,6 @@
 # Severance: design notes
 
-The look the user loves and wants the site to carry. These are notes and short quotes for design reference. Severance, Lumon, and the show's names, logos and images belong to Apple TV+ and their owners. The site uses this as **homage only**: no Lumon name, logo or show asset is ever published.
+The look the user loves and wants the site to carry. These are notes and short quotes for design reference. Severance, Lumon, and the show's names, logos and images belong to Apple TV+ and their owners. The site uses this as **homage only**: no Lumon name or show asset is published. One deliberate exception, the owner's decision (2026-12-10): the welcome screen shows a hand-drawn homage to the Lumon emblem (oval globe: rim, two latitude lines, two meridian ovals broken around the name) with the surname GANDINI in place of the company name. The help page credits it as a homage and states there is no affiliation.
 
 ## Sources
 

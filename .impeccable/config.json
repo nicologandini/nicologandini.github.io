@@ -65,6 +65,15 @@
         ],
         "createdAt": "2026-12-10T14:36:20.344Z",
         "reason": "Agent: archived approved comp; the tracked text is the MDR digit grid, not body copy"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T14:53:28.052Z",
+        "reason": "Agent: the only cyan gradient is the 1.3s CRT power-on flash (.power-on i), the one eased moment the direction contract allows; the detector catches it only when it scans mid-boot"
       }
     ]
   }

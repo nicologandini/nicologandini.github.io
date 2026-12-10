@@ -21,7 +21,8 @@
 
   const NAME = record.querySelector('h1').textContent.trim();
   const home = record.querySelector('[data-view="home"]');
-  const views = [...record.querySelectorAll(':scope > section[data-label]')];
+  const views = [...record.querySelectorAll(':scope > section[data-label]:not(#help)')];
+  const help = record.querySelector('#help');   // about the site: no cluster, no bin, not counted
   const projects = record.querySelector('#projects');
   const files = [...projects.querySelectorAll('article')];
   // Refined keys: a section id ("experience") or a project ("p:gobbo").
@@ -227,6 +228,7 @@
       maxCell: 66,
       warm: !reduce.matches,
       onPick: pick,
+      onLand: () => Sound.drop(),
       onHot: (i) => {
         bins.forEach((b, j) => b.classList.toggle('is-hot', j === i));
         tags.forEach((t, j) => t.classList.toggle('is-hot', j === i));
@@ -292,7 +294,7 @@
       const bin = bins[i];
       const blink = setInterval(() => bin.classList.toggle('is-flash'), 160);
       Sound.refine();
-      field.refine(i, () => { clearInterval(blink); bin.classList.remove('is-flash'); go(it.hash); });
+      field.refine(i, () => { clearInterval(blink); bin.classList.remove('is-flash'); Sound.bin(); go(it.hash); });
     } else {
       Sound.select();
       go(it.hash);
@@ -388,7 +390,7 @@
   // ── Routing ───────────────────────────────────────────────────
   function route() {
     const [id, sub] = location.hash.replace(/^#\/?/, '').split('/');
-    const view = views.find((v) => v.id === id);
+    const view = views.find((v) => v.id === id) || (id === 'help' ? help : null);
     if (id && !view) history.replaceState(null, '', '#/');
     closeWin();
     if (view === projects) {
@@ -399,7 +401,7 @@
       document.title = i >= 0 ? `${text(files[i].querySelector('h3'))} · ${NAME}` : `Projects · ${NAME}`;
     } else {
       mountField('root');
-      if (view) { markRefined(view.id); openSection(view); }
+      if (view) { if (view !== help) markRefined(view.id); openSection(view); }
       document.title = view ? `${view.dataset.label} · ${NAME}` : `${NAME} · Personnel File`;
     }
     if (!openWin) floor.focus({ preventScroll: true });
@@ -423,6 +425,7 @@
       else if (level === 'projects') go('#/');
       return;
     }
+    if (e.key === '?') { e.preventDefault(); go('#/help'); return; }
     if (digit && items[digit - 1]) { e.preventDefault(); pick(digit - 1); return; }
     if (!openWin && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); moveFocus(e.key === 'ArrowRight' ? 1 : -1); return; }
     if (finishTyping && !['Tab', 'Shift', 'Enter'].includes(e.key)) finishTyping();
@@ -444,5 +447,27 @@
     crt.classList.add('booting');
     setTimeout(() => crt.classList.remove('booting'), 1300);
   }
-  route();
+
+  // Once per visit the welcome mark holds after power-on; any key or click skips it.
+  const welcome = $('#welcome');
+  if (sessionStorage.getItem('welcomed')) route();
+  else {
+    sessionStorage.setItem('welcomed', '1');
+    welcome.hidden = false;
+    let gone = false;
+    const leave = (e) => {
+      if (gone || (e && (e.metaKey || e.ctrlKey || e.altKey))) return;
+      gone = true;
+      clearTimeout(timer);
+      removeEventListener('keydown', leave, true);
+      welcome.removeEventListener('pointerdown', leave);
+      if (e) { e.stopImmediatePropagation(); Sound.start(); }   // a skip key must not also pick a bin
+      const done = () => { welcome.remove(); route(); };
+      if (e || reduce.matches) done();
+      else { welcome.classList.add('is-leaving'); setTimeout(done, 360); }
+    };
+    const timer = setTimeout(leave, reduce.matches ? 1400 : 2800);
+    addEventListener('keydown', leave, true);
+    welcome.addEventListener('pointerdown', leave);
+  }
 })();

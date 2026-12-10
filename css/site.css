@@ -257,6 +257,27 @@ a { color: inherit; }
 .hum[aria-pressed="false"] .hum-switch { border-color: var(--ink-dim); }
 .hum[aria-pressed="false"] .hum-switch::after { left: 0.13em; background: var(--ink-dim); box-shadow: none; }
 .hum:focus-visible { outline-offset: -6px; }
+.help-btn { font-size: 0.8em; letter-spacing: 0.12em; }
+
+/* Welcome: once per visit the mark holds on the glass after power-on, then wipes away. */
+.welcome {
+  position: absolute;
+  inset: 0;
+  z-index: 9;   /* over the screen's content, under the scanlines and the power-on flash */
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1em;
+  background: radial-gradient(120% 90% at 50% 45%, var(--navy-lift), var(--navy) 60%, var(--navy-deep));
+  text-shadow: var(--glow);
+}
+.welcome[hidden] { display: none; }
+.welcome-mark { width: clamp(280px, 44vw, 640px); height: auto; filter: drop-shadow(0 0 3px rgba(98, 216, 247, 0.8)) drop-shadow(0 0 10px rgba(98, 216, 247, 0.35)); }
+.welcome .meter-bar { width: clamp(140px, 14vw, 200px); flex: none; }
+.welcome .meter-bar i { animation: welcome-fill 1.4s steps(8) 1.1s both; }
+@keyframes welcome-fill { from { width: 0; } }
+.welcome.is-leaving { animation: welcome-out 0.36s steps(6) both; }
+@keyframes welcome-out { to { clip-path: inset(0 0 100% 0); } }
 
 /* ── The floor: field, status row, bins ─────────────────────── */
 
@@ -493,7 +514,7 @@ a { color: inherit; }
   :root { --term-size: clamp(17px, 4.8vw, 20px); }
   .mdr-top { gap: 0.6em; }
   .mdr-path #path { display: none; }
-  .mdr-progress .meter-bar { width: 3.5em; }
+  .mdr-progress .meter-bar { display: none; }   /* the % text stays; the bar makes room for [?] and HUM */
   .hum-label { display: none; }
   .mdr-bins, .mdr-bins[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4em; }
   .mdr-status #coords { display: none; }
@@ -513,7 +534,12 @@ a { color: inherit; }
   }
 }
 
+@media (max-width: 340px) {
+  .mdr-top { gap: 0.35em; padding-inline: 0.45em; }
+  .wordmark { letter-spacing: 0.24em; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .crt::after, .win.file, .cursor, .crt.booting .power-on, .crt.booting .power-on i { animation: none; }
+  .crt::after, .win.file, .cursor, .crt.booting .power-on, .crt.booting .power-on i, .welcome .meter-bar i { animation: none; }
   .hum-switch::after, .bin .meter-bar i { transition: none; }
 }
