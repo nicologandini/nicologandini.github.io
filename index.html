@@ -14,35 +14,35 @@
 </head>
 <body>
 
-  <!-- The lobby: a corridor drawn in CSS 3D by js/corridor.js. -->
-  <div id="lobby" class="state" aria-hidden="true">
-    <div class="stage" id="stage"><div class="world" id="world"></div></div>
-    <div class="lobby-vignette"></div>
-    <div class="lights-on"></div>
-  </div>
-  <div class="lobby-ui" id="lobby-ui">
-    <button type="button" id="clock-in" class="lobby-cta">[ clock in ]</button>
-    <button type="button" id="skip" class="lobby-skip" hidden>[ skip ]</button>
-  </div>
-
-  <!-- The terminal: built from #record by js/terminal.js. -->
-  <div id="terminal" class="state" hidden>
-    <div id="crt">
-      <header class="crt-head">
+  <!-- The monitor: the browser window is an MDR screen in its own bezel. js/terminal.js runs it. -->
+  <div id="monitor" class="monitor" hidden>
+    <div id="crt" class="crt">
+      <header class="mdr-top">
         <a class="wordmark" href="#/" aria-label="Nicolò Gandini, home">GANDINI</a>
+        <span class="mdr-path"><a id="up" class="btn" href="#/" hidden>[0] UP</a><span id="path">NICOLÒ GANDINI.MDR</span></span>
+        <span class="mdr-progress"><span id="pct" aria-live="polite">0% refined</span><span class="meter-bar" aria-hidden="true"><i></i></span></span>
         <button type="button" id="hum" class="hum" aria-pressed="false" aria-label="Office hum sound">
           <span class="hum-label">HUM</span><span class="hum-switch" aria-hidden="true"></span>
         </button>
       </header>
-      <nav class="anchors" id="anchors" aria-label="Sections" hidden></nav>
-      <div id="screen" class="screen" tabindex="-1"></div>
+      <main id="floor" class="floor" tabindex="-1">
+        <div id="field" class="mdr-field" aria-hidden="true"></div>
+        <div class="mdr-status">
+          <span id="coords" aria-hidden="true">0x000000 : 0x000000</span>
+          <span id="mock" class="status-mock"></span>
+          <span id="tip"></span>
+        </div>
+        <nav id="bins" class="mdr-bins" aria-label="Sections"></nav>
+      </main>
       <footer class="crt-foot">
         <a href="https://github.com/nicologandini" rel="me noopener" target="_blank">[ GITHUB ]</a>
         <a href="https://www.linkedin.com/in/nicolo-gandini" rel="me noopener" target="_blank">[ LINKEDIN ]</a>
-        <button type="button" id="clock-out">[ CLOCK OUT ]</button>
       </footer>
       <div class="dead-pixel" aria-hidden="true"></div>
+      <div class="power-on" aria-hidden="true"><i></i></div>
     </div>
+    <div class="bezel-plate" aria-hidden="true">GANDINI <span>·</span> MODEL 04</div>
+    <span class="power-led" aria-hidden="true"></span>
   </div>
 
   <!--
@@ -174,7 +174,7 @@
         <h3>Outie facts</h3>
         <ul>
           <li>Moved from Milano to Stockholm for a double degree.</li>
-          <li>Wrote a menu bar app so his back would stop hurting.</li>
+          <li>Wrote a menu bar app so my back would stop hurting.</li>
           <li>Prefers a cold corridor and a warm idea.</li>
         </ul>
       </section>
@@ -192,7 +192,6 @@
   </main>
 
   <script src="js/sound.js" defer></script>
-  <script src="js/corridor.js" defer></script>
   <script src="js/refine.js" defer></script>
   <script src="js/terminal.js" defer></script>
 </body>

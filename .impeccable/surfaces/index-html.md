@@ -5,25 +5,25 @@ primary_target: "index.html"
 related_targets: []
 ---
 
-# Surface: personal site (index.html)
+# Surface: personal site (index.html), branch design/severance-visual
 
-Scope: the whole site, one page with hash views (#/projects, #/experience, #/about, #/contact). Visitor mode: Experience.
+Scope: the whole site, one page with hash views (#/, #/projects, #/projects/<file>, #/experience, #/about, #/contact). Visitor mode: Experience.
 Audience and job: recruiters, engineers and peers who want Nicolò's projects and experience in seconds, then a link out.
-Content: mock record for design review (user decision 2026-12-10), built only from public facts plus clearly mock placeholders. Contact: GitHub and LinkedIn.
-Constraints: public repository; works without JavaScript; keyboard and reduced motion fully supported.
-Memorable moment: walking the white corridor into the CRT, then refining number clusters into project bins.
+Content: mock record for design review (user decision 2026-12-10), public facts plus mock placeholders, visibly marked as sample data. Contact: GitHub and LinkedIn.
+Constraints: public repository; works without JavaScript; keyboard and reduced motion fully supported. The world (palette, type, materials) is the one recorded in DESIGN.md; this branch changes composition, not identity.
+Memorable moment: the CRT powers on inside its own cream bezel, and every section is a cluster of scary numbers you refine into a bin.
 Unresolved: real project list and experience after November 2025; whether email is shown.
 
 ## Direction contract
 
-THESIS: The site is a severed-floor workstation: you clock in down a symmetric white corridor, enter the CRT, and read the record as an MDR terminal; projects are explored by refining number clusters into bins. Refuses the portfolio default of hero photo, skills grid and project cards.
+THESIS: The browser window is the MDR monitor: a cream toy-plastic bezel rims the viewport and the whole site is one refinement file, with sections, then projects, as number clusters refined into bins. Refuses both the portfolio default (hero, skills, cards) and the previous branch's text-first terminal: here the field leads and text arrives only inside files.
 
-OWN-WORLD: Corridor: one-point perspective, white walls, cold green carpet, flat fluorescent ceiling panels, Michroma extended signage on door plaques, a toy-like cassette-futurist CRT with trackball on a desk, one orange chair as the only warm glint. Terminal: MDR navy-black ground (#04101c), cyan phosphor text with glow and scanlines, VT323 throughout, bracketed controls, inverse selection blocks, pixel-chrome windows with inverted title bars, one orange dead pixel.
+OWN-WORLD: DESIGN.md palette and type, unchanged. Bezel in --plastic #e8e2d3 with inner rim #cbc3b0, a moulded brand plate in Michroma, and a single orange power LED as the warm glint. Screen in MDR navy #04101c with cyan phosphor #c4f5ff, glow, scanlines and glass highlight. Big VT323 digits, inverse tags on clusters, 2px-ruled bins with stepped meters, pixel-chrome file windows.
 
-STORY: The visitor understands this is Nicolò's personnel file, believes he builds with care and humor, opens PROJECTS and EXPERIENCE, and leaves through GitHub or LinkedIn.
+STORY: The visitor sees a living screen of numbers with four named clusters, understands it is Nicolò's record, refines PROJECTS to drill into seven project clusters, opens files, and leaves through GitHub or LinkedIn.
 
-FIRST VIEWPORT: Full-bleed corridor converging to a centered desk and CRT at the vanishing point; "[ clock in ]" centered near the top as the primary action; door plaques name the sections. After the dolly, the terminal: wordmark top-left, HUM toggle top-right, two typed status lines, numbered menu [1]-[4] left column, a "now refining" window under it, bracketed footer links.
+FIRST VIEWPORT: Bezel frames all four edges, about 34px desktop and 10px phone. Inside: a top bar (wordmark capsule, NICOLÒ GANDINI.MDR, % refined with meter), a full-width number field with four tagged scary clusters (PROJECTS · 7, EXPERIENCE, ABOUT, CONTACT), a status row with coordinates and the orange sample-data line, and four bins along the bottom as the primary actions. The brand plate sits on the bezel's bottom edge.
 
-FORM: Pinned by the user, ordered list position n/a; seed: none (pinned). "I want to replicate this website https://joinember.it/?ref=li-ember … the concept must be the same. It's a kind of severance (liek the tv serie) design." Signature interaction: the MDR number field with a pointer lens; refining a cluster flies its digits into the project's bin and opens the file. Motion grammar: one camera dolly, then typed text at terminal speed, stepped (steps()) UI transitions.
+FORM: Dealt surface structure "MDR full-bleed" (position 5 of 7 on the ranked list), locked by the user ("the refinement floor is fantastic"); seed:df60128c374db767. Signature interaction: refining a cluster flies its digits into the bin, which opens a file window or drills the field down one level. Motion grammar: one CRT power-on (a line opens to the full screen, then the digits warm up), then stepped UI motion and the lens; nothing else eases.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
