@@ -9,10 +9,10 @@ related_targets: []
 
 Scope: the whole site, one page with hash views (#/, #/projects, #/projects/<file>, #/experience, #/about, #/contact). Visitor mode: Experience.
 Audience and job: recruiters, engineers and peers who want Nicolò's projects and experience in seconds, then a link out.
-Content: mock record for design review (user decision 2026-12-10), public facts plus mock placeholders, visibly marked as sample data. Contact: GitHub and LinkedIn.
+Content: public facts only (user decision 2026-12-10): public GitHub repos and a one-line brief per role. No phone or email; contact is LinkedIn messages, code on GitHub.
 Constraints: public repository; works without JavaScript; keyboard and reduced motion fully supported. The world (palette, type, materials) is the one recorded in DESIGN.md; this branch changes composition, not identity.
 Memorable moment: the CRT powers on inside its own cream bezel, and every section is a cluster of scary numbers you refine into a bin.
-Unresolved: real project list and experience after November 2025; whether email is shown.
+Unresolved: nothing open.
 
 ## Direction contract
 
@@ -22,7 +22,7 @@ OWN-WORLD: DESIGN.md palette and type, unchanged. Bezel in --plastic #e8e2d3 wit
 
 STORY: The visitor sees a living screen of numbers with four named clusters, understands it is Nicolò's record, refines PROJECTS to drill into seven project clusters, opens files, and leaves through GitHub or LinkedIn.
 
-FIRST VIEWPORT: Bezel frames all four edges, about 34px desktop and 10px phone. Inside: a top bar (wordmark capsule, NICOLÒ GANDINI.MDR, % refined with meter), a full-width number field with four tagged scary clusters (PROJECTS · 7, EXPERIENCE, ABOUT, CONTACT), a status row with coordinates and the orange sample-data line, and four bins along the bottom as the primary actions. The brand plate sits on the bezel's bottom edge.
+FIRST VIEWPORT: Bezel frames all four edges, about 34px desktop and 10px phone. Inside: a top bar (wordmark capsule, NICOLÒ GANDINI.MDR, % refined with meter), a full-width number field with four tagged scary clusters (PROJECTS · 7, EXPERIENCE, ABOUT, CONTACT), a status row with coordinates and the tip, and four bins along the bottom as the primary actions. The brand plate sits on the bezel's bottom edge.
 
 FORM: Dealt surface structure "MDR full-bleed" (position 5 of 7 on the ranked list), locked by the user ("the refinement floor is fantastic"); seed:df60128c374db767. Signature interaction: refining a cluster flies its digits into the bin, which opens a file window or drills the field down one level. Motion grammar: one CRT power-on (a line opens to the full screen, then the digits warm up), then stepped UI motion and the lens; nothing else eases.
 

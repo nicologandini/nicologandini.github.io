@@ -440,8 +440,6 @@
   humBtn.addEventListener('click', () => humBtn.setAttribute('aria-pressed', String(Sound.toggle())));
 
   // ── Boot: the tube powers on, then the field warms up ─────────
-  const mock = home.querySelector('.status-mock');
-  if (mock) $('#mock').textContent = text(mock);
   monitor.hidden = false;
   if (!reduce.matches) {
     crt.classList.add('booting');
