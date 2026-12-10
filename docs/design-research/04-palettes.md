@@ -26,11 +26,10 @@ The browser window is drawn as the monitor. Its toy plastic is the same family a
 
 | Role | Hex | Token |
 |------|-----|-------|
-| Plastic body | `#e8e2d3` | `--plastic` |
-| Lit top edge | `#f1ecdf` | `--plastic-light` |
-| Shaded base | `#d8d0bc` | `--plastic-shade` |
-| Screen rim | `#cbc3b0` | `--plastic-rim` |
-| Brand plate text | `#5e5746` (4.7:1 on the shade) | `--plastic-ink` |
+| Plastic body | `#eceae3` | `--plastic` |
+| Lit top edge | `#f6f5f0` | `--plastic-light` |
+| Shaded base | `#dbd8ce` | `--plastic-shade` |
+| Screen rim | `#cdcac0` | `--plastic-rim` |
 | Power LED | `#ff6a2b` | `--orange` |
 
 ## 2. This site: the corridor (lobby)
