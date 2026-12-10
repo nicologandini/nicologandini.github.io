@@ -15,7 +15,9 @@
     };
   }
 
-  function mount({ root, field, bins, refined, onPick, onHot, onPoint }) {
+  // opts: maxCell (largest digit cell in px), warm (digits fade in as the tube warms up),
+  // onLayout(centers) after every layout, with each cluster's centre in field coordinates.
+  function mount({ root, field, bins, refined, onPick, onHot, onPoint, onLayout, maxCell = 52, warm = false }) {
     const canvas = document.createElement('canvas');
     canvas.className = 'mdr-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -31,13 +33,13 @@
     function layout() {
       const r = root.getBoundingClientRect();
       const f = field.getBoundingClientRect();
-      const h = Math.max(f.height, r.bottom - f.top);
+      const h = Math.max(field.clientHeight, r.bottom - f.top - field.clientTop); // canvas starts inside the field's top border
       dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(f.width * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${f.width}px`;
       canvas.style.height = `${h}px`;
-      cell = Math.max(28, Math.min(52, f.width / 20));
+      cell = Math.max(28, Math.min(maxCell, f.width / 20));
       const cols = Math.max(5, Math.floor(f.width / cell));
       const rows = Math.max(3, Math.floor((f.height - 8) / cell));
       const ox = (f.width - cols * cell) / 2 + cell / 2;
@@ -61,9 +63,12 @@
             const d = Math.hypot((x - k.cx) * 0.75, y - k.cy);
             if (d < best) { best = d; c = i; }
           });
-          digits.push({ x: ox + x * cell, y: oy + y * cell, v: (Math.random() * 10) | 0, ph: Math.random() * 6.283, c, a: 1, fly: null, born: 0 });
+          const born = warm ? performance.now() + Math.random() * 900 : 0;
+          digits.push({ x: ox + x * cell, y: oy + y * cell, v: (Math.random() * 10) | 0, ph: Math.random() * 6.283, c, a: warm ? 0 : 1, fly: null, born });
         }
       }
+      warm = false;   // only the first layout warms up; resizes redraw at full strength
+      if (onLayout) onLayout(centers.map((k) => ({ x: k.x, y: k.y })), cell, oy);
       kick();
     }
 
@@ -95,13 +100,13 @@
           const dx = x - pointer.x, dy = y - pointer.y;
           s += 1.15 * Math.exp(-(dx * dx + dy * dy) / lens);
         }
-        // Scary clusters breathe a little, so a patient eye can find them without the lens.
-        if (scary && !still) s *= 1 + 0.07 * Math.sin(t * 2.6 + d.c * 1.9);
-        if (scary && d.c === hot) s *= 1.4 + (still ? 0 : 0.08 * Math.sin(t * 14 + d.ph));
+        // Scary clusters stand out at rest (touch has no lens) and breathe a little.
+        if (scary) s *= 1.35 * (still ? 1 : 1 + 0.07 * Math.sin(t * 2.6 + d.c * 1.9));
+        if (scary && d.c === hot) s *= 1.25 + (still ? 0 : 0.06 * Math.sin(t * 14 + d.ph));
 
         if (d.fly) {
           const f = d.fly;
-          const p = Math.min(1, Math.max(0, (now - f.t0) / f.dur));
+          const p = Math.min(1, Math.max(0, Math.floor(((now - f.t0) / f.dur) * 8) / 8));   // stepped, 8 hops
           const e = 1 - Math.pow(1 - p, 3);
           x = f.x0 + (f.x1 - f.x0) * e;
           y = f.y0 + (f.y1 - f.y0) * e - Math.sin(p * Math.PI) * cell * 1.2;
@@ -110,7 +115,7 @@
           if (p >= 1) { d.fly = null; d.v = (Math.random() * 10) | 0; d.a = 0; d.born = now; }
           busy = true;
         } else if (d.a < 1) {
-          d.a = Math.min(1, (now - d.born) / 700);
+          d.a = Math.max(0, Math.min(1, Math.floor(((now - d.born) / 700) * 4) / 4));
           a = d.a;
           busy = true;
         }
@@ -174,7 +179,7 @@
         if (!reduce.matches) {
           for (const d of digits) {
             if (d.c !== i || d.fly) continue;
-            d.fly = { x0: d.x, y0: d.y, x1, y1, s0: hot === i ? 1.4 : 1, t0: now + n * 35, dur: 650 };
+            d.fly = { x0: d.x, y0: d.y, x1, y1, s0: 1.35 * (hot === i ? 1.25 : 1), t0: now + n * 35, dur: 650 };
             n++;
           }
         }

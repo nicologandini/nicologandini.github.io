@@ -20,6 +20,51 @@
         ],
         "createdAt": "2026-12-10T12:55:04.595Z",
         "reason": "builder, from the brief: CRT scanlines and pixel-window title bars of the pinned reference terminal"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T14:23:55.000Z",
+        "reason": "builder, from the brief: the beige monitor bezel is the cassette-futurism molded plastic recorded in docs/design-research (plastic #e8e2d3), not a page background"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "docs/design-research/comps/refinement-floor.html"
+        ],
+        "createdAt": "2026-12-10T14:36:20.297Z",
+        "reason": "Agent: archived approved comp, frozen as a record; CRT phosphor glow is sanctioned by the brief"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "docs/design-research/comps/refinement-floor.html"
+        ],
+        "createdAt": "2026-12-10T14:36:20.317Z",
+        "reason": "Agent: archived approved comp; beige bezel is the pinned cassette-futurism plastic"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/design-research/comps/refinement-floor.html"
+        ],
+        "createdAt": "2026-12-10T14:36:20.331Z",
+        "reason": "Agent: archived approved comp kept verbatim as a record; the shipped bezel plate was darkened to 4.7:1 (--plastic-ink #5e5746)"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "docs/design-research/comps/refinement-floor.html"
+        ],
+        "createdAt": "2026-12-10T14:36:20.344Z",
+        "reason": "Agent: archived approved comp; the tracked text is the MDR digit grid, not body copy"
       }
     ]
   }

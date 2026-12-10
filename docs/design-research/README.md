@@ -16,6 +16,7 @@ Chosen since: the terminal is **Severance MDR navy with cyan phosphor**, not Emb
 | [palette.html](palette.html) | The same palettes as a visual swatch board (open it in a browser) |
 | [05-symbols-and-type.md](05-symbols-and-type.md) | Type, the symbol vocabulary, and the style rules |
 | [symbols/](symbols/) | SVG drawings of each symbol (our own work) |
+| [comps/refinement-floor.html](comps/refinement-floor.html) | The approved comp for the "Refinement Floor" direction (monitor bezel, two-level number field, bins). Open it in a browser |
 | `captures/` | **Local only, git-ignored.** Screenshots of Ember and Severance stills, Ember's CSS/JS for study. Not ours to publish. They stay on this machine |
 
 Related, at the repository root:

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T13:09:06.369Z",
+  "generatedAt": "2026-12-10T14:40:06.787Z",
   "title": "Design System: Nicolò Gandini · Personnel File",
   "extensions": {
     "colorMeta": {
@@ -124,81 +124,6 @@
           "#ffe9e1"
         ]
       },
-      "wall": {
-        "role": "neutral",
-        "displayName": "Office White",
-        "canonical": "oklch(95.5% 0.005 165.0)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242525",
-          "#404341",
-          "#5f6260",
-          "#808381",
-          "#a2a6a4",
-          "#c7cac9",
-          "#eeeeee"
-        ]
-      },
-      "end-wall": {
-        "role": "neutral",
-        "displayName": "End Wall",
-        "canonical": "oklch(97.1% 0.003 174.5)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242525",
-          "#404242",
-          "#5f6261",
-          "#808382",
-          "#a3a6a5",
-          "#c8c9c9",
-          "#eeeeee"
-        ]
-      },
-      "ceiling": {
-        "role": "neutral",
-        "displayName": "Ceiling Grey",
-        "canonical": "oklch(91.7% 0.007 174.4)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#232625",
-          "#3f4342",
-          "#5d6361",
-          "#7e8482",
-          "#a1a6a5",
-          "#c7cac9",
-          "#eeefee"
-        ]
-      },
-      "skirting": {
-        "role": "neutral",
-        "displayName": "Skirting",
-        "canonical": "oklch(86.5% 0.011 167.8)",
-        "tonalRamp": [
-          "#0a0b0b",
-          "#222624",
-          "#3d4441",
-          "#5b6360",
-          "#7c8581",
-          "#9fa7a4",
-          "#c5cac8",
-          "#edefee"
-        ]
-      },
-      "carpet": {
-        "role": "neutral",
-        "displayName": "Cold Carpet",
-        "canonical": "oklch(45.9% 0.048 154.9)",
-        "tonalRamp": [
-          "#090c0a",
-          "#1b291f",
-          "#2e4937",
-          "#4b6a55",
-          "#6c8b76",
-          "#90ae99",
-          "#bccfc2",
-          "#eaf0ec"
-        ]
-      },
       "plastic": {
         "role": "neutral",
         "displayName": "Cassette Plastic",
@@ -214,292 +139,185 @@
           "#efeeec"
         ]
       },
-      "divider": {
+      "plastic-light": {
         "role": "neutral",
-        "displayName": "Partition Green",
-        "canonical": "oklch(75.1% 0.028 162.9)",
+        "displayName": "Lit Plastic",
+        "canonical": "oklch(94.3% 0.018 89.4)",
         "tonalRamp": [
-          "#090c0b",
-          "#1e2723",
-          "#36473e",
-          "#53665d",
-          "#74887d",
-          "#97aaa0",
-          "#c1ccc6",
-          "#ecefed"
+          "#0c0b09",
+          "#27251f",
+          "#464236",
+          "#666154",
+          "#878274",
+          "#aaa597",
+          "#ccc9c1",
+          "#efeeec"
         ]
       },
-      "chair": {
-        "role": "tertiary",
-        "displayName": "Chair Orange",
-        "canonical": "oklch(63.1% 0.184 36.4)",
+      "plastic-shade": {
+        "role": "neutral",
+        "displayName": "Plastic Shade",
+        "canonical": "oklch(85.9% 0.028 88.8)",
         "tonalRamp": [
-          "#160603",
-          "#470d00",
-          "#771d00",
-          "#ab2f00",
-          "#d94d23",
-          "#fd7853",
-          "#ffb49f",
-          "#ffe9e3"
+          "#0c0b09",
+          "#27251f",
+          "#464236",
+          "#666154",
+          "#878274",
+          "#aaa597",
+          "#ccc9c1",
+          "#efeeec"
         ]
       },
-      "trackball": {
+      "plastic-rim": {
         "role": "neutral",
-        "displayName": "Trackball Slate",
-        "canonical": "oklch(32.1% 0.025 221.8)",
+        "displayName": "Glass Rim",
+        "canonical": "oklch(81.9% 0.027 87.9)",
         "tonalRamp": [
-          "#090c0c",
-          "#1e272a",
-          "#35454b",
-          "#52656b",
-          "#73868d",
-          "#96a9af",
-          "#c0cbcf",
-          "#eceff0"
+          "#0c0b09",
+          "#27251f",
+          "#464236",
+          "#666154",
+          "#878274",
+          "#aaa597",
+          "#ccc9c1",
+          "#efeeec"
         ]
       },
-      "trackball-highlight": {
+      "plastic-ink": {
         "role": "neutral",
-        "displayName": "Trackball Highlight",
-        "canonical": "oklch(56.1% 0.034 217.8)",
+        "displayName": "Plate Ink",
+        "canonical": "oklch(45.8% 0.028 88.3)",
         "tonalRamp": [
-          "#090c0d",
-          "#1b272b",
-          "#2f464d",
-          "#4c666e",
-          "#6c8890",
-          "#90aab2",
-          "#bdccd1",
-          "#ebeff1"
-        ]
-      },
-      "plaque-paper": {
-        "role": "neutral",
-        "displayName": "Plaque Paper",
-        "canonical": "oklch(98.3% 0.002 165.1)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242525",
-          "#414242",
-          "#606261",
-          "#818382",
-          "#a4a5a5",
-          "#c8c9c9",
-          "#eeeeee"
-        ]
-      },
-      "plaque-ink": {
-        "role": "neutral",
-        "displayName": "Plaque Ink",
-        "canonical": "oklch(30.5% 0.024 178.4)",
-        "tonalRamp": [
-          "#090c0b",
-          "#1f2725",
-          "#364642",
-          "#536661",
-          "#748782",
-          "#97aaa5",
-          "#c1ccc9",
-          "#ecefee"
-        ]
-      },
-      "sign-ink": {
-        "role": "neutral",
-        "displayName": "Sign Ink",
-        "canonical": "oklch(48.6% 0.024 173.1)",
-        "tonalRamp": [
-          "#0a0c0b",
-          "#1f2724",
-          "#364641",
-          "#546660",
-          "#748781",
-          "#98aaa4",
-          "#c1ccc8",
-          "#ecefee"
-        ]
-      },
-      "lobby-ink": {
-        "role": "neutral",
-        "displayName": "Department Navy",
-        "canonical": "oklch(26.7% 0.035 217.2)",
-        "tonalRamp": [
-          "#090c0d",
-          "#1a272b",
-          "#2e464d",
-          "#4b666e",
-          "#6b8890",
-          "#8fabb3",
-          "#bccdd1",
-          "#eaeff1"
-        ]
-      },
-      "lobby-ink-lit": {
-        "role": "neutral",
-        "displayName": "Lit Department Navy",
-        "canonical": "oklch(33.7% 0.047 217.4)",
-        "tonalRamp": [
-          "#080c0d",
-          "#16282d",
-          "#254851",
-          "#426873",
-          "#628a95",
-          "#87acb7",
-          "#b8ced4",
-          "#e9f0f2"
-        ]
-      },
-      "lobby-paper": {
-        "role": "neutral",
-        "displayName": "Sign Paper",
-        "canonical": "oklch(96.4% 0.014 207.9)",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#212627",
-          "#3a4446",
-          "#586465",
-          "#798587",
-          "#9ca7a9",
-          "#c4cbcc",
-          "#edefef"
-        ]
-      },
-      "sign-wire": {
-        "role": "neutral",
-        "displayName": "Sign Wire",
-        "canonical": "oklch(76.5% 0.016 175.6)",
-        "tonalRamp": [
-          "#0a0b0b",
-          "#212625",
-          "#3a4542",
-          "#586461",
-          "#798682",
-          "#9ca8a4",
-          "#c4cbc9",
-          "#edefee"
+          "#0c0b09",
+          "#27251f",
+          "#464236",
+          "#666154",
+          "#878274",
+          "#aaa597",
+          "#ccc9c1",
+          "#efeeec"
         ]
       }
     },
     "typographyMeta": {
       "terminal": {
         "displayName": "Terminal",
-        "purpose": "Every line on the MDR screen. Headings are framed or inverted, never larger."
+        "purpose": "Every line on the glass; all other screen sizes are em fractions of it. Ligatures off."
       },
       "terminal-meta": {
         "displayName": "Terminal meta",
-        "purpose": "Dim uppercase dates and places under an item."
+        "purpose": "Place and dates under an item, uppercase, dim."
       },
-      "terminal-label": {
-        "displayName": "Footer label",
-        "purpose": "Bracketed footer links."
+      "label": {
+        "displayName": "Label",
+        "purpose": "Cluster tags (tracked 0.14em) and window tabs (tracked 0.06em), uppercase."
+      },
+      "bin-name": {
+        "displayName": "Bin name",
+        "purpose": "Section or project name inside a bin, uppercase, balanced wrap."
+      },
+      "status": {
+        "displayName": "Status",
+        "purpose": "Coordinates, sample-data line and tip under the field, uppercase, dim."
       },
       "window-bar": {
         "displayName": "Window bar",
-        "purpose": "Window titles, navy on ink."
+        "purpose": "Lowercase file name in navy on the ink title bar."
+      },
+      "footer-link": {
+        "displayName": "Footer link",
+        "purpose": "Bracketed GitHub and LinkedIn links under the bins."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "GANDINI in the top-bar capsule."
+      },
+      "brand-plate": {
+        "displayName": "Brand plate",
+        "purpose": "GANDINI · MODEL 04 moulded into the bezel base; 8px on phones."
+      },
+      "record-title": {
+        "displayName": "Record title",
+        "purpose": "The no-JavaScript record's h1."
       },
       "record-body": {
         "displayName": "Record body",
         "purpose": "The no-JavaScript record, 68ch column."
-      },
-      "lobby-sign": {
-        "displayName": "Lobby sign",
-        "purpose": "The hanging [ clock in ] sign and the [ skip ] tab."
-      },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "The capsule wordmark at the terminal top left."
-      },
-      "plaque": {
-        "displayName": "Plaque",
-        "purpose": "Door plaques naming the four sections in the corridor (corridor units)."
-      },
-      "end-wall-mark": {
-        "displayName": "End-wall mark",
-        "purpose": "The name on the corridor far wall (corridor units); 46px with 8px top padding in portrait."
       }
     },
     "shadows": [
       {
         "name": "phosphor-glow",
-        "value": "0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)",
-        "purpose": "text-shadow on all terminal text at rest; removed inside inverse blocks."
+        "value": "0 0 2px rgba(196, 245, 255, 0.9), 0 0 9px rgba(98, 216, 247, 0.5), 0 0 22px rgba(98, 216, 247, 0.2)",
+        "purpose": "text-shadow on all text on the glass at rest; removed inside inverse blocks."
       },
       {
-        "name": "frame-glow",
-        "value": "0 0 14px rgba(98,216,247,.22)",
-        "purpose": "Window frames."
+        "name": "field-glow",
+        "value": "drop-shadow(0 0 3px rgba(98, 216, 247, 0.75))",
+        "purpose": "filter on the canvas of digits."
       },
       {
-        "name": "wordmark-glow",
-        "value": "0 0 10px rgba(98,216,247,.25)",
-        "purpose": "Wordmark capsule."
-      },
-      {
-        "name": "hatch-glow",
-        "value": "0 0 8px rgba(98,216,247,.45)",
-        "purpose": "Hatch blocks beside view titles."
-      },
-      {
-        "name": "cursor-glow",
-        "value": "0 0 6px rgba(98,216,247,.8)",
+        "name": "small-glow",
+        "value": "0 0 6px rgba(98, 216, 247, 0.8)",
         "purpose": "Block cursor and HUM knob."
       },
       {
+        "name": "window-lift",
+        "value": "0 0 14px rgba(98, 216, 247, 0.22), 0 18px 40px rgba(0, 0, 0, 0.55)",
+        "purpose": "File window only: the one cast shadow on the glass."
+      },
+      {
         "name": "dead-pixel-glow",
-        "value": "0 0 6px rgba(255,106,43,.85)",
-        "purpose": "The dead pixel only."
+        "value": "0 0 6px rgba(255, 106, 43, 0.85)",
+        "purpose": "Dead pixel."
+      },
+      {
+        "name": "power-led",
+        "value": "0 0 6px rgba(255, 106, 43, 0.9), inset 0 -1px 1px rgba(0, 0, 0, 0.25)",
+        "purpose": "Power LED on the bezel."
+      },
+      {
+        "name": "sample-data-glow",
+        "value": "0 0 8px rgba(255, 106, 43, 0.45)",
+        "purpose": "text-shadow on the orange sample-data line."
+      },
+      {
+        "name": "glass-rim",
+        "value": "0 0 0 3px #cbc3b0, 0 0 0 5px #d8d0bc, inset 0 0 70px rgba(0, 0, 0, 0.75)",
+        "purpose": "Seam between plastic and glass, plus the vignette."
+      },
+      {
+        "name": "plate-emboss",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.6)",
+        "purpose": "text-shadow under the brand plate lettering."
       },
       {
         "name": "scanlines",
-        "value": "repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.26) 2px 4px)",
-        "purpose": "One layer over the whole screen (background, not shadow)."
-      },
-      {
-        "name": "bezel-vignette",
-        "value": "inset 0 0 14vmin rgba(0,0,0,.6)",
-        "purpose": "One layer over the whole screen; carries the flicker."
-      },
-      {
-        "name": "plaque-contact",
-        "value": "0 14px 22px -14px rgba(20,40,36,.45)",
-        "purpose": "Corridor door plaques."
-      },
-      {
-        "name": "sign-contact",
-        "value": "0 10px 24px -12px rgba(15,42,49,.6)",
-        "purpose": "The hanging clock-in sign."
+        "value": "repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.26) 2px 4px)",
+        "purpose": "One background layer over the whole glass, above windows."
       }
     ],
     "motion": [
       {
-        "name": "lights-on",
-        "value": "1.15s linear; opacity 1, .25, .9, .08, .55, 0 by 52%",
-        "purpose": "Corridor fluorescent start on entering the lobby."
+        "name": "power-on-line",
+        "value": "0.75s cubic-bezier(0.7, 0, 0.3, 1)",
+        "purpose": "The single eased motion: a bright line opens to the full tube."
       },
       {
-        "name": "camera-dolly",
-        "value": "3600ms cubic ease-in-out, 3-unit footstep bob over 9 cycles, settling",
-        "purpose": "The one walk from the door to the CRT. Skippable; skipped under reduced motion."
-      },
-      {
-        "name": "ease-out",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "CRT expansion only: clip-path from the glass rectangle (16px round) to full window over 0.8s."
-      },
-      {
-        "name": "typing",
-        "value": "max(90, chars / 2.2) chars per second",
-        "purpose": "Each view types in at most about 2.2s; key click every third character; any input completes it; instant under reduced motion."
+        "name": "power-on-out",
+        "value": "0.5s 0.75s ease-out",
+        "purpose": "The power-on flash fades out; then the field warms up."
       },
       {
         "name": "window-wipe",
         "value": "0.32s steps(6)",
-        "purpose": "Windows open top to bottom (MDR bar: 0.3s steps(5))."
+        "purpose": "File windows wipe open top to bottom (clip-path)."
       },
       {
         "name": "meter-fill",
         "value": "0.6s steps(8)",
-        "purpose": "Bin meters filling on refine."
+        "purpose": "Bin meters fill."
       },
       {
         "name": "hum-knob",
@@ -507,182 +325,175 @@
         "purpose": "HUM switch knob travel."
       },
       {
-        "name": "bin-gulp",
-        "value": "0.5s steps(2) x3",
-        "purpose": "Bin flashes inverse as refined digits arrive (digits fly 650ms, staggered 35ms)."
-      },
-      {
-        "name": "blink",
+        "name": "cursor-blink",
         "value": "1s steps(1) infinite",
         "purpose": "Block cursor."
       },
       {
-        "name": "flicker",
-        "value": "8s steps(1) infinite; vignette to .88 at 41%, .93 at 77%",
-        "purpose": "Screen flicker."
+        "name": "glass-flicker",
+        "value": "8s steps(1) infinite",
+        "purpose": "Glass highlight dips to 60% for one beat."
       },
       {
-        "name": "swap",
-        "value": "0.08s to 0.12s",
-        "purpose": "Colour swaps on controls; effectively instant."
+        "name": "refine-fly",
+        "value": "650ms in 8 hops, 35ms stagger",
+        "purpose": "Cluster digits arc into the bin (canvas, stepped progress)."
+      },
+      {
+        "name": "bin-flash",
+        "value": "160ms toggle",
+        "purpose": "Bin toggles .is-flash (the hot inversion) while digits fly."
+      },
+      {
+        "name": "warm-up",
+        "value": "700ms in 4 steps, within 900ms",
+        "purpose": "Digits fade in after power-on (canvas)."
+      },
+      {
+        "name": "typing",
+        "value": ">= 90 chars/s, <= ~2.2s per file",
+        "purpose": "Files type in; any key or click completes."
       }
     ],
     "breakpoints": [
       {
         "name": "phone",
         "value": "600px"
-      },
-      {
-        "name": "portrait",
-        "value": "(orientation: portrait)"
       }
     ]
   },
   "components": [
     {
-      "name": "Bracketed Button",
+      "name": "Cluster Tags",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Inverse chip naming a scary cluster; hot adds a 2px offset outline; refined goes hollow and dashed.",
+      "html": "<div class=\"ds-screen\"><span class=\"ds-tag\">EXPERIENCE</span> <span class=\"ds-tag ds-hot\">ABOUT</span> <span class=\"ds-tag ds-done\">PROJECTS · 7</span></div>",
+      "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-tag{display:inline-block;margin:6px;padding:0 .45em;font-size:.78em;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--ink);border:1px solid var(--ink);text-shadow:none} .ds-tag.ds-hot,.ds-tag:hover{outline:2px solid var(--ink);outline-offset:2px} .ds-tag.ds-done{background:var(--navy);color:var(--ink-dim);border-style:dashed} .ds-tag.ds-done:hover{color:var(--ink)}"
+    },
+    {
+      "name": "Bin with Stepped Meter",
       "kind": "button",
-      "refersTo": "button-bracket",
-      "description": "Every terminal action: a bracketed uppercase word that inverts to an ink block on hover and focus.",
-      "html": "<div class=\"ds-glass\"><a class=\"ds-btn\" href=\"#\">[ CODE ]</a> <a class=\"ds-btn\" href=\"#\">[ DOWNLOAD ]</a></div>",
-      "css": ".ds-glass { background: var(--navy, #04101c); color: var(--ink, #c4f5ff); font-family: var(--font-term, VT323, ui-monospace, monospace); font-size: 22px; line-height: 1.3; padding: 16px; } .ds-btn { display: inline-block; padding: 0.15em 0.35em; text-decoration: none; text-transform: uppercase; color: inherit; text-shadow: var(--glow, 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)); transition: background-color 0.08s, color 0.08s; } .ds-btn:hover, .ds-btn:focus-visible { background: var(--ink, #c4f5ff); color: var(--navy, #04101c); text-shadow: none; outline: none; }"
-    },
-    {
-      "name": "Numbered Menu",
-      "kind": "nav",
-      "refersTo": "menu-item",
-      "description": "Home navigation: [n] LABEL > dim hint, one per line; the active line is an inverse block.",
-      "html": "<div class=\"ds-glass\"><div><a class=\"ds-menu is-active\" href=\"#\">[1] Projects<span class=\"ds-hint\"> &gt; 7 files to refine</span></a></div><div><a class=\"ds-menu\" href=\"#\">[2] Experience<span class=\"ds-hint\"> &gt; work, school, outside</span></a></div><div><a class=\"ds-menu\" href=\"#\">[3] About<span class=\"ds-hint\"> &gt; outie facts</span></a></div></div>",
-      "css": ".ds-glass { background: var(--navy, #04101c); color: var(--ink, #c4f5ff); font-family: var(--font-term, VT323, ui-monospace, monospace); font-size: 22px; line-height: 1.3; padding: 16px; } .ds-menu { display: inline-block; padding: 0.28em 0.5em; margin: 0.1em 0 0 -0.5em; text-decoration: none; text-transform: uppercase; color: inherit; text-shadow: var(--glow, 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)); transition: background-color 0.08s, color 0.08s; } .ds-hint { color: var(--ink-dim, rgba(196,245,255,.64)); } .ds-menu.is-active, .ds-menu:hover, .ds-menu:focus-visible { background: var(--ink, #c4f5ff); color: var(--navy, #04101c); text-shadow: none; outline: none; } .ds-menu.is-active .ds-hint, .ds-menu:hover .ds-hint, .ds-menu:focus-visible .ds-hint { color: rgba(4,16,28,.62); }"
-    },
-    {
-      "name": "Hatched Title and Inverse Sub-heading",
-      "kind": "custom",
-      "refersTo": "heading-inverse",
-      "description": "View titles sit between two hatch blocks; sub-sections are tight ink blocks. Headings never grow in size.",
-      "html": "<div class=\"ds-glass\"><div class=\"ds-title\" role=\"heading\" aria-level=\"1\"><span class=\"ds-hatch\"></span><span>EXPERIENCE</span><span class=\"ds-hatch\"></span></div><div class=\"ds-head\"><span>WORK</span></div><div class=\"ds-item\">&gt; PLC PROGRAMMER, AUTOMATION SOLUTION S.R.L.</div><div class=\"ds-meta\">BUSTO ARSIZIO, ITALY · SEP 2018 – DEC 2020</div></div>",
-      "css": ".ds-glass { background: var(--navy, #04101c); color: var(--ink, #c4f5ff); font-family: var(--font-term, VT323, ui-monospace, monospace); font-size: 22px; line-height: 1.3; padding: 16px; text-shadow: var(--glow, 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)); } .ds-title { display: flex; align-items: center; gap: 1ch; text-transform: uppercase; margin-bottom: 1.1em; } .ds-hatch { width: 4em; height: 0.95em; background: repeating-linear-gradient(to bottom, var(--ink, #c4f5ff) 0 2px, transparent 2px 4px); box-shadow: 0 0 8px rgba(98,216,247,.45); } .ds-head { text-transform: uppercase; margin: 1em 0 0.2em; } .ds-head span { display: inline-block; padding: 0 0.45em; background: var(--ink, #c4f5ff); color: var(--navy, #04101c); text-shadow: none; } .ds-item { margin-top: 1.1em; padding-left: 2ch; text-indent: -2ch; text-transform: uppercase; } .ds-meta { padding-left: 2ch; color: var(--ink-dim, rgba(196,245,255,.64)); text-transform: uppercase; font-size: 0.84em; }"
-    },
-    {
-      "name": "Pixel-chrome Window",
-      "kind": "card",
-      "refersTo": "window-bar",
-      "description": "A 2px ink frame with an inverted, scanlined title bar and a 5x5 pixel X; the body is transparent glass. Wipes in with steps(6).",
-      "html": "<div class=\"ds-glass\"><div class=\"ds-win\" role=\"region\" aria-label=\"now refining\"><div class=\"ds-win-bar\"><span>now refining</span><button class=\"ds-win-x\" type=\"button\" aria-label=\"Close now refining\"><svg viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><g fill=\"#04101c\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\"/></g></svg></button></div><div class=\"ds-win-body\"><p>MSC THESIS, KTH ROYAL INSTITUTE OF TECHNOLOGY</p><p><span class=\"ds-meter\" style=\"--p:64\"><i></i></span> 64% REFINED</p></div></div></div>",
-      "css": ".ds-glass { background: var(--navy, #04101c); color: var(--ink, #c4f5ff); font-family: var(--font-term, VT323, ui-monospace, monospace); font-size: 22px; line-height: 1.3; padding: 16px; } .ds-win { max-width: 36em; border: 2px solid var(--ink, #c4f5ff); box-shadow: 0 0 14px rgba(98,216,247,.22); text-shadow: var(--glow, 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)); animation: ds-win-in 0.32s steps(6) both; } @keyframes ds-win-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } } .ds-win-bar { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.04em 0.4em 0.04em 0.5em; background: var(--ink, #c4f5ff) repeating-linear-gradient(to bottom, transparent 0 2px, rgba(4,16,28,.14) 2px 3px); color: var(--navy, #04101c); text-shadow: none; font-size: 0.72em; letter-spacing: 0.06em; } .ds-win-x { display: grid; place-items: center; width: 1.15em; height: 1.15em; padding: 0; background: none; border: 1px solid var(--navy, #04101c); cursor: pointer; } .ds-win-x svg { width: 0.62em; height: 0.62em; display: block; } .ds-win-x:hover, .ds-win-x:focus-visible { background: var(--navy, #04101c); outline: none; } .ds-win-x:hover rect, .ds-win-x:focus-visible rect { fill: var(--ink, #c4f5ff); } .ds-win-body { padding: 0.55em 0.8em 0.8em; } .ds-win-body p { margin: 0; } .ds-win-body p + p { margin-top: 0.35em; } .ds-meter { position: relative; display: inline-block; width: 8em; height: 0.62em; border: 1px solid var(--ink, #c4f5ff); vertical-align: middle; } .ds-meter i { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) * var(--p) / 100); background: repeating-linear-gradient(90deg, var(--ink, #c4f5ff) 0 0.5em, transparent 0.5em 0.64em); } @media (prefers-reduced-motion: reduce) { .ds-win { animation: none; } }"
-    },
-    {
-      "name": "MDR Bin with Stepped Meter",
-      "kind": "custom",
       "refersTo": "bin",
-      "description": "One project bin under the number field: dim two-digit number, uppercase name, stepped meter; hot and hover invert.",
-      "html": "<div class=\"ds-glass ds-bins\"><button class=\"ds-bin\" type=\"button\" aria-label=\"File 1: Gobbo\"><span class=\"ds-bin-no\">01</span><span class=\"ds-bin-name\">Gobbo</span><span class=\"ds-meter\" style=\"--p:100\"><i></i></span></button><button class=\"ds-bin is-hot\" type=\"button\" aria-label=\"File 2: Social MatchUP\"><span class=\"ds-bin-no\">02</span><span class=\"ds-bin-name\">Social MatchUP</span><span class=\"ds-meter\" style=\"--p:0\"><i></i></span></button></div>",
-      "css": ".ds-glass { background: var(--navy, #04101c); color: var(--ink, #c4f5ff); font-family: var(--font-term, VT323, ui-monospace, monospace); font-size: 22px; line-height: 1.3; padding: 16px; } .ds-bins { display: grid; grid-template-columns: repeat(2, 8em); gap: 0.5em; } .ds-bin { display: grid; gap: 0.18em; padding: 0.2em 0.5em 0.4em; border: 2px solid var(--ink, #c4f5ff); background: none; color: var(--ink, #c4f5ff); font: inherit; text-align: left; text-shadow: var(--glow, 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)); cursor: pointer; transition: background-color 0.08s, color 0.08s; min-width: 0; } .ds-bin-no { font-size: 0.78em; color: var(--ink-dim, rgba(196,245,255,.64)); } .ds-bin-name { font-size: 0.74em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-meter { position: relative; display: inline-block; width: 8em; height: 0.62em; border: 1px solid var(--ink, #c4f5ff); vertical-align: middle; } .ds-meter i { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) * var(--p) / 100); background: repeating-linear-gradient(90deg, var(--ink, #c4f5ff) 0 0.5em, transparent 0.5em 0.64em); } .ds-bin .ds-meter { width: auto; height: 0.5em; } .ds-bin .ds-meter i { transition: width 0.6s steps(8); } .ds-bin:hover, .ds-bin:focus-visible, .ds-bin.is-hot { background: var(--ink, #c4f5ff); color: var(--navy, #04101c); text-shadow: none; outline: none; } .ds-bin:hover .ds-bin-no, .ds-bin:focus-visible .ds-bin-no, .ds-bin.is-hot .ds-bin-no { color: rgba(4,16,28,.7); } .ds-bin:hover .ds-meter, .ds-bin:focus-visible .ds-meter, .ds-bin.is-hot .ds-meter { border-color: var(--navy, #04101c); } .ds-bin:hover .ds-meter i, .ds-bin:focus-visible .ds-meter i, .ds-bin.is-hot .ds-meter i { background: repeating-linear-gradient(90deg, var(--navy, #04101c) 0 0.5em, transparent 0.5em 0.64em); }"
+      "description": "Primary action under the field: number, name, meter in a 2px frame; hot, hover, focus and flash invert.",
+      "html": "<div class=\"ds-screen\"><a class=\"ds-bin\" href=\"#\"><span class=\"ds-no\">01</span><span class=\"ds-name\">PROJECTS</span><span class=\"ds-meter\"><i></i></span></a></div>",
+      "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-meter{position:relative;display:block;height:.5em;border:1px solid var(--ink)} .ds-meter i{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) * .6);background:repeating-linear-gradient(90deg,var(--ink) 0 .5em,transparent .5em .64em)} .ds-bin{display:grid;gap:.15em;width:12em;padding:.2em .55em .45em;border:2px solid var(--ink);color:var(--ink);text-decoration:none} .ds-no{font-size:.74em;color:var(--ink-dim)} .ds-name{font-size:.8em;line-height:1.1;text-transform:uppercase} .ds-bin:hover,.ds-bin:focus-visible{background:var(--ink);color:var(--navy);text-shadow:none;outline:none} .ds-bin:hover .ds-no,.ds-bin:focus-visible .ds-no{color:rgba(4,16,28,.7)} .ds-bin:hover .ds-meter,.ds-bin:focus-visible .ds-meter{border-color:var(--navy)} .ds-bin:hover .ds-meter i,.ds-bin:focus-visible .ds-meter i{background:repeating-linear-gradient(90deg,var(--navy) 0 .5em,transparent .5em .64em)}"
     },
     {
-      "name": "Terminal Header: Wordmark, HUM Switch, Dead Pixel",
+      "name": "Pixel-chrome File Window with Tabs",
+      "kind": "card",
+      "refersTo": "window",
+      "description": "Navy window over the field: ink title bar with the lowercase file name, 5x5 pixel close, role=tab tabs with an inverse active chip.",
+      "html": "<div class=\"ds-screen\"><div class=\"ds-win\"><div class=\"ds-bar\"><span>experience.file</span><button class=\"ds-x\" aria-label=\"Close experience.file\"><svg viewBox=\"0 0 5 5\" width=\"10\" height=\"10\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><g fill=\"#04101c\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\"/></g></svg></button></div><div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">WORK</button><button role=\"tab\" aria-selected=\"false\">SCHOOL</button></div><div class=\"ds-body\">&gt; PLC PROGRAMMER<br><span class=\"ds-meta\">SEP 2018 – DEC 2020</span></div></div></div>",
+      "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-win{border:2px solid var(--ink);background:var(--navy);box-shadow:0 0 14px rgba(98,216,247,.22),0 18px 40px rgba(0,0,0,.55);max-width:28em} .ds-bar{display:flex;justify-content:space-between;align-items:center;padding:.04em .4em .04em .5em;background:var(--ink) repeating-linear-gradient(to bottom,transparent 0 2px,rgba(4,16,28,.14) 2px 3px);color:var(--navy);text-shadow:none;font-size:.72em;letter-spacing:.06em} .ds-x{display:grid;place-items:center;width:1.15em;height:1.15em;border:1px solid var(--navy);background:none;padding:0;cursor:pointer} .ds-x:hover,.ds-x:focus-visible{background:var(--navy);outline:none} .ds-x:hover rect,.ds-x:focus-visible rect{fill:var(--ink)} .ds-tabs{display:flex;gap:.2em;padding:.2em .5em;border-bottom:1px solid var(--ink-faint);font-size:.78em} .ds-tabs button{font:inherit;background:none;border:0;padding:.15em .45em;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;text-shadow:inherit} .ds-tabs button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em} .ds-tabs [aria-selected=true],.ds-tabs [aria-selected=true]:hover{background:var(--ink);color:var(--navy);text-shadow:none;text-decoration:none} .ds-tabs [aria-selected=true]:focus-visible{outline:1px dashed var(--ink);outline-offset:2px} .ds-body{padding:.7em .9em .9em;text-transform:uppercase} .ds-meta{padding-left:2ch;color:var(--ink-dim);font-size:.84em}"
+    },
+    {
+      "name": "Top Bar: Wordmark, Progress, HUM",
       "kind": "nav",
       "refersTo": "wordmark",
-      "description": "Michroma wordmark in a 2px ink capsule, the stepped HUM toggle, and the one orange dead pixel on the glass.",
-      "html": "<div class=\"ds-glass ds-head-row\"><a class=\"ds-wordmark\" href=\"#\">GANDINI</a><button class=\"ds-hum\" type=\"button\" aria-pressed=\"true\" aria-label=\"Office hum sound\">HUM<span class=\"ds-switch\" aria-hidden=\"true\"></span></button><span class=\"ds-dead\" aria-hidden=\"true\"></span></div>",
-      "css": ".ds-glass { background: var(--navy, #04101c); color: var(--ink, #c4f5ff); font-family: var(--font-term, VT323, ui-monospace, monospace); font-size: 22px; line-height: 1.3; padding: 16px; } .ds-head-row { position: relative; display: flex; align-items: center; justify-content: space-between; } .ds-wordmark { font-family: var(--font-sign, Michroma, Eurostile, sans-serif); font-size: 14px; letter-spacing: 0.34em; color: var(--ink, #c4f5ff); text-decoration: none; text-shadow: var(--glow, 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)); padding: 0.55em 0.3em 0.55em 0.64em; border: 2px solid var(--ink, #c4f5ff); border-radius: 999px; box-shadow: 0 0 10px rgba(98,216,247,.25); } .ds-wordmark:hover, .ds-wordmark:focus-visible { background: var(--ink, #c4f5ff); color: var(--navy, #04101c); text-shadow: none; outline: none; } .ds-hum { display: flex; align-items: center; gap: 0.45em; font: inherit; font-size: 0.8em; letter-spacing: 0.12em; color: var(--ink, #c4f5ff); background: none; border: 0; text-shadow: var(--glow, 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)); cursor: pointer; } .ds-switch { position: relative; width: 1.9em; height: 0.9em; border: 1px solid currentColor; } .ds-switch::after { content: \"\"; position: absolute; top: 0.13em; left: 1.05em; width: 0.62em; height: 0.5em; background: currentColor; box-shadow: 0 0 6px rgba(98,216,247,.8); transition: left 0.2s steps(3); } .ds-hum[aria-pressed=\"false\"] { color: var(--ink-dim, rgba(196,245,255,.64)); text-shadow: none; } .ds-hum[aria-pressed=\"false\"] .ds-switch::after { left: 0.13em; box-shadow: none; } .ds-hum:focus-visible { outline: 1px dashed currentColor; outline-offset: 3px; } .ds-dead { position: absolute; right: 4px; top: 100%; width: 6px; height: 6px; background: var(--orange, #ff6a2b); box-shadow: 0 0 6px rgba(255,106,43,.85); }"
+      "description": "2px-framed bar: Michroma capsule wordmark, file path, percent refined with meter, HUM toggle.",
+      "html": "<div class=\"ds-screen\"><header class=\"ds-top\"><a class=\"ds-word\" href=\"#\">GANDINI</a><span class=\"ds-path\">NICOLÒ GANDINI.MDR</span><span class=\"ds-pct\">27% REFINED <span class=\"ds-meter\" style=\"width:5em\"><i></i></span></span><button class=\"ds-hum\" aria-pressed=\"true\">HUM <span class=\"ds-sw\"></span></button></header></div>",
+      "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-meter{position:relative;display:block;height:.5em;border:1px solid var(--ink)} .ds-meter i{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) * .6);background:repeating-linear-gradient(90deg,var(--ink) 0 .5em,transparent .5em .64em)} .ds-top{display:flex;align-items:center;gap:1.2em;padding:.25em .7em;border:2px solid var(--ink);text-transform:uppercase;font-size:18px} .ds-word{font-family:Michroma,Eurostile,sans-serif;font-size:12px;letter-spacing:.34em;padding:.5em .3em .5em .64em;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none} .ds-word:hover,.ds-word:focus-visible{background:var(--ink);color:var(--navy);text-shadow:none;outline:none} .ds-path{flex:1;text-align:center} .ds-pct{display:flex;align-items:center;gap:1ch} .ds-hum{font:inherit;color:inherit;background:none;border:0;display:flex;align-items:center;gap:.45em;font-size:.8em;letter-spacing:.12em;cursor:pointer;text-shadow:inherit} .ds-sw{position:relative;width:1.9em;height:.9em;border:1px solid var(--ink)} .ds-sw::after{content:'';position:absolute;top:.13em;left:1.05em;width:.62em;height:.5em;background:var(--ink);box-shadow:0 0 6px rgba(98,216,247,.8);transition:left .2s steps(3)} .ds-hum[aria-pressed=false]{color:var(--ink-dim)} .ds-hum[aria-pressed=false] .ds-sw{border-color:var(--ink-dim)} .ds-hum[aria-pressed=false] .ds-sw::after{left:.13em;background:var(--ink-dim);box-shadow:none} .ds-hum:focus-visible{outline:1px dashed currentColor;outline-offset:3px}"
     },
     {
-      "name": "Block Cursor and Typed Line",
-      "kind": "custom",
-      "description": "A typed status line ending in the glowing ink block cursor, blinking with steps(1).",
-      "html": "<div class=\"ds-glass\"><div class=\"ds-ln\">PERSONNEL FILE OPEN. PLEASE ENJOY EACH FILE EQUALLY.<span class=\"ds-cursor\" aria-hidden=\"true\"></span></div><div class=\"ds-ln ds-mock\">RECORD STATUS: SAMPLE DATA, PENDING REVIEW.</div></div>",
-      "css": ".ds-glass { background: var(--navy, #04101c); color: var(--ink, #c4f5ff); font-family: var(--font-term, VT323, ui-monospace, monospace); font-size: 22px; line-height: 1.3; padding: 16px; text-shadow: var(--glow, 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)); } .ds-ln + .ds-ln { margin-top: 0.55em; } .ds-cursor { display: inline-block; width: 0.55em; height: 0.95em; margin-left: 2px; vertical-align: -0.1em; background: var(--ink, #c4f5ff); box-shadow: 0 0 6px rgba(98,216,247,.8); animation: ds-blink 1s steps(1) infinite; } @keyframes ds-blink { 50% { opacity: 0; } } .ds-mock { color: var(--orange, #ff6a2b); text-shadow: 0 0 8px rgba(255,106,43,.45); } @media (prefers-reduced-motion: reduce) { .ds-cursor { animation: none; } }"
-    },
-    {
-      "name": "Hanging Clock-in Sign",
+      "name": "Bracketed Button and Footer Link",
       "kind": "button",
-      "refersTo": "lobby-sign",
-      "description": "The corridor CTA: VT323 lowercase on department navy, hung by two wires; lights up in phosphor on hover.",
-      "html": "<div class=\"ds-ceiling\"><button class=\"ds-hang\" type=\"button\">[ clock in ]</button></div>",
-      "css": ".ds-ceiling { background: var(--wall, #edf1ef); padding: 56px 16px 24px; text-align: center; overflow: hidden; } .ds-hang { position: relative; font-family: var(--font-term, VT323, ui-monospace, monospace); font-size: 26px; letter-spacing: 0.14em; padding: 10px 16px; background: var(--lobby-ink, #0f2a31); color: #e9f6f8; border: 0; cursor: pointer; box-shadow: 0 10px 24px -12px rgba(15,42,49,.6); transition: background-color 0.12s, color 0.12s; } .ds-hang::before, .ds-hang::after { content: \"\"; position: absolute; bottom: 100%; width: 2px; height: 60px; background: #a9b6b2; } .ds-hang::before { left: 18%; } .ds-hang::after { right: 18%; } .ds-hang:hover, .ds-hang:focus-visible { background: #163d47; color: var(--ink, #c4f5ff); text-shadow: var(--glow, 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)); outline: 1px dashed var(--lobby-ink, #0f2a31); outline-offset: 4px; }"
+      "refersTo": "button-bracket",
+      "description": "Controls written as bracketed words; hover and focus invert. Footer links rest dim.",
+      "html": "<div class=\"ds-screen\"><a class=\"ds-btn\" href=\"#\">[ CODE ]</a> <a class=\"ds-btn\" href=\"#\">[ DOWNLOAD ]</a><div class=\"ds-foot\"><a href=\"#\">[ GITHUB ]</a><a href=\"#\">[ LINKEDIN ]</a></div></div>",
+      "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-btn{display:inline-block;padding:.15em .35em;color:var(--ink);text-decoration:none;text-transform:uppercase} .ds-btn:hover,.ds-btn:focus-visible{background:var(--ink);color:var(--navy);text-shadow:none;outline:none} .ds-foot{display:flex;justify-content:center;gap:24px;margin-top:16px;font-size:16px;letter-spacing:.08em;text-shadow:none} .ds-foot a{color:var(--ink-dim);text-decoration:none;padding:.3em .2em} .ds-foot a:hover,.ds-foot a:focus-visible{color:var(--ink);text-shadow:var(--glow);outline:1px dashed currentColor;outline-offset:3px}"
     },
     {
-      "name": "Door Plaque",
+      "name": "Typed Lines and Block Cursor",
       "kind": "custom",
-      "refersTo": "plaque",
-      "description": "Blade sign naming a section in the corridor: Michroma uppercase, wide tracking, plaque paper with a grey rule and a soft contact shadow.",
-      "html": "<div class=\"ds-corridor\"><div class=\"ds-plaque\">PROJECTS</div><div class=\"ds-plaque\">EXPERIENCE</div></div>",
-      "css": ".ds-corridor { display: flex; gap: 24px; flex-wrap: wrap; padding: 24px; background: var(--wall, #edf1ef); } .ds-plaque { display: grid; place-items: center; padding: 14px 18px 14px calc(18px + 0.3em); background: #f8faf9; border: 3px solid #b9c4c0; box-shadow: 0 14px 22px -14px rgba(20,40,36,.45); font-family: var(--font-sign, Michroma, Eurostile, sans-serif); font-size: 20px; letter-spacing: 0.3em; color: #22332f; white-space: nowrap; }"
+      "refersTo": "terminal",
+      "description": "Character-grid lines: > items with 2ch hanging indent, - sub-points at 4ch, 8ch key rows, a blinking block cursor.",
+      "html": "<div class=\"ds-screen\"><div class=\"ds-item\">&gt; SOCIAL MATCHUP</div><div class=\"ds-row\"><span class=\"k\">YEAR</span><span>2024</span></div><div class=\"ds-row\"><span class=\"k\">STACK</span><span>UNITY, META QUEST 3</span></div><div class=\"ds-sub\">- A cooperative game for children.<span class=\"ds-cur\"></span></div></div>",
+      "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-item{padding-left:2ch;text-indent:-2ch;text-transform:uppercase} .ds-row{display:grid;grid-template-columns:8ch 1fr;text-transform:uppercase} .ds-row .k{color:var(--ink-dim)} .ds-sub{margin-top:.4em;padding-left:4ch;text-indent:-2ch} .ds-cur{display:inline-block;width:.55em;height:.95em;margin-left:2px;vertical-align:-.1em;background:var(--ink);box-shadow:0 0 6px rgba(98,216,247,.8);animation:ds-blink 1s steps(1) infinite} @keyframes ds-blink{50%{opacity:0}} @media (prefers-reduced-motion:reduce){.ds-cur{animation:none}}"
+    },
+    {
+      "name": "Monitor Bezel",
+      "kind": "custom",
+      "refersTo": "brand-plate",
+      "description": "Cream plastic rim lit from above, rim rings around the glass, embossed brand plate and orange power LED.",
+      "html": "<div class=\"ds-mon\"><div class=\"ds-glass\"><span class=\"ds-status\">RECORD STATUS: SAMPLE DATA, PENDING REVIEW.</span></div><div class=\"ds-plate\">GANDINI <span>·</span> MODEL 04</div><span class=\"ds-led\"></span></div>",
+      "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-mon{position:relative;height:220px;padding:24px 24px 38px;background:linear-gradient(180deg,var(--plastic-light) 0%,var(--plastic) 40%,var(--plastic-shade) 100%)} .ds-glass{height:100%;display:grid;place-items:center;border-radius:26px / 30px;background:radial-gradient(125% 100% at 50% 44%,#0b2338 0%,var(--navy) 60%,#020910 100%);box-shadow:0 0 0 3px var(--plastic-rim),0 0 0 5px var(--plastic-shade),inset 0 0 70px rgba(0,0,0,.75);background-clip:padding-box;position:relative;overflow:hidden} .ds-glass::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.26) 2px 4px)} .ds-status{font-family:VT323,monospace;font-size:15px;letter-spacing:.1em;color:var(--orange);text-shadow:0 0 8px rgba(255,106,43,.45)} .ds-plate{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-family:Michroma,Eurostile,sans-serif;font-size:10px;letter-spacing:.42em;color:var(--plastic-ink);text-shadow:0 1px 0 rgba(255,255,255,.6);white-space:nowrap} .ds-plate span{margin:0 .4em} .ds-led{position:absolute;right:42px;bottom:16px;width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 6px rgba(255,106,43,.9),inset 0 -1px 1px rgba(0,0,0,.25)}"
     }
   ],
   "narrative": {
-    "northStar": "The Severed-Floor Workstation",
-    "overview": "The site is two rooms joined by one camera move. The first is a corridor: a symmetric, one-point-perspective hallway of white walls, cold green carpet and flat fluorescent ceiling panels, with extended-sans door plaques naming the sections and a toy-like cassette-futurist CRT with a keyboard and a trackball on a desk at the vanishing point. The second is the inside of that CRT: an MDR-style terminal on navy-black glass, where everything is cyan phosphor text with glow and scanlines, set in one bitmap face. The visitor clocks in, walks the corridor, and the terminal grows out of the glass to fill the window.\n\nBoth rooms are calm, cold and orderly, and both are faintly funny. The corridor is bright, flat and quiet, shaded only by face brightness and soft contact shadows. The terminal is dense, typed and stepped: text arrives character by character, controls are bracketed words, selection is a solid inverse block, and windows are pixel chrome. Exactly one warm colour exists in the whole building, and it appears only where something is off: the orange chair, the dead pixel, the sample-data marker.\n\nThe reference is pinned by the user (the joinember.it concept, a Severance homage). The world is an homage, not a brand: it carries no show names, logos or assets.",
+    "northStar": "The Refinement Floor",
+    "overview": "**Creative North Star: \"The Refinement Floor\"**\n\nThe browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge and one orange power LED. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are \"scary\", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.\n\nThe world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Exactly one warm colour exists, and it marks what is off or alive: the power LED, the dead pixel, the sample-data line.\n\nThe world is an homage, not a brand: no show names, logos or assets appear anywhere. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.",
     "keyCharacteristics": [
-      "Two palettes, never mixed: a pale cool corridor and a navy-and-phosphor terminal.",
-      "Two voices: VT323 for everything the terminal says, Michroma for signage and the wordmark.",
-      "A text-only symbol vocabulary: `[ ]`, `[n]`, `> `, `- `, a block cursor, and one 5x5 pixel X.",
-      "One eased camera dolly and one eased CRT expansion; every UI transition after that is stepped.",
-      "Phosphor glow and scanlines are the material of the screen, not decoration.",
-      "Orange marks the one thing that is wrong in each room."
+      "Two materials, never mixed: cream plastic outside the glass, navy and phosphor inside it.",
+      "Two voices: VT323 for everything the screen says, Michroma for names pressed or printed on the hardware.",
+      "A text-only symbol vocabulary: `[ ]`, `[n]`, `> `, `- `, `·`, a block cursor and one 5x5 pixel X.",
+      "Inversion is the only emphasis: tags, hot bins, the active tab and hovered controls are ink blocks.",
+      "One eased CRT power-on; every other transition is stepped.",
+      "Phosphor glow and scanlines are the material of the glass, not decoration."
     ],
     "rules": [
       {
         "name": "The One Warm Thing Rule",
-        "body": "Orange is the only warm hue on the site, and it marks what is off: the chair in the corridor, the dead pixel on the glass, the sample-data marker while mock content ships. No orange buttons, links, headings, hovers or highlights. The sample-data marker leaves with the mock content.",
+        "body": "Orange is the only warm hue, and it marks what is off or alive: the power LED, the dead pixel, and the sample-data marker while mock content ships. No orange buttons, links, headings, hovers or highlights. The sample-data marker leaves with the mock content.",
         "section": "colors"
       },
       {
         "name": "The Single Phosphor Rule",
-        "body": "Terminal text is one ink at three strengths: full, 64%, 16% (16% for rules only). Emphasis is made by inversion (ink block, navy text), never by a second colour, weight or size jump.",
+        "body": "Text on the glass is one ink at three strengths: full, 64%, and 16% for rules only. Emphasis is inversion (ink block, navy text), never a second colour, a heavier weight or a size jump.",
         "section": "colors"
       },
       {
-        "name": "The Two Rooms Rule",
-        "body": "Corridor colours stay in the corridor and terminal colours stay in the terminal. The crossings are deliberate and few: the desk CRT shows the terminal palette, the hanging sign lights up in phosphor ink and glow on hover, and the favicon is the wordmark capsule with the dead pixel.",
+        "name": "The Plastic Outside Rule",
+        "body": "Plastic tokens live only on the bezel (body, rim, plate, LED housing) and screen tokens only inside the glass. The two meet at the rim ring and nowhere else.",
         "section": "colors"
       },
       {
         "name": "The Two Voices Rule",
-        "body": "VT323 speaks: every sentence, control, label and the lobby sign. Michroma names: the wordmark, the end-wall mark, door plaques and the record's title. Michroma is always uppercase, always tracked 0.16em or wider, and never sets a sentence.",
+        "body": "VT323 speaks: every sentence, control, label, digit and file. Michroma names: the wordmark, the brand plate and the record's title. Michroma is always uppercase, tracked 0.3em or wider, and never sets a sentence.",
         "section": "typography"
       },
       {
         "name": "The Character Grid Rule",
-        "body": "The terminal is a character grid. Ligatures are off (`font-variant-ligatures: none`). Indents, gutters and key columns are measured in `ch` (2ch hanging indents, 8ch key column, 1ch gaps). Hierarchy comes from case, inversion and hatching, never from bold or a larger size; smaller sizes (0.7em to 0.84em) only demote.",
+        "body": "The screen is a character grid. Ligatures are off (`font-variant-ligatures: none`). Indents, gutters and key columns are measured in `ch`: 2ch hanging indents, 4ch for sub-points, an 8ch key column, 1ch gaps. Hierarchy comes from case and inversion; smaller sizes (0.7em to 0.84em) only demote.",
         "section": "typography"
       },
       {
         "name": "The Uppercase Index Rule",
-        "body": "Labels, titles, menu items, list items, rows, window status lines and controls are uppercase; running prose stays in sentence case.",
+        "body": "Tags, bins, tabs, status lines, rows, items and controls are uppercase. Running prose stays in sentence case. File names in window bars are lowercase (`experience.file`), like names on a disk.",
         "section": "typography"
       },
       {
         "name": "The Light Not Shadow Rule",
-        "body": "Inside the terminal, nothing casts a shadow; things glow. The detector's dark-glow and repeating-stripes findings on this site are this rule at work and are sanctioned in `.impeccable/config.json`.",
+        "body": "On the glass, things glow; the file window's lift is the single cast shadow. The detector's dark-glow, repeating-stripes and cream-palette findings are this world's materials and are sanctioned in `.impeccable/config.json`.",
         "section": "elevation"
       },
       {
         "name": "The Glass Covers Everything Rule",
-        "body": "Scanlines and vignette sit above every terminal layer except the dead pixel's own stacking, so windows and the field read as images on the same glass.",
+        "body": "Scanlines and the highlight stack above the field, tags, windows and the dead pixel, so everything reads as an image on the same glass. Only the power-on flash sits above them. On phones the docked bottom sheet sits above the glass layers.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do write every terminal control as bracketed or numbered text (`[ GITHUB ]`, `[1] PROJECTS`, `[0] BACK`) and show its active state as the ink-block inversion.",
-      "Do keep terminal text to one ink at full, 64% and (for rules only) 16% strength, with the phosphor glow on at rest and off inside inverse blocks.",
-      "Do mark headings with the hatched title or the inverse sub-heading, never with size or weight.",
-      "Do step every UI transition with `steps()`; reserve easing for the camera dolly and the CRT expansion.",
-      "Do keep Michroma uppercase and tracked 0.16em or wider, on names only.",
-      "Do keep orange to the chair, the dead pixel and the sample-data marker, and remove the marker with the mock content.",
-      "Do honour reduced motion with the same record: no dolly, no wipes, no blinking, instant typing.",
-      "Do start sound only after a gesture and keep HUM able to silence all of it."
+      "**Do** frame the whole viewport in the cream bezel (`bezel` on the top and sides, plus the 14px plate strip at the base) and keep every screen element inside the glass.",
+      "**Do** show every hot, hovered or active state as the ink-block inversion: tags, bins, the active tab, buttons, the wordmark.",
+      "**Do** mark refined work by going hollow (navy fill, dim text, dashed border), never by a new colour.",
+      "**Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.",
+      "**Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on.",
+      "**Do** keep Michroma uppercase, tracked 0.3em or wider, and on names only.",
+      "**Do** keep orange to the power LED, the dead pixel and the sample-data marker, and remove the marker with the mock content.",
+      "**Do** give reduced-motion visitors the same record: no power-on, no fly, no wipes, no blinking, instant typing.",
+      "**Do** start sound only after a gesture, and keep HUM able to silence all of it."
     ],
     "donts": [
-      "Don't add a second warm colour, or use orange for buttons, links, hovers or highlights.",
-      "Don't use cyan as a text or fill colour; it is the colour of the glow only.",
-      "Don't set sentences, lowercase or body text in Michroma.",
-      "Don't add rounded cards, drop shadows or filled panels inside the terminal; frames are 2px or 1px square ink strokes and window bodies are transparent.",
-      "Don't add icon fonts or pictogram glyphs; the symbol set is `[ ]`, `[n]`, `> `, `- `, the block cursor and the 5x5 pixel X.",
-      "Don't ease UI transitions smoothly or add a second camera move.",
-      "Don't remove the phosphor glow or the scanlines to satisfy a generic dark-glow or stripes check; they are the screen's material and sanctioned in `.impeccable/config.json`.",
-      "Don't use show names, logos or assets; the world is an homage, not a brand."
+      "**Don't** add a second warm colour, or use orange for buttons, links, hovers or highlights.",
+      "**Don't** use cyan as a text or fill colour; it is the colour of the glow only.",
+      "**Don't** bring plastic tokens onto the glass or screen tokens onto the bezel.",
+      "**Don't** set sentences, lowercase or body text in Michroma.",
+      "**Don't** add rounded cards, filled panels or extra cast shadows on the glass. Frames are 2px or 1px square ink strokes, and the file window is the one object that lifts.",
+      "**Don't** add icon fonts or pictogram glyphs; the symbol set is `[ ]`, `[n]`, `> `, `- `, `·`, the block cursor and the 5x5 pixel X.",
+      "**Don't** ease UI transitions smoothly or add a second eased motion beside the power-on.",
+      "**Don't** remove the phosphor glow, the scanlines or the cream bezel to satisfy a generic dark-glow, stripes or cream-palette check. They are the world's materials and are sanctioned in `.impeccable/config.json`.",
+      "**Don't** use show names, logos or assets; the world is an homage, not a brand."
     ]
   }
 }
