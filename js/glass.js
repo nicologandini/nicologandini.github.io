@@ -2,11 +2,15 @@
 // bows straight lines. An SVG displacement filter does the bending; this file draws its map,
 // keeps it sized to the screen, and sends clicks to what the visitor sees under the pointer.
 // If the browser cannot keep the screen smooth with the filter on, the glass goes flat.
+// Only Chromium browsers get it: Safari and every iPhone browser (all WebKit) tear the filter into
+// stale patches, and Firefox draws it too slowly. Elsewhere the number field bends itself (js/refine.js).
 (() => {
   const K = 0.027;     // curvature on wide screens: how far the corners pull in, as a share of half the screen
   const PHONE = 0.45;  // phones bend this share of K (lower = flatter), so changing K moves both
   const phone = matchMedia('(max-width: 600px)');   // same breakpoint as the CSS
   let k = K;
+  const able = !!navigator.userAgentData;   // only Chromium browsers have it
+  const curve = () => K * (phone.matches ? PHONE : 1);
   const crt = document.getElementById('crt');
   const map = document.getElementById('glass-map');
   const bend = document.getElementById('glass-bend');
@@ -55,7 +59,7 @@
     const r = crt.getBoundingClientRect();
     left = r.left;
     top = r.top;
-    const nk = K * (phone.matches ? PHONE : 1);
+    const nk = curve();
     if (Math.round(r.width) === w && Math.round(r.height) === h && nk === k) return;
     k = nk;
     w = Math.round(r.width);
@@ -91,6 +95,7 @@
 
   // Turned on once the monitor shows; then a short check that frames still come in time.
   function start() {
+    if (!able) return;
     measure();
     if (!w || !h) return;
     on = true;
@@ -107,5 +112,5 @@
     requestAnimationFrame(tick);
   }
 
-  window.Glass = { start, toSource, get on() { return on; } };
+  window.Glass = { start, toSource, able, curve, get on() { return on; } };
 })();
