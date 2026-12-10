@@ -151,7 +151,7 @@ components:
 
 The browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge and one orange power LED. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are "scary", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.
 
-The world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Exactly one warm colour exists, and it marks what is off or alive: the power LED, the dead pixel, the sample-data line.
+The world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Exactly one warm colour exists, and it marks what is off or alive: the power LED and the dead pixel.
 
 The world is an homage, not a brand: the show is named only in the help file, and none of its logos or assets appear. The globe emblem is the one drawn homage, hand-made with the surname in place of the company name. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.
 
@@ -176,7 +176,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor, wit
 - **Ghost Phosphor** (`ink-faint`, ink at 16%): hairlines only. The rule under the window tabs and the scrollbar thumb. Never text.
 
 ### Tertiary
-- **Signal Orange** (`orange`): the only warm colour. The 7px power LED on the bezel, the 6px dead pixel on the glass, the sample-data status line (with an orange glow), and the pixel inside the favicon capsule.
+- **Signal Orange** (`orange`): the only warm colour. The 7px power LED on the bezel, the 6px dead pixel on the glass, and the pixel inside the favicon capsule.
 
 ### Neutral
 - **MDR Navy** (`navy`): the screen ground, the text inside every inverse block, and the fill of the file window and of a refined tag.
@@ -187,7 +187,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor, wit
 - **Plate Ink** (`plastic-ink`): the brand plate's lettering, darkened to clear 4.5:1 on the shaded base it sits on.
 
 ### Named Rules
-**The One Warm Thing Rule.** Orange is the only warm hue, and it marks what is off or alive: the power LED, the dead pixel, and the sample-data marker while mock content ships. No orange buttons, links, headings, hovers or highlights. The sample-data marker leaves with the mock content.
+**The One Warm Thing Rule.** Orange is the only warm hue, and it marks what is off or alive: the power LED and the dead pixel. No orange buttons, links, headings, hovers or highlights.
 
 **The Single Phosphor Rule.** Text on the glass is one ink at three strengths: full, 64%, and 16% for rules only. Emphasis is inversion (ink block, navy text), never a second colour, a heavier weight or a size jump.
 
@@ -207,7 +207,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor, wit
 - **Label** (0.78em, uppercase): cluster tags tracked 0.14em; window tabs tracked 0.06em.
 - **Terminal meta** (0.84em, uppercase, dim): place and dates under an item.
 - **Window bar** (0.72em, tracked 0.06em): the file name, lowercase, in navy on ink.
-- **Status** (0.7em, tracked 0.1em, uppercase, dim): coordinates, sample-data line, the tip.
+- **Status** (0.7em, tracked 0.1em, uppercase, dim): coordinates and the tip.
 - **HUM and `[?]`** (0.8em, tracked 0.12em, uppercase).
 - **Footer link** (`clamp(14px, 1.1vw, 17px)`, tracked 0.08em).
 - **Emblem lettering** (Michroma 400, 92 units in the emblem's 1000-unit box, tracked 8 units, stroked to weight): `GANDINI` inside the globe. It is drawn artwork, so it scales with the emblem, not with the type ramp.
@@ -227,7 +227,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor, wit
 
 **The glass.** A full-height column with four bands:
 1. **Top bar.** A 2px ink frame, `max(clamp(12px, 2vw, 26px), 1em + 4px)` below the glass edge and inset by `pad-x`. It holds the emblem badge on the left, the file path in the centre (`[0] UP` before it when drilled down), the percent refined with a 6em meter, `[?]`, and HUM on the right.
-2. **Floor.** The field flexes to fill, with a minimum of 9em, between two 2px ink rules. Under it sit the status row (coordinates left, sample-data line centre, tip right) and the bins.
+2. **Floor.** The field flexes to fill, with a minimum of 9em, between two 2px ink rules. Under it sit the status row (coordinates left, tip right) and the bins.
 3. **Bins.** Four equal columns at the root. On the projects level they auto-fit at `minmax(5.4em, 1fr)` with a 0.5em gap.
 4. **Footer.** A centred row of bracketed links.
 
@@ -248,7 +248,7 @@ Two kinds of depth, one per material. The plastic is lit from above: a vertical 
 - **Field glow** (`filter: drop-shadow(0 0 3px rgba(98,216,247,.75))`): the canvas of digits.
 - **Small glow** (`box-shadow: 0 0 6px rgba(98,216,247,.8)`): the block cursor and the HUM knob.
 - **Window lift** (`box-shadow: 0 0 14px rgba(98,216,247,.22), 0 18px 40px rgba(0,0,0,.55)`): the file window only.
-- **Orange glow** (`box-shadow: 0 0 6px rgba(255,106,43,.85)` on the dead pixel; `.9` plus an inset on the LED; `text-shadow: 0 0 8px` at `.45` on the sample-data line).
+- **Orange glow** (`box-shadow: 0 0 6px rgba(255,106,43,.85)` on the dead pixel; `.9` plus an inset on the LED).
 - **Glass rim** (`box-shadow: 0 0 0 3px plastic-rim, 0 0 0 5px plastic-shade, inset 0 0 70px rgba(0,0,0,.75)`): the seam between the plastic and the glass, plus the vignette.
 - **Plate emboss** (`text-shadow: 0 1px 0 rgba(255,255,255,.6)`): brand plate lettering.
 - **Scanlines** (`repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.26) 2px 4px)`): one layer over the whole glass.
@@ -358,7 +358,7 @@ All sound is synthesized with Web Audio; there are no audio files. Nothing plays
 - **Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.
 - **Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on.
 - **Do** keep Michroma uppercase, tracked 0.3em or wider when set as type, and on names only.
-- **Do** keep orange to the power LED, the dead pixel and the sample-data marker, and remove the marker with the mock content.
+- **Do** keep orange to the power LED and the dead pixel.
 - **Do** give reduced-motion visitors the same record: no power-on, no fly, no wipes, no blinking, instant typing.
 - **Do** start sound only after a gesture, and keep HUM able to silence all of it.
 
