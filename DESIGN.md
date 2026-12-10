@@ -68,7 +68,7 @@ rounded:
 spacing:
   bezel: "clamp(10px, 2.4vw, 36px)"
   chin: "clamp(20px, 2.6vw, 34px)"
-  bevel: "clamp(3px, 0.6vw, 8px)"
+  bevel: "clamp(4px, 0.75vw, 10px)"
   pad-x: "clamp(14px, 3vw, 48px)"
   gap: "0.5em"
   indent: "2ch"
@@ -236,10 +236,10 @@ Two kinds of depth, one per material. The plastic is lit from above: a vertical 
 - **Field glow** (`filter: drop-shadow(0 0 3px rgba(98,216,247,.75))`): the canvas of digits.
 - **Small glow** (`box-shadow: 0 0 6px rgba(98,216,247,.8)`): the block cursor and the HUM knob.
 - **Window lift** (`box-shadow: 0 0 14px rgba(98,216,247,.22), 0 18px 40px rgba(0,0,0,.55)`): the file window only.
-- **Bevel** (`.monitor::before`, `bevel` wide, 3–8px): a thin slope down into the tube, a vertical gradient from shadow under the top lip (`#9f9b8e`) to light at the base (`#f5f3ed`), with a 1px inset shadow and a 1px white lip. With the curved glass on, it bends with the tube, so it stays a thin rim at the corners.
+- **Bevel** (`.monitor::before`, `bevel` wide, 4–10px): a thin slope down into the tube, a vertical gradient from shadow under the top lip (`#9f9b8e`) to light at the base (`#f5f3ed`), with a 1px inset shadow and a 1px white lip. With the curved glass on, it bends with the tube, so it stays a thin rim at the corners.
 - **Glass seam and bulge** (`box-shadow: inset 0 0 0 1px rgba(24,22,17,.8), inset 0 0 90px rgba(0,0,0,.8), inset 0 0 16px rgba(0,0,0,.6)`): a 1px dark seam where tube meets plastic, drawn inside the glass so it bends with it, and the convex glass falling off into shadow at its edges.
 - **Glass sheen** (`.crt::after`): a soft reflection at the top left, a faint dome of light across the top, and corners darkened to 32%, so the glass reads convex.
-- **Curved glass** (`js/glass.js`, an SVG `feDisplacementMap` on `.crt`): the whole screen, every layer of UI included, bends like a curved CRT tube seen through a wide-angle lens. Horizontal lines bow more the further they are from the middle row, vertical lines the further from the middle column, and the corners pull in by 4.5% of half the screen. Clicks go to what the visitor sees under the pointer, through the same curve. If frames average slower than 40ms, the glass goes flat.
+- **Curved glass** (`js/glass.js`, an SVG `feDisplacementMap` on `.crt`): the whole screen, every layer of UI included, bends like a curved CRT tube seen through a wide-angle lens. Horizontal lines bow more the further they are from the middle row, vertical lines the further from the middle column, and the corners pull in by 3.5% of half the screen (`K`). At 600px and below the curve is 0.6 × `K`, so changing `K` moves both. Clicks go to what the visitor sees under the pointer, through the same curve. If frames average slower than 40ms, the glass goes flat.
 - **Scanlines** (`repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.26) 2px 4px)`): one layer over the whole glass.
 
 ### Named Rules

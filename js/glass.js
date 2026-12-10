@@ -3,7 +3,10 @@
 // keeps it sized to the screen, and sends clicks to what the visitor sees under the pointer.
 // If the browser cannot keep the screen smooth with the filter on, the glass goes flat.
 (() => {
-  const K = 0.045;   // curvature: how far the corners pull in, as a share of half the screen
+  const K = 0.035;     // curvature on wide screens: how far the corners pull in, as a share of half the screen
+  const PHONE = 0.6;   // phones bend this share of K, so changing K moves both
+  const phone = matchMedia('(max-width: 600px)');   // same breakpoint as the CSS
+  let k = K;
   const crt = document.getElementById('crt');
   const map = document.getElementById('glass-map');
   const bend = document.getElementById('glass-bend');
@@ -12,20 +15,20 @@
   // Where the content seen at a point on the glass really sits. A CRT curve: horizontal lines bow
   // more the further they are from the middle row, vertical lines the further from the middle column.
   function offset(nx, ny) {
-    return { dx: nx * K * ny * ny * (w / 2), dy: ny * K * nx * nx * (h / 2) };
+    return { dx: nx * k * ny * ny * (w / 2), dy: ny * k * nx * nx * (h / 2) };
   }
 
   // The displacement map: red moves pixels sideways, green up and down, 128 means stay.
   // It reaches PAD px past every edge, so the image's soft border never lands on the screen,
   // and so it also covers the bevel around the screen (2 × --bevel larger), which bends with it.
-  const PAD = 20;
+  const PAD = 24;   // at least 2 × the widest --bevel (10px), plus slack
   function draw() {
     const n = 128;
     const c = document.createElement('canvas');
     c.width = c.height = n;
     const g = c.getContext('2d');
     const img = g.createImageData(n, n);
-    const scale = K * Math.max(w, h) * 1.3;   // covers the largest offset both ways, margin included
+    const scale = k * Math.max(w, h) * 1.3;   // covers the largest offset both ways, margin included
     for (let j = 0; j < n; j++) {
       for (let i = 0; i < n; i++) {
         const x = -PAD + ((i + 0.5) / n) * (w + 2 * PAD), y = -PAD + ((j + 0.5) / n) * (h + 2 * PAD);
@@ -52,7 +55,9 @@
     const r = crt.getBoundingClientRect();
     left = r.left;
     top = r.top;
-    if (Math.round(r.width) === w && Math.round(r.height) === h) return;
+    const nk = K * (phone.matches ? PHONE : 1);
+    if (Math.round(r.width) === w && Math.round(r.height) === h && nk === k) return;
+    k = nk;
     w = Math.round(r.width);
     h = Math.round(r.height);
     if (w && h) draw();

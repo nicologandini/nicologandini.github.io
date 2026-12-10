@@ -52,7 +52,7 @@
   --font-sign: "Michroma", "Eurostile", "Microgramma", sans-serif;
   --term-size: clamp(18px, min(1.9vw, 3vh), 26px);
   --bezel: clamp(10px, 2.4vw, 36px);
-  --bevel: clamp(3px, 0.6vw, 8px);   /* the plastic's slope down into the tube */
+  --bevel: clamp(4px, 0.75vw, 10px);   /* the plastic's slope down into the tube */
   --chin: clamp(20px, 2.6vw, 34px);   /* the deeper base under the tube, where the maker's mark sits */
   --pad-x: clamp(14px, 3vw, 48px);
 }
