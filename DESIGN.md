@@ -235,7 +235,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor, wit
 
 **File windows.** On wide screens a window covers the field exactly. Its top and height track the field (`--win-top`, `--win-h`), its width is `min(44em, 100% - 2 × pad-x)`, and it is centred. The bins stay in view below it.
 
-**At 600px and below.** The type steps down and the file path and coordinates hide. The progress meter hides (the percentage stays) and the HUM label hides, so `[?]` and HUM fit. Under 340px the top bar's gap and side padding tighten. Bins go two per row with a 0.4em gap, the status row wraps, and the plate drops to 8px. A file window docks as a bottom sheet: fixed, inset by the bezel, resting on the plate strip, and up to 78% tall.
+**At 600px and below.** The type steps down and the file path and coordinates hide. The progress meter hides (the percentage stays) and the HUM label hides, so `[?]` and HUM fit. Under 340px the top bar's gap and side padding tighten. Crates go four per row at 3em × 2.2em, the status row wraps, and the plate drops to 8px. A file window docks as a bottom sheet: fixed, inset by the bezel, resting on the plate strip, and up to 78% tall.
 
 **Without JavaScript.** No monitor. The record renders as a single 68ch column of VT323 on navy with glow, using the same 8ch key column for facts.
 
@@ -260,7 +260,7 @@ Two kinds of depth, one per material. The plastic is lit from above: a vertical 
 
 ## Shapes
 
-Square by default. Major frames are 2px ink strokes: the top bar, the field's rules, bins and windows. Small instruments are 1px: tags, meters, the HUM slot and the close box. Round appears only where the physical object is round. That means the globe emblem and its hover oval (50%), the glass with its elliptical corners, the power LED (a circle), and the favicon's capsule. Pixel geometry is literal: the close X is a 5x5 grid drawn with `crispEdges`, and meters fill in 0.5em cells with 0.14em gaps.
+Square by default. Major frames are 2px ink strokes: the top bar, the field's rules, bins and windows. Small instruments are 1px: tags, meters and the HUM slot. Round appears only where the physical object is round. That means the globe emblem and its hover oval (50%), the glass with its elliptical corners, the power LED (a circle), and the favicon's capsule. Pixel geometry is literal: the close X is a 5x5 grid drawn with `crispEdges`, and meters fill in 0.5em cells with 0.14em gaps.
 
 ## Components
 
@@ -292,9 +292,9 @@ The top-left home link is the same globe emblem as the welcome screen, from one 
 - **Hidden** while a file window is open.
 
 ### Bins
-- **Shape:** a square 2px ink frame holding three rows: a dim two-digit number (`01`), the uppercase name and a stepped meter.
-- **Hot, hover, focus, open and full:** all share one inversion. The ink fills the bin, the text turns navy and the number turns navy at 70%. The meter frame turns navy and the meter cells are drawn in navy.
-- **Refining (the pour):** the bin inverts and its mouth opens: a navy slot, 46% of the bin's width, cut into the middle of its top edge in `steps(3)`. The cluster locks still and lifts to 1.12× for 90ms, then drains nearest digit first, one every 24ms. Each digit takes 460ms: it moves sideways toward the bin at once (ease-out), then plunges into the mouth faster and faster (quadratic ease-in), shrinking to 60%. It vanishes at the mouth line; on phones, where bins stack in rows, it crosses over the bins above its own and visibly enters the open one. Each digit that goes in ticks the bin's meter up one share, with the drop sound. Then the mouth shuts while the bin stays lit, the bin sound plays, and 200ms later the bin drills the field down a level or opens its file. One pour at a time; a pour that ends after the visitor has moved elsewhere opens nothing. A bin that is already refined skips the pour.
+- **Shape:** small crates in a centred row, one per cluster. A crate is a 3.4em × 2.5em box (3em × 2.2em under 600px, four per row) with a 2px ink frame. Inside it are the dim two-digit number (`01`) and the fill level: stacked 0.2em ink bars whose height is the meter. The uppercase name sits under the crate. The crate's top edge is two 2px lid flaps hinged at the outer corners. The row has 0.9em of headroom for the open flaps.
+- **Hot, hover and focus:** the crate inverts (ink fill, navy number and bars) and the name becomes an ink chip. Focus also draws a dashed outline around the name.
+- **Refining (the pour):** the lid opens: the flaps swing up and out to ±125° in `steps(3)`, the crate stays dark inside and the name is chipped. The cluster locks still and lifts to 1.12× for 90ms, then drains nearest digit first, one every 24ms. Each digit takes 460ms: it moves sideways toward the crate at once (ease-out), then plunges between the flaps faster and faster (quadratic ease-in), shrinking to 60%. It vanishes at the crate's top edge; on phones it crosses over any crate above its own. Each digit that goes in raises the fill one share, with the drop sound. When the last digit is in, the bin sound plays and the file rises at once out of the still-open lid (see File Windows); a drill-down shuts the lid instead. One pour at a time; a pour that ends after the visitor has moved elsewhere opens nothing. A bin that is already refined skips the pour.
 
 ### Stepped Meter
 A 1px ink frame with a 2px inset. The fill is a row of 0.5em ink cells with 0.14em gaps, set from a percentage. It appears in the top bar and in each bin. Bin meters fill in 8 steps over 0.6s.
@@ -302,8 +302,10 @@ A 1px ink frame with a 2px inset. The fill is a row of 0.5em ink cells with 0.14
 ### File Windows
 - **Frame:** a 2px ink border with the window lift and a navy fill. It covers the field on wide screens and docks as a bottom sheet on phones.
 - **Title bar:** an ink bar with faint navy scanlines, holding the lowercase file name in navy.
-- **Close:** a 1.15em box with a 1px navy stroke around the 5x5 pixel X. Hover inverts it to a navy box with an ink X. The hit area extends 14px beyond the box.
-- **Entry:** wipes open from top to bottom in 6 steps over 0.32s.
+- **Title bar:** at least 44px tall.
+- **Close:** a tab at the bar's right end, full bar height (44px), behind a 2px navy divider: the 5x5 pixel X and the label `CLOSE`, navy on ink. The whole tab is the button. Hover and focus invert it to navy with ink text and X.
+- **Entry from a crate (the rise):** a file outline (2px ink frame, navy fill, an ink title strip) starts inside the crate, under the open lid; a refined bin, which skips the pour, opens its lid first and the outline waits 100ms. The outline rises 1.4 crate-heights in 2 steps, then grows to the window's frame in 4 steps, 440ms in all, and the lid shuts behind it. The window then shows in place, with no wipe, and the text types in. On phones the window is a bottom sheet over the crates, so the outline grows straight from the crate to the sheet's starting size in 4 steps over 280ms, and the sheet grows as it types. Escape during the rise removes the outline and opens nothing.
+- **Entry otherwise** (a link, the `?` key, the back button): wipes open from top to bottom in 6 steps over 0.32s.
 - **Body:** scrolls, with a thin ghost-phosphor scrollbar.
 
 ### Window Tabs
@@ -335,12 +337,12 @@ A 0.55em × 0.95em ink block with the small glow. It blinks with `steps(1)` on a
 A 6px orange square with orange glow, fixed on the glass near the right edge at 41% down. Decorative and hidden from assistive tech.
 
 ### Motion Grammar
-- **The pour (the second continuous motion):** see Bins. It is the site's focal moment: the digits are visibly carried into the bin they belong to, and the meter fills as they arrive.
+- **The pour (the second continuous motion):** see Bins. It is the site's focal moment: the digits are visibly carried into the crate they belong to, the fill rises as they arrive, and the file then rises out of the same crate.
 - **Power-on (the first eased motion):** a bright line opens to fill the tube over 0.75s on `cubic-bezier(0.7, 0, 0.3, 1)`, then the flash fades over 0.5s with ease-out, and the field warms up.
-- **Stepped everything else:** windows wipe in `steps(6)`, meters fill in `steps(8)` and the HUM knob moves in `steps(3)`. The warm-up fades in quarter steps; the bin's mouth opens and shuts in `steps(3)`. The cursor and the glass flicker use `steps(1)`; the flicker dims the highlight to 60% for one beat in an 8s loop. Colour swaps on controls are instant.
+- **Stepped everything else:** windows wipe in `steps(6)`, meters fill in `steps(8)` and the HUM knob moves in `steps(3)`. The warm-up fades in quarter steps; a crate's lid opens and shuts in `steps(3)`, and the rise grows in 6 steps. The cursor and the glass flicker use `steps(1)`; the flicker dims the highlight to 60% for one beat in an 8s loop. Colour swaps on controls are instant.
 - **Living field:** the digits' drift, breathing and lens are continuous, because they are the material of the field rather than UI transitions.
 - **Typing:** files type at no less than 90 characters per second, and fast enough that none takes longer than about 2.2s. A key click plays every third character. Any key or click completes the typing.
-- **Reduced motion:** no power-on, no warm-up and no pour. The welcome emblem shows static for 1.4s, then cuts away. The field holds still but keeps the 1.35x and ×1.25 scaling. Windows appear without a wipe and typing is instant. The cursor and the glass do not flicker, and meters jump.
+- **Reduced motion:** no power-on, no warm-up, no pour and no rise. The welcome emblem shows static for 1.4s, then cuts away. The field holds still but keeps the 1.35x and ×1.25 scaling. Windows appear without a wipe and typing is instant. The cursor and the glass do not flicker, and meters jump.
 
 ### Sound
 All sound is synthesized with Web Audio; there are no audio files. Nothing plays before a visitor gesture. HUM silences everything, and the choice persists.
@@ -361,7 +363,7 @@ All sound is synthesized with Web Audio; there are no audio files. Nothing plays
 - **Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on and the pour.
 - **Do** keep Michroma uppercase, tracked 0.3em or wider when set as type, and on names only.
 - **Do** keep orange to the power LED and the dead pixel.
-- **Do** give reduced-motion visitors the same record: no power-on, no pour, no wipes, no blinking, instant typing.
+- **Do** give reduced-motion visitors the same record: no power-on, no pour, no rise, no wipes, no blinking, instant typing.
 - **Do** start sound only after a gesture, and keep HUM able to silence all of it.
 
 ### Don't:
