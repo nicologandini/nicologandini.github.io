@@ -18,7 +18,7 @@ Unresolved: nothing open.
 
 THESIS: The browser window is the MDR monitor: a cream toy-plastic bezel rims the viewport and the whole site is one refinement file, with sections, then projects, as number clusters refined into bins. Refuses both the portfolio default (hero, skills, cards) and the previous branch's text-first terminal: here the field leads and text arrives only inside files.
 
-OWN-WORLD: DESIGN.md palette and type, unchanged. Bezel in --plastic #e8e2d3 with inner rim #cbc3b0, a moulded brand plate in Michroma, and a single orange power LED as the warm glint. Screen in MDR navy #04101c with cyan phosphor #c4f5ff, glow, scanlines and glass highlight. Big VT323 digits, inverse tags on clusters, 2px-ruled bins with stepped meters, pixel-chrome file windows.
+OWN-WORLD: DESIGN.md palette and type, unchanged. Bezel in --plastic #e8e2d3 with inner rim #cbc3b0, a moulded brand plate in Michroma. Screen in MDR navy #04101c with cyan phosphor #c4f5ff, glow, scanlines and glass highlight. Big VT323 digits, inverse tags on clusters, 2px-ruled bins with stepped meters, pixel-chrome file windows.
 
 STORY: The visitor sees a living screen of numbers with four named clusters, understands it is Nicolò's record, refines PROJECTS to drill into seven project clusters, opens files, and leaves through GitHub or LinkedIn.
 

@@ -149,9 +149,9 @@ components:
 
 **Creative North Star: "The Refinement Floor"**
 
-The browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge and one orange power LED. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are "scary", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.
+The browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are "scary", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.
 
-The world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Exactly one warm colour exists, and it marks what is off or alive: the power LED and the dead pixel.
+The world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Nothing on the monitor is warm: the screen is all phosphor, the case all cream.
 
 The world is an homage, not a brand: the show is named only in the help file, and none of its logos or assets appear. The globe emblem is the one drawn homage, hand-made with the surname in place of the company name. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.
 
@@ -165,7 +165,7 @@ The world is an homage, not a brand: the show is named only in the help file, an
 
 ## Colors
 
-A cream plastic case around navy-black glass lit by one cyan-white phosphor, with a single orange signal.
+A cream plastic case around navy-black glass lit by one cyan-white phosphor.
 
 ### Primary
 - **Phosphor Ink** (`ink`): the screen's only text colour, the stroke of every frame, rule and meter, the field's digits, and the fill of every inverse block (tags, hot and hovered bins, the active tab, window title bars, hovered buttons and the wordmark on hover).
@@ -176,7 +176,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor, wit
 - **Ghost Phosphor** (`ink-faint`, ink at 16%): hairlines only. The rule under the window tabs and the scrollbar thumb. Never text.
 
 ### Tertiary
-- **Signal Orange** (`orange`): the only warm colour. The 7px power LED on the bezel, the 6px dead pixel on the glass, and the pixel inside the favicon capsule.
+- **Signal Orange** (`orange`): the only warm colour, kept off the page. It survives only as the pixel inside the favicon capsule.
 
 ### Neutral
 - **MDR Navy** (`navy`): the screen ground, the text inside every inverse block, and the fill of the file window and of a refined tag.
@@ -187,7 +187,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor, wit
 - **Plate Ink** (`plastic-ink`): the brand plate's lettering, darkened to clear 4.5:1 on the shaded base it sits on.
 
 ### Named Rules
-**The One Warm Thing Rule.** Orange is the only warm hue, and it marks what is off or alive: the power LED and the dead pixel. No orange buttons, links, headings, hovers or highlights.
+**The One Warm Thing Rule.** Orange is the only warm hue, and it stays in the favicon. Nothing on the page is orange: no buttons, links, headings, hovers, highlights or indicator lights.
 
 **The Single Phosphor Rule.** Text on the glass is one ink at three strengths: full, 64%, and 16% for rules only. Emphasis is inversion (ink block, navy text), never a second colour, a heavier weight or a size jump.
 
@@ -223,7 +223,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor, wit
 
 ## Layout
 
-**The monitor.** The monitor is fixed to the viewport. The bezel is `bezel` on the top and sides, and `bezel` plus a 14px `plate-strip` at the base, where the brand plate is centred and the power LED sits at the right. The glass fills the rest, with elliptical corners.
+**The monitor.** The monitor is fixed to the viewport. The bezel is `bezel` on the top and sides, and `bezel` plus a 14px `plate-strip` at the base, where the brand plate is centred. The glass fills the rest, with elliptical corners.
 
 **The glass.** A full-height column with four bands:
 1. **Top bar.** A 2px ink frame, `max(clamp(12px, 2vw, 26px), 1em + 4px)` below the glass edge and inset by `pad-x`. It holds the emblem badge on the left, the file path in the centre (`[0] UP` before it when drilled down), the percent refined with a 6em meter, `[?]`, and HUM on the right.
@@ -248,7 +248,6 @@ Two kinds of depth, one per material. The plastic is lit from above: a vertical 
 - **Field glow** (`filter: drop-shadow(0 0 3px rgba(98,216,247,.75))`): the canvas of digits.
 - **Small glow** (`box-shadow: 0 0 6px rgba(98,216,247,.8)`): the block cursor and the HUM knob.
 - **Window lift** (`box-shadow: 0 0 14px rgba(98,216,247,.22), 0 18px 40px rgba(0,0,0,.55)`): the file window only.
-- **Orange glow** (`box-shadow: 0 0 6px rgba(255,106,43,.85)` on the dead pixel; `.9` plus an inset on the LED).
 - **Glass rim** (`box-shadow: 0 0 0 3px plastic-rim, 0 0 0 5px plastic-shade, inset 0 0 70px rgba(0,0,0,.75)`): the seam between the plastic and the glass, plus the vignette.
 - **Plate emboss** (`text-shadow: 0 1px 0 rgba(255,255,255,.6)`): brand plate lettering.
 - **Scanlines** (`repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.26) 2px 4px)`): one layer over the whole glass.
@@ -256,11 +255,11 @@ Two kinds of depth, one per material. The plastic is lit from above: a vertical 
 ### Named Rules
 **The Light Not Shadow Rule.** On the glass, things glow; the file window's lift is the single cast shadow. The detector's dark-glow, repeating-stripes and cream-palette findings are this world's materials and are sanctioned in `.impeccable/config.json`.
 
-**The Glass Covers Everything Rule.** Scanlines and the highlight stack above the field, tags, windows and the dead pixel, so everything reads as an image on the same glass. Only the power-on flash sits above them. On phones the docked bottom sheet sits above the glass layers.
+**The Glass Covers Everything Rule.** Scanlines and the highlight stack above the field, tags and windows, so everything reads as an image on the same glass. Only the power-on flash sits above them. On phones the docked bottom sheet sits above the glass layers.
 
 ## Shapes
 
-Square by default. Major frames are 2px ink strokes: the top bar, the field's rules, bins and windows. Small instruments are 1px: tags, meters and the HUM slot. Round appears only where the physical object is round. That means the globe emblem and its hover oval (50%), the glass with its elliptical corners, the power LED (a circle), and the favicon's capsule. Pixel geometry is literal: the close X is a 5x5 grid drawn with `crispEdges`, and meters fill in 0.5em cells with 0.14em gaps.
+Square by default. Major frames are 2px ink strokes: the top bar, the field's rules, bins and windows. Small instruments are 1px: tags, meters and the HUM slot. Round appears only where the physical object is round. That means the globe emblem and its hover oval (50%), the glass with its elliptical corners, and the favicon's capsule. Pixel geometry is literal: the close X is a 5x5 grid drawn with `crispEdges`, and meters fill in 0.5em cells with 0.14em gaps.
 
 ## Components
 
@@ -269,7 +268,6 @@ Every control on the glass is a bracketed word, a number, or a framed instrument
 ### Monitor Bezel
 - **Body:** the cream plastic gradient on all four edges. The base is 14px deeper and carries the plate.
 - **Brand plate:** `GANDINI · MODEL 04` in Michroma plate ink with the emboss, centred on the base. Decorative and hidden from assistive tech.
-- **Power LED:** a 7px orange circle with glow, at the base's right.
 
 ### Top Bar
 A 2px ink frame holding the wordmark, the file path, the refined percentage with its meter, the `[?]` help link, and HUM, all uppercase with glow. Below 600px the percentage drops its meter so `[?]` and HUM fit.
@@ -302,8 +300,8 @@ A 1px ink frame with a 2px inset. The fill is a row of 0.5em ink cells with 0.14
 ### File Windows
 - **Frame:** a 2px ink border with the window lift and a navy fill. It covers the field on wide screens and docks as a bottom sheet on phones.
 - **Title bar:** an ink bar with faint navy scanlines, holding the lowercase file name in navy.
-- **Title bar:** at least 44px tall.
-- **Close:** a tab at the bar's right end, full bar height (44px), behind a 2px navy divider: the 5x5 pixel X and the label `CLOSE`, navy on ink. The whole tab is the button. Hover and focus invert it to navy with ink text and X.
+- **Title bar:** at least 34px tall.
+- **Close:** a tab at the bar's right end, full bar height (34px), at least 44px wide, behind a 2px navy divider: the 5x5 pixel X and the label `CLOSE`, navy on ink. The whole tab is the button. Hover and focus invert it to navy with ink text and X.
 - **Entry from a crate (the rise):** a file outline (2px ink frame, navy fill, an ink title strip) starts inside the crate, under the open lid; a refined bin, which skips the pour, opens its lid first and the outline waits 100ms. The outline rises 1.4 crate-heights in 2 steps, then grows to the window's frame in 4 steps, 440ms in all, and the lid shuts behind it. The window then shows in place, with no wipe, and the text types in. On phones the window is a bottom sheet over the crates, so the outline grows straight from the crate to the sheet's starting size in 4 steps over 280ms, and the sheet grows as it types. Escape during the rise removes the outline and opens nothing.
 - **Entry otherwise** (a link, the `?` key, the back button): wipes open from top to bottom in 6 steps over 0.32s.
 - **Body:** scrolls, with a thin ghost-phosphor scrollbar.
@@ -333,9 +331,6 @@ A `HUM` label beside a 1.9em × 0.9em slot with a 1px frame and a glowing ink kn
 ### Block Cursor
 A 0.55em × 0.95em ink block with the small glow. It blinks with `steps(1)` on a 1s cycle, rides the end of the line being typed, and rests after the last line.
 
-### Dead Pixel
-A 6px orange square with orange glow, fixed on the glass near the right edge at 41% down. Decorative and hidden from assistive tech.
-
 ### Motion Grammar
 - **The pour (the second continuous motion):** see Bins. It is the site's focal moment: the digits are visibly carried into the crate they belong to, the fill rises as they arrive, and the file then rises out of the same crate.
 - **Power-on (the first eased motion):** a bright line opens to fill the tube over 0.75s on `cubic-bezier(0.7, 0, 0.3, 1)`, then the flash fades over 0.5s with ease-out, and the field warms up.
@@ -362,7 +357,7 @@ All sound is synthesized with Web Audio; there are no audio files. Nothing plays
 - **Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.
 - **Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on and the pour.
 - **Do** keep Michroma uppercase, tracked 0.3em or wider when set as type, and on names only.
-- **Do** keep orange to the power LED and the dead pixel.
+- **Do** keep orange off the page; it lives only in the favicon.
 - **Do** give reduced-motion visitors the same record: no power-on, no pour, no rise, no wipes, no blinking, instant typing.
 - **Do** start sound only after a gesture, and keep HUM able to silence all of it.
 
