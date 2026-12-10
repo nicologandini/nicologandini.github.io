@@ -10,7 +10,7 @@
           "index.html"
         ],
         "createdAt": "2026-12-10T12:55:04.581Z",
-        "reason": "builder, from the brief: CRT phosphor glow and the orange dead pixel are the terminal look of the pinned reference (joinember.it) the user asked to replicate"
+        "reason": "builder, from the brief: CRT phosphor glow and the orange dead pixel are the Severance-terminal look the user asked for"
       },
       {
         "rule": "repeating-stripes-gradient",
@@ -19,7 +19,7 @@
           "index.html"
         ],
         "createdAt": "2026-12-10T12:55:04.595Z",
-        "reason": "builder, from the brief: CRT scanlines and pixel-window title bars of the pinned reference terminal"
+        "reason": "builder, from the brief: CRT scanlines and pixel-window title bars of the Severance-style terminal"
       },
       {
         "rule": "cream-palette",

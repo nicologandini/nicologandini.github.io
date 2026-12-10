@@ -33,7 +33,7 @@ Not used, and why: Space Mono and IBM Plex (generic "tech" defaults); Eurostile 
 | Hanging sign | [clock-in-sign.svg](symbols/clock-in-sign.svg) | The lobby CTA hangs from the ceiling on two wires |
 | Favicon | [`/assets/favicon.svg`](../../assets/favicon.svg) | The wordmark pill with the orange pixel inside |
 
-Never: emoji or unicode glyphs standing in for icons; the Lumon name, the water-drop "O", the cut "R"; Ember's cube. Exception, by the owner's decision: the welcome emblem is a hand-drawn homage to the Lumon oval with GANDINI inside (see 02-severance.md).
+Never: emoji or unicode glyphs standing in for icons; the Lumon name, the water-drop "O", the cut "R". Exception, by the owner's decision: the welcome emblem is a hand-drawn homage to the Lumon oval with GANDINI inside (see 02-severance.md).
 
 ## Style rules (the short version)
 

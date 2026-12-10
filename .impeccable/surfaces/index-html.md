@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: the whole site, one page with hash views (#/, #/projects, #/projects/<file>, #/experience, #/about, #/contact). Visitor mode: Experience.
 Audience and job: recruiters, engineers and peers who want Nicolò's projects and experience in seconds, then a link out.
-Content: public facts only (user decision 2026-12-10): public GitHub repos and a one-line brief per role from the owner's current CV. No phone or email; contact is LinkedIn messages, code on GitHub.
+Content: public facts only (user decision 2026-12-10): public GitHub repos and a one-line brief per role. No phone or email; contact is LinkedIn messages, code on GitHub.
 Constraints: public repository; works without JavaScript; keyboard and reduced motion fully supported. The world (palette, type, materials) is the one recorded in DESIGN.md; this branch changes composition, not identity.
 Memorable moment: the CRT powers on inside its own cream bezel, and every section is a cluster of scary numbers you refine into a bin.
 Unresolved: nothing open.
