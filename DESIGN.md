@@ -1,0 +1,374 @@
+---
+name: Nicolò Gandini · Personnel File
+description: The browser window is an MDR monitor in cream moulded plastic. Inside, the record is a field of numbers you refine into bins.
+colors:
+  navy: "#04101c"
+  navy-lift: "#0b2338"
+  navy-deep: "#020910"
+  ink: "#c4f5ff"
+  ink-dim: "rgba(196, 245, 255, 0.64)"
+  ink-faint: "rgba(196, 245, 255, 0.16)"
+  cyan: "#62d8f7"
+  orange: "#ff6a2b"
+  plastic: "#e8e2d3"
+  plastic-light: "#f1ecdf"
+  plastic-shade: "#d8d0bc"
+  plastic-rim: "#cbc3b0"
+  plastic-ink: "#5e5746"
+typography:
+  terminal:
+    fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "clamp(18px, min(1.9vw, 3vh), 26px)"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "0em"
+    fontFeature: "\"liga\" 0, \"clig\" 0"
+  terminal-meta:
+    fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.84em"
+    fontWeight: 400
+    lineHeight: 1.3
+  label:
+    fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.78em"
+    fontWeight: 400
+    letterSpacing: "0.14em"
+  bin-name:
+    fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.8em"
+    fontWeight: 400
+    lineHeight: 1.1
+  status:
+    fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.7em"
+    fontWeight: 400
+    letterSpacing: "0.1em"
+  window-bar:
+    fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.72em"
+    fontWeight: 400
+    letterSpacing: "0.06em"
+  footer-link:
+    fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "clamp(14px, 1.1vw, 17px)"
+    fontWeight: 400
+    letterSpacing: "0.08em"
+  brand-plate:
+    fontFamily: "Michroma, Eurostile, Microgramma, sans-serif"
+    fontSize: "10px"
+    fontWeight: 400
+    letterSpacing: "0.42em"
+  record-title:
+    fontFamily: "Michroma, Eurostile, Microgramma, sans-serif"
+    fontSize: "20px"
+    fontWeight: 400
+    letterSpacing: "0.3em"
+  record-body:
+    fontFamily: "VT323, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "22px"
+    fontWeight: 400
+    lineHeight: 1.5
+rounded:
+  none: "0px"
+  oval: "50%"
+  glass: "clamp(14px, 3vw, 40px) / clamp(16px, 3.6vw, 48px)"
+spacing:
+  bezel: "clamp(10px, 2.4vw, 36px)"
+  plate-strip: "14px"
+  pad-x: "clamp(14px, 3vw, 48px)"
+  gap: "0.5em"
+  indent: "2ch"
+  key-column: "8ch"
+components:
+  tag:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.navy}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: "0 0.45em"
+  tag-done:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.ink-dim}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: "0 0.45em"
+  bin:
+    textColor: "{colors.ink}"
+    typography: "{typography.bin-name}"
+    rounded: "{rounded.none}"
+    padding: "0.2em 0.55em 0.45em"
+  bin-hot:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.navy}"
+  wordmark:
+    textColor: "{colors.ink}"
+    width: "6.5em"
+    height: "1.4em"
+  wordmark-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.navy}"
+    rounded: "{rounded.oval}"
+  button-bracket:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0.15em 0.35em"
+  button-bracket-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.navy}"
+  window:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    width: "min(44em, calc(100% - 2 * var(--pad-x)))"
+  window-bar:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.navy}"
+    typography: "{typography.window-bar}"
+    padding: "0.04em 0.4em 0.04em 0.5em"
+  tab:
+    textColor: "{colors.ink-dim}"
+    typography: "{typography.label}"
+    padding: "0.15em 0.45em"
+  tab-active:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.navy}"
+  footer-link:
+    textColor: "{colors.ink-dim}"
+    typography: "{typography.footer-link}"
+    padding: "0.3em 0.2em"
+  footer-link-hover:
+    textColor: "{colors.ink}"
+  brand-plate:
+    textColor: "{colors.plastic-ink}"
+    typography: "{typography.brand-plate}"
+---
+
+# Design System: Nicolò Gandini · Personnel File
+
+## Overview
+
+**Creative North Star: "The Refinement Floor"**
+
+The browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge and one orange power LED. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are "scary", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.
+
+The world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Exactly one warm colour exists, and it marks what is off or alive: the power LED, the dead pixel, the sample-data line.
+
+The world is an homage, not a brand: the show is named only in the help file, and none of its logos or assets appear. The globe emblem is the one drawn homage, hand-made with the surname in place of the company name. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.
+
+**Key Characteristics:**
+- Two materials, never mixed: cream plastic outside the glass, navy and phosphor inside it.
+- Two voices: VT323 for everything the screen says, Michroma for names pressed or printed on the hardware.
+- A text-only symbol vocabulary: `[ ]`, `[n]`, `> `, `- `, `·`, a block cursor and one 5x5 pixel X. The globe emblem is the one drawn mark.
+- Inversion is the only emphasis: tags, hot bins, the active tab and hovered controls are ink blocks.
+- One eased CRT power-on; every other transition is stepped.
+- Phosphor glow and scanlines are the material of the glass, not decoration.
+
+## Colors
+
+A cream plastic case around navy-black glass lit by one cyan-white phosphor, with a single orange signal.
+
+### Primary
+- **Phosphor Ink** (`ink`): the screen's only text colour, the stroke of every frame, rule and meter, the field's digits, and the fill of every inverse block (tags, hot and hovered bins, the active tab, window title bars, hovered buttons and the wordmark on hover).
+- **Phosphor Halo** (`cyan`): light, not paint. It appears only inside glow (text-shadow, box-shadow and the field's drop-shadow, at 20% to 90% alpha) and never as a text or fill colour.
+
+### Secondary
+- **Faded Phosphor** (`ink-dim`, ink at 64%): secondary text. The status row, bin numbers, row keys, metadata lines, tabs at rest, footer links at rest, the text of a refined tag, the HUM switch when off.
+- **Ghost Phosphor** (`ink-faint`, ink at 16%): hairlines only. The rule under the window tabs and the scrollbar thumb. Never text.
+
+### Tertiary
+- **Signal Orange** (`orange`): the only warm colour. The 7px power LED on the bezel, the 6px dead pixel on the glass, the sample-data status line (with an orange glow), and the pixel inside the favicon capsule.
+
+### Neutral
+- **MDR Navy** (`navy`): the screen ground, the text inside every inverse block, and the fill of the file window and of a refined tag.
+- **Glass Bloom** (`navy-lift`) and **Glass Edge** (`navy-deep`): the radial fall-off of the glass, brightest slightly above centre and darkest at the rim. Glass Edge is also the power-on backdrop.
+- **Cassette Plastic** (`plastic`): the bezel body and the page ground behind the monitor.
+- **Lit Plastic** (`plastic-light`) and **Plastic Shade** (`plastic-shade`): the top and base of the bezel's vertical gradient; the shade also forms the outer ring around the glass.
+- **Glass Rim** (`plastic-rim`): the inner ring where plastic meets glass.
+- **Plate Ink** (`plastic-ink`): the brand plate's lettering, darkened to clear 4.5:1 on the shaded base it sits on.
+
+### Named Rules
+**The One Warm Thing Rule.** Orange is the only warm hue, and it marks what is off or alive: the power LED, the dead pixel, and the sample-data marker while mock content ships. No orange buttons, links, headings, hovers or highlights. The sample-data marker leaves with the mock content.
+
+**The Single Phosphor Rule.** Text on the glass is one ink at three strengths: full, 64%, and 16% for rules only. Emphasis is inversion (ink block, navy text), never a second colour, a heavier weight or a size jump.
+
+**The Plastic Outside Rule.** Plastic tokens live only on the bezel (body, rim, plate, LED housing) and screen tokens only inside the glass. The two meet at the rim ring and nowhere else.
+
+## Typography
+
+**Display Font:** Michroma (with Eurostile, Microgramma, sans-serif)
+**Body Font:** VT323 (with ui-monospace, SFMono-Regular, Menlo, monospace)
+
+**Character:** A bitmap terminal face does all the talking; a wide, flat, extended sans only names things, like lettering moulded into a case. Both are self-hosted, single-weight (400), under the SIL Open Font License.
+
+### Hierarchy
+- **Terminal** (VT323 400, `clamp(18px, min(1.9vw, 3vh), 26px)`, line-height 1.3; `clamp(17px, 4.8vw, 20px)` at 600px and below): every line on the glass. All other screen sizes are em fractions of it. Lines inside windows run the window's full width; elsewhere they cap at 64ch.
+- **Field digits** (VT323, 0.66 of the field cell; the cell is a twentieth of the field width, clamped to 28px to 66px): drawn on canvas, so they scale with the field, not with the type ramp.
+- **Bin name** (0.8em, line-height 1.1, uppercase, balanced wrap) over a **bin number** (0.74em, dim, two digits).
+- **Label** (0.78em, uppercase): cluster tags tracked 0.14em; window tabs tracked 0.06em.
+- **Terminal meta** (0.84em, uppercase, dim): place and dates under an item.
+- **Window bar** (0.72em, tracked 0.06em): the file name, lowercase, in navy on ink.
+- **Status** (0.7em, tracked 0.1em, uppercase, dim): coordinates, sample-data line, the tip.
+- **HUM and `[?]`** (0.8em, tracked 0.12em, uppercase).
+- **Footer link** (`clamp(14px, 1.1vw, 17px)`, tracked 0.08em).
+- **Emblem lettering** (Michroma 400, 92 units in the emblem's 1000-unit box, tracked 8 units, stroked to weight): `GANDINI` inside the globe. It is drawn artwork, so it scales with the emblem, not with the type ramp.
+- **Brand plate** (Michroma 400, 10px, 8px on phones, tracked 0.42em, uppercase): `GANDINI · MODEL 04` on the bezel.
+- **Record** (no JavaScript): VT323 22px, line-height 1.5, in a 68ch column; Michroma 20px tracked 0.3em for the title.
+
+### Named Rules
+**The Two Voices Rule.** VT323 speaks: every sentence, control, label, digit and file. Michroma names: the emblem's lettering, the brand plate and the record's title. Set as type, Michroma is always uppercase and tracked 0.3em or wider; the emblem's lettering is drawn artwork and keeps its own tight tracking. Michroma never sets a sentence.
+
+**The Character Grid Rule.** The screen is a character grid. Ligatures are off (`font-variant-ligatures: none`). Indents, gutters and key columns are measured in `ch`: 2ch hanging indents, 4ch for sub-points, an 8ch key column, 1ch gaps. Hierarchy comes from case and inversion; smaller sizes (0.7em to 0.84em) only demote.
+
+**The Uppercase Index Rule.** Tags, bins, tabs, status lines, rows, items and controls are uppercase. Running prose stays in sentence case. File names in window bars are lowercase (`experience.file`), like names on a disk.
+
+## Layout
+
+**The monitor.** The monitor is fixed to the viewport. The bezel is `bezel` on the top and sides, and `bezel` plus a 14px `plate-strip` at the base, where the brand plate is centred and the power LED sits at the right. The glass fills the rest, with elliptical corners.
+
+**The glass.** A full-height column with four bands:
+1. **Top bar.** A 2px ink frame, `max(clamp(12px, 2vw, 26px), 1em + 4px)` below the glass edge and inset by `pad-x`. It holds the emblem badge on the left, the file path in the centre (`[0] UP` before it when drilled down), the percent refined with a 6em meter, `[?]`, and HUM on the right.
+2. **Floor.** The field flexes to fill, with a minimum of 9em, between two 2px ink rules. Under it sit the status row (coordinates left, sample-data line centre, tip right) and the bins.
+3. **Bins.** Four equal columns at the root. On the projects level they auto-fit at `minmax(5.4em, 1fr)` with a 0.5em gap.
+4. **Footer.** A centred row of bracketed links.
+
+**Field levels.** The root field holds one cluster per section. `#/projects` redraws it with one cluster per project. The layout is seeded, so clusters sit in the same places on every visit; a jittered grid keeps them apart. Each tag goes in the clear gap below its cluster, otherwise above it, otherwise one row further out, and never overlaps another tag.
+
+**File windows.** On wide screens a window covers the field exactly. Its top and height track the field (`--win-top`, `--win-h`), its width is `min(44em, 100% - 2 × pad-x)`, and it is centred. The bins stay in view below it.
+
+**At 600px and below.** The type steps down and the file path and coordinates hide. The progress meter hides (the percentage stays) and the HUM label hides, so `[?]` and HUM fit. Under 340px the top bar's gap and side padding tighten. Bins go two per row with a 0.4em gap, the status row wraps, and the plate drops to 8px. A file window docks as a bottom sheet: fixed, inset by the bezel, resting on the plate strip, and up to 78% tall.
+
+**Without JavaScript.** No monitor. The record renders as a single 68ch column of VT323 on navy with glow, using the same 8ch key column for facts.
+
+## Elevation & Depth
+
+Two kinds of depth, one per material. The plastic is lit from above: a vertical gradient from lit plastic to shade, a 1px white emboss under the plate lettering, and a small inset shadow on the LED. The glass is flat and gets its depth from light. Text and frames emit a phosphor halo, and the ground blooms radially. A 70px inset vignette darkens the rim, scanlines sit over every layer, and a soft highlight rests at the upper left. The only object that casts a shadow on the glass is the file window, because it floats over the digits.
+
+### Shadow Vocabulary
+- **Phosphor glow** (`text-shadow: 0 0 2px rgba(196,245,255,.9), 0 0 9px rgba(98,216,247,.5), 0 0 22px rgba(98,216,247,.2)`): all text on the glass at rest. Removed inside inverse blocks.
+- **Field glow** (`filter: drop-shadow(0 0 3px rgba(98,216,247,.75))`): the canvas of digits.
+- **Small glow** (`box-shadow: 0 0 6px rgba(98,216,247,.8)`): the block cursor and the HUM knob.
+- **Window lift** (`box-shadow: 0 0 14px rgba(98,216,247,.22), 0 18px 40px rgba(0,0,0,.55)`): the file window only.
+- **Orange glow** (`box-shadow: 0 0 6px rgba(255,106,43,.85)` on the dead pixel; `.9` plus an inset on the LED; `text-shadow: 0 0 8px` at `.45` on the sample-data line).
+- **Glass rim** (`box-shadow: 0 0 0 3px plastic-rim, 0 0 0 5px plastic-shade, inset 0 0 70px rgba(0,0,0,.75)`): the seam between the plastic and the glass, plus the vignette.
+- **Plate emboss** (`text-shadow: 0 1px 0 rgba(255,255,255,.6)`): brand plate lettering.
+- **Scanlines** (`repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.26) 2px 4px)`): one layer over the whole glass.
+
+### Named Rules
+**The Light Not Shadow Rule.** On the glass, things glow; the file window's lift is the single cast shadow. The detector's dark-glow, repeating-stripes and cream-palette findings are this world's materials and are sanctioned in `.impeccable/config.json`.
+
+**The Glass Covers Everything Rule.** Scanlines and the highlight stack above the field, tags, windows and the dead pixel, so everything reads as an image on the same glass. Only the power-on flash sits above them. On phones the docked bottom sheet sits above the glass layers.
+
+## Shapes
+
+Square by default. Major frames are 2px ink strokes: the top bar, the field's rules, bins and windows. Small instruments are 1px: tags, meters, the HUM slot and the close box. Round appears only where the physical object is round. That means the globe emblem and its hover oval (50%), the glass with its elliptical corners, the power LED (a circle), and the favicon's capsule. Pixel geometry is literal: the close X is a 5x5 grid drawn with `crispEdges`, and meters fill in 0.5em cells with 0.14em gaps.
+
+## Components
+
+Every control on the glass is a bracketed word, a number, or a framed instrument. Every hovered, hot or active state is the same inversion, applied instantly: ink block, navy text, glow off.
+
+### Monitor Bezel
+- **Body:** the cream plastic gradient on all four edges. The base is 14px deeper and carries the plate.
+- **Brand plate:** `GANDINI · MODEL 04` in Michroma plate ink with the emboss, centred on the base. Decorative and hidden from assistive tech.
+- **Power LED:** a 7px orange circle with glow, at the base's right.
+
+### Top Bar
+A 2px ink frame holding the wordmark, the file path, the refined percentage with its meter, the `[?]` help link, and HUM, all uppercase with glow. Below 600px the percentage drops its meter so `[?]` and HUM fit.
+
+### Wordmark Emblem
+The top-left home link is the same globe emblem as the welcome screen, from one shared SVG `<symbol id="emblem">` drawn in `currentColor`. It is a badge laid over the top bar: its box keeps the bar's height (1.4em) and reserves the emblem's width (6.5em, 5.2em under 600px), and the emblem overhangs the bar above and below. A navy oval with a soft edge sits under it and hides the bar's frame where the badge covers it. The bar's top margin is at least the overhang (`1em + 4px`), so the badge never leaves the glass. Lines are heavier than on the welcome screen (`--emblem-line: 16px`, `--emblem-type: 12px` in emblem units), with a small cyan drop-shadow glow. Hover and focus invert it: a solid ink oval behind a navy emblem. The favicon still shows the older outlined capsule on navy with an orange pixel.
+
+### Refinement Field (signature)
+- **Digits:** VT323 digits on a grid, each drifting slightly on its own phase. Calm digits draw at 78% strength. Scary digits draw at full strength, render at 1.35x at rest and breathe by about 7%. They also jitter faintly.
+- **Hot:** pointing near a cluster, or at its bin, heats both. The cluster grows by another ×1.25 with a fast shiver. Its tag and bin turn hot, and the cursor changes from crosshair to pointer.
+- **Lens:** the pointer swells the digits under it, by up to 2.15x at the centre and falling off over about 1.4 cells.
+- **Coordinates:** the pointer position reads as two hex values in the status row.
+- **Warm-up:** on first draw, each digit fades in within about 0.9s, in quarter steps over 0.7s.
+
+### Cluster Tags
+- **Rest:** an inverse chip, with an ink fill, navy text and a 1px ink border, set at the label size and tracked 0.14em. The root projects tag carries its count (`PROJECTS · 7`).
+- **Hot:** adds a 2px ink outline at a 2px offset.
+- **Refined:** goes hollow, with a navy fill, dim text and a dashed border. When hot, its text returns to full ink. The inverse chip marks work still to do.
+- **Hidden** while a file window is open.
+
+### Bins
+- **Shape:** a square 2px ink frame holding three rows: a dim two-digit number (`01`), the uppercase name and a stepped meter.
+- **Hot, hover, focus and flash:** all four share one inversion. The ink fills the bin, the text turns navy and the number turns navy at 70%. The meter frame turns navy and the meter cells are drawn in navy.
+- **Refining:** the cluster's digits fly into the bin, staggered 35ms apart and taking 650ms each. Each digit moves in 8 discrete hops along an arc that rises 1.2 cells, shrinks to 40% and fades out. Meanwhile the bin toggles its flash state every 160ms. The bin then drills the field down a level or opens its file. A bin that is already refined skips the fly.
+
+### Stepped Meter
+A 1px ink frame with a 2px inset. The fill is a row of 0.5em ink cells with 0.14em gaps, set from a percentage. It appears in the top bar and in each bin. Bin meters fill in 8 steps over 0.6s.
+
+### File Windows
+- **Frame:** a 2px ink border with the window lift and a navy fill. It covers the field on wide screens and docks as a bottom sheet on phones.
+- **Title bar:** an ink bar with faint navy scanlines, holding the lowercase file name in navy.
+- **Close:** a 1.15em box with a 1px navy stroke around the 5x5 pixel X. Hover inverts it to a navy box with an ink X. The hit area extends 14px beyond the box.
+- **Entry:** wipes open from top to bottom in 6 steps over 0.32s.
+- **Body:** scrolls, with a thin ghost-phosphor scrollbar.
+
+### Window Tabs
+These are real `role="tab"` buttons. A file with more than one sub-section gets one tab per sub-section, and ArrowLeft and ArrowRight move between them. At rest a tab is dim and uppercase; on hover it turns full ink and underlined. The active tab is an inverse chip, and its focus ring is a 1px dashed ink outline at a 2px offset. A ghost-phosphor rule runs under the strip. A file with a single sub-section shows it instead as an **inverse sub-heading**: the name in a tight ink block.
+
+### Lines and Prefixes
+- **Item:** a `> ` prefix with a 2ch hanging indent, in uppercase.
+- **Sub-point:** a `- ` prefix with a 4ch indent.
+- **Fact:** a `> ` prefix with a 2ch hanging indent, in sentence case.
+- **Row:** an 8ch dim key with the value beside it, in uppercase.
+- **Links:** written as bracketed buttons (`[ CODE ]`).
+
+### Bracketed Buttons and Footer Links
+Text in brackets, uppercase, square, with no border. Hover and focus invert to an ink block; the inversion replaces the focus outline. Footer links (`[ GITHUB ]`, `[ LINKEDIN ]`) are dim at rest and full ink with glow on hover. Everywhere else, focus is a 1px dashed outline in the current colour at a 3px offset.
+
+### Welcome Emblem
+Once per visit (sessionStorage `welcomed`), after the power-on, a full-screen layer on the screen ground shows the emblem: an oval globe (rim, two straight latitude lines, two meridian ovals broken around the name) with `GANDINI` in Michroma thickened by a 9-unit ink stroke, plus a stepped meter that fills in `steps(8)`. It is the owner's chosen homage to the show's emblem, drawn as inline SVG; the help page credits it. It holds about 1.5s, then wipes away in `steps(6)`. Any key or click skips it, and the skipping key never picks a bin. Width `clamp(280px, 44vw, 640px)`.
+
+### Help
+`[?]` in the top bar, the `?` key, or `#/help` opens `help.file`: three tabs (Why this design, How to use it, Credits) read from the `#help` section of the record. Help is about the site, so it has no cluster or bin and never counts toward the percentage.
+
+### HUM Switch
+A `HUM` label beside a 1.9em × 0.9em slot with a 1px frame and a glowing ink knob. When on, the knob sits right at full ink. When off, it sits left and everything dims with no glow. The knob travels in 3 steps over 0.2s. It is a toggle button with `aria-pressed`.
+
+### Block Cursor
+A 0.55em × 0.95em ink block with the small glow. It blinks with `steps(1)` on a 1s cycle, rides the end of the line being typed, and rests after the last line.
+
+### Dead Pixel
+A 6px orange square with orange glow, fixed on the glass near the right edge at 41% down. Decorative and hidden from assistive tech.
+
+### Motion Grammar
+- **Power-on (the single eased motion):** a bright line opens to fill the tube over 0.75s on `cubic-bezier(0.7, 0, 0.3, 1)`, then the flash fades over 0.5s with ease-out, and the field warms up.
+- **Stepped everything else:** windows wipe in `steps(6)`, meters fill in `steps(8)` and the HUM knob moves in `steps(3)`. The fly moves in 8 hops and the warm-up fades in quarter steps. The bins flash on a 160ms toggle. The cursor and the glass flicker use `steps(1)`; the flicker dims the highlight to 60% for one beat in an 8s loop. Colour swaps on controls are instant.
+- **Living field:** the digits' drift, breathing and lens are continuous, because they are the material of the field rather than UI transitions.
+- **Typing:** files type at no less than 90 characters per second, and fast enough that none takes longer than about 2.2s. A key click plays every third character. Any key or click completes the typing.
+- **Reduced motion:** no power-on, no warm-up and no fly. The welcome emblem shows static for 1.4s, then cuts away. The field holds still but keeps the 1.35x and ×1.25 scaling. Windows appear without a wipe and typing is instant. The cursor and the glass do not flicker, and meters jump.
+
+### Sound
+All sound is synthesized with Web Audio; there are no audio files. Nothing plays before a visitor gesture. HUM silences everything, and the choice persists.
+- **Office hum:** low brown noise through a 380Hz low-pass with a faint fluorescent buzz, fading in over 1.6s.
+- **Key click:** a 12ms band-passed noise tick at 3.2kHz while text types.
+- **Select:** a 360Hz tone (80ms) with a short 1.8kHz tick.
+- **Refine:** three rising tones (520Hz, 660Hz, 880Hz) 70ms apart.
+- **Drop:** each digit that lands in its bin plinks (a 50ms tone between 300 and 480Hz), at most one every 45ms so a cluster patters.
+- **Bin close:** when the last digit lands, a 150Hz tone (200ms) with a short 500Hz noise thud.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** frame the whole viewport in the cream bezel (`bezel` on the top and sides, plus the 14px plate strip at the base) and keep every screen element inside the glass.
+- **Do** show every hot, hovered or active state as the ink-block inversion: tags, bins, the active tab, buttons, the wordmark.
+- **Do** mark refined work by going hollow (navy fill, dim text, dashed border), never by a new colour.
+- **Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.
+- **Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on.
+- **Do** keep Michroma uppercase, tracked 0.3em or wider when set as type, and on names only.
+- **Do** keep orange to the power LED, the dead pixel and the sample-data marker, and remove the marker with the mock content.
+- **Do** give reduced-motion visitors the same record: no power-on, no fly, no wipes, no blinking, instant typing.
+- **Do** start sound only after a gesture, and keep HUM able to silence all of it.
+
+### Don't:
+- **Don't** add a second warm colour, or use orange for buttons, links, hovers or highlights.
+- **Don't** use cyan as a text or fill colour; it is the colour of the glow only.
+- **Don't** bring plastic tokens onto the glass or screen tokens onto the bezel.
+- **Don't** set sentences, lowercase or body text in Michroma.
+- **Don't** add rounded cards, filled panels or extra cast shadows on the glass. Frames are 2px or 1px square ink strokes, and the file window is the one object that lifts.
+- **Don't** add icon fonts or pictogram glyphs; the symbol set is `[ ]`, `[n]`, `> `, `- `, `·`, the block cursor and the 5x5 pixel X, plus the globe emblem as the one drawn mark.
+- **Don't** ease UI transitions smoothly or add a second eased motion beside the power-on.
+- **Don't** remove the phosphor glow, the scanlines or the cream bezel to satisfy a generic dark-glow, stripes or cream-palette check. They are the world's materials and are sanctioned in `.impeccable/config.json`.
+- **Don't** use the show's logos or assets, or name it outside the help file; the world is an homage, not a brand.
