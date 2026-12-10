@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: plain static HTML, CSS and JavaScript with no build step, self-hosted fonts, served by GitHub Pages from this repository's `main` branch. Chosen because the site is one personal page with a few views, the reference it follows is built the same way, and a push to `main` is the whole deploy.
+delegated: plain static HTML, CSS and JavaScript with no build step, self-hosted fonts, served by GitHub Pages from this repository's `main` branch. Chosen because the site is one personal page with a few views, and a push to `main` is the whole deploy.
 
 ## Users
 
@@ -20,19 +20,18 @@ A personal website that presents Nicolò Gandini's projects and experience. Succ
 
 ## Positioning
 
-A portfolio told through one specific, playful world instead of the usual hero, skills grid and project cards. The person behind it is a computer science and engineering student (Politecnico di Milano and KTH double degree) who builds software across automation, games, AI agents and developer tools.
+A portfolio told through one specific, playful world instead of the usual hero, skills grid and project cards. The person behind it is a computer science and engineering student (Politecnico di Milano and KTH double degree) who builds software across automation, games, machine learning and multi-agent LLM systems.
 
 ## Capabilities and Constraints
 
 - Public repository: nothing private goes in the source (no phone number, no home address, no private repository details without approval).
-- Contact links: GitHub and LinkedIn. Email only if the user approves it.
+- Contact: LinkedIn messages; code on GitHub. No email or phone.
 - Works without JavaScript: the full content is readable as plain HTML.
-- Undecided: final project list, experience entries after November 2025, thesis topic. The first build uses mock content for design review (user decision, 2026-12-10).
 
 ## Brand Commitments
 
-- The user pinned the concept: "replicate this website https://joinember.it … not fully like that, but most of it. the concept must be the same. It's a kind of severance (like the tv serie) design."
-- Terminal screen: Severance MDR navy with cyan phosphor (user choice, 2026-12-10), not the reference's DOS blue.
+- The user pinned the concept: a personal site in the style of Severance (the TV series), where projects and experience are explored like an MDR refinement file.
+- Terminal screen: Severance MDR navy with cyan phosphor (user choice, 2026-12-10).
 - Inspiration the user supplied: the Severance design analysis on Medium (color, composition, form: "something like that to explore my projects"), the Severance wiki design pages, Vulture's piece on the office design, the Cassette Futurism trope.
 - Severance is an homage, not a brand: no Lumon name, logo, or show assets on the site.
 
@@ -44,7 +43,7 @@ A portfolio told through one specific, playful world instead of the usual hero, 
 ## Product Principles
 
 1. Content first inside the world: every fact is findable in seconds even though the site plays a role.
-2. Honest record: only real projects and roles go live; mock content is replaced before publishing.
+2. Honest record: only real projects and roles go live, one line each, nothing invented.
 3. Public by default: assume everything in the repository is read by strangers.
 4. Keyboard and screen reader visitors get the same record as everyone else.
 

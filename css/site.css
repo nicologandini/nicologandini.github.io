@@ -41,20 +41,19 @@
   --ink-dim: rgba(196, 245, 255, 0.64);
   --ink-faint: rgba(196, 245, 255, 0.16);
   --cyan: #62d8f7;
-  --orange: #ff6a2b;
   --glow: 0 0 2px rgba(196, 245, 255, 0.9), 0 0 9px rgba(98, 216, 247, 0.5), 0 0 22px rgba(98, 216, 247, 0.2);
 
-  /* Bezel: the toy-plastic monitor around the screen. */
-  --plastic: #e8e2d3;
-  --plastic-light: #f1ecdf;
-  --plastic-shade: #d8d0bc;
-  --plastic-rim: #cbc3b0;
-  --plastic-ink: #5e5746;
+  /* Bezel: an old off-white plastic monitor around the screen. */
+  --plastic: #eceae3;
+  --plastic-light: #f6f5f0;
+  --plastic-shade: #dbd8ce;
 
   --font-term: "VT323", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-sign: "Michroma", "Eurostile", "Microgramma", sans-serif;
   --term-size: clamp(18px, min(1.9vw, 3vh), 26px);
   --bezel: clamp(10px, 2.4vw, 36px);
+  --bevel: clamp(4px, 0.75vw, 10px);   /* the plastic's slope down into the tube */
+  --chin: clamp(20px, 2.6vw, 34px);   /* the deeper base under the tube, where the maker's mark sits */
   --pad-x: clamp(14px, 3vw, 48px);
 }
 
@@ -103,33 +102,42 @@ a { color: inherit; }
 .monitor {
   position: fixed;
   inset: 0;
-  padding: var(--bezel) var(--bezel) calc(var(--bezel) + 14px);
-  /* Moulded plastic: light from above, a soft fall-off toward the base. */
+  padding: var(--bezel) var(--bezel) calc(var(--bezel) + var(--chin));
+  /* Old moulded plastic: fine grime in the grain, wear where hands rest (the base and the corners),
+     over light from above with a soft fall-off toward the base. */
   background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.9 -0.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+    radial-gradient(90% 55% at 50% 112%, rgba(104, 92, 64, 0.16), rgba(104, 92, 64, 0) 70%),
+    radial-gradient(38% 34% at 0% 0%, rgba(112, 98, 68, 0.1), rgba(112, 98, 68, 0) 75%),
+    radial-gradient(34% 30% at 100% 100%, rgba(112, 98, 68, 0.12), rgba(112, 98, 68, 0) 75%),
+    radial-gradient(26% 22% at 88% 6%, rgba(112, 98, 68, 0.07), rgba(112, 98, 68, 0) 75%),
     linear-gradient(180deg, var(--plastic-light) 0%, var(--plastic) 40%, var(--plastic-shade) 100%);
 }
-.bezel-plate {
+/* The tube sits recessed in the plastic: the slope is in shadow under the top lip and catches light at the base. */
+.monitor::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--bezel) - var(--bevel));
+  left: calc(var(--bezel) - var(--bevel));
+  right: calc(var(--bezel) - var(--bevel));
+  bottom: calc(var(--bezel) + var(--chin) - var(--bevel));
+  border-radius: calc(clamp(14px, 3vw, 40px) + var(--bevel)) / calc(clamp(16px, 3.6vw, 48px) + var(--bevel));
+  background: linear-gradient(180deg, #9f9b8e 0%, #c4c0b4 28%, #e2dfd6 72%, #f5f3ed 100%);
+  box-shadow: inset 0 1px 2px rgba(40, 34, 22, 0.3), 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+/* With the curved glass on, the slope bends with the tube, so it stays a thin rim at the corners. */
+.glass .monitor::before { filter: url(#glass); }
+/* The maker's mark: dark plastic ink, pressed in, so light catches its lower edge. */
+.maker {
+  --maker-h: clamp(11px, 1.3vw, 18px);
   position: absolute;
   left: 50%;
-  bottom: calc(var(--bezel) * 0.5 - 4px);
+  bottom: calc((var(--bezel) + var(--chin) - var(--bevel) - var(--maker-h)) / 2);
   transform: translateX(-50%);
-  font-family: var(--font-sign);
-  font-size: 10px;
-  letter-spacing: 0.42em;
-  color: var(--plastic-ink);
-  white-space: nowrap;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-.bezel-plate span { margin: 0 0.4em; }
-.power-led {
-  position: absolute;
-  right: calc(var(--bezel) + 18px);
-  bottom: calc(var(--bezel) * 0.5);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 6px rgba(255, 106, 43, 0.9), inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+  height: var(--maker-h);
+  width: auto;
+  color: #4a4842;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
 }
 
 /* The screen: curved glass inside the rim. */
@@ -144,10 +152,12 @@ a { color: inherit; }
   line-height: 1.3;
   color: var(--ink);
   background: radial-gradient(125% 100% at 50% 44%, var(--navy-lift) 0%, var(--navy) 60%, var(--navy-deep) 100%);
+  /* A thin dark seam where tube meets plastic, drawn inside so it bends with the glass;
+     the bulge falls off into shadow at the edges. */
   box-shadow:
-    0 0 0 3px var(--plastic-rim),
-    0 0 0 5px var(--plastic-shade),
-    inset 0 0 70px rgba(0, 0, 0, 0.75);
+    inset 0 0 0 1px rgba(24, 22, 17, 0.8),
+    inset 0 0 90px rgba(0, 0, 0, 0.8),
+    inset 0 0 16px rgba(0, 0, 0, 0.6);
 }
 /* Scanlines over everything, so windows read as part of the glass. */
 .crt::before {
@@ -165,7 +175,11 @@ a { color: inherit; }
   inset: 0;
   z-index: 11;
   pointer-events: none;
-  background: radial-gradient(70% 45% at 28% 12%, rgba(255, 255, 255, 0.12), transparent 70%);
+  /* Convex glass: a soft reflection at the top left, a faint dome of light across the top, darker corners. */
+  background:
+    radial-gradient(70% 45% at 28% 12%, rgba(255, 255, 255, 0.12), transparent 70%),
+    radial-gradient(130% 60% at 50% -18%, rgba(255, 255, 255, 0.06), transparent 62%),
+    radial-gradient(120% 120% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.32) 100%);
   animation: flicker 8s steps(1) infinite;
 }
 @keyframes flicker {
@@ -337,7 +351,7 @@ a { color: inherit; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
-  pointer-events: none;
+  cursor: pointer;
   color: var(--navy);
   border: 1px solid var(--ink);
   background: var(--ink);
@@ -360,32 +374,90 @@ a { color: inherit; }
   color: var(--ink-dim);
 }
 
+/* Bins are small crates in a row: the number and the fill level inside, the name under it.
+   The top edge is two lid flaps that swing open while a cluster pours in. */
 .mdr-bins {
   flex-shrink: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(5.4em, 1fr));
-  gap: 0.5em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35em 1.2em;
+  padding-top: 0.9em;   /* room for the open flaps */
 }
-.mdr-bins[data-count="4"] { grid-template-columns: repeat(4, 1fr); }
 .bin {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 0.15em;
+  flex: 0 1 7em;
   min-width: 0;
-  padding: 0.2em 0.55em 0.45em;
-  border: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
   text-decoration: none;
+  outline: none;
 }
-.bin-no { font-size: 0.74em; color: var(--ink-dim); }
-.bin-name { font-size: 0.8em; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; }
-.bin .meter-bar { max-width: none; height: 0.5em; }
-.bin .meter-bar i { transition: width 0.6s steps(8); }
-.bin:hover, .bin:focus-visible, .bin.is-hot, .bin.is-flash { background: var(--ink); color: var(--navy); text-shadow: none; outline: none; }
-.bin:hover .bin-no, .bin:focus-visible .bin-no, .bin.is-hot .bin-no, .bin.is-flash .bin-no { color: rgba(4, 16, 28, 0.7); }
-.bin:hover .meter-bar, .bin:focus-visible .meter-bar, .bin.is-hot .meter-bar, .bin.is-flash .meter-bar { border-color: var(--navy); }
-.bin:hover .meter-bar i, .bin:focus-visible .meter-bar i, .bin.is-hot .meter-bar i, .bin.is-flash .meter-bar i {
-  background: repeating-linear-gradient(90deg, var(--navy) 0 0.5em, transparent 0.5em 0.64em);
+.crate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 3.4em;
+  height: 2.5em;
+  padding: 0.2em 0.3em 0.3em;
+  border: 2px solid var(--ink);
+  border-top-color: transparent;   /* the flaps are the top edge */
 }
+.crate::before,
+.crate::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  width: calc(50% + 2px);
+  height: 2px;
+  background: var(--ink);
+  transition: transform 0.15s steps(3);
+}
+.crate::before { left: -2px; transform-origin: 1px 50%; }
+.crate::after { right: -2px; transform-origin: calc(100% - 1px) 50%; }
+.bin.is-open .crate::before { transform: rotate(-125deg); }
+.bin.is-open .crate::after { transform: rotate(125deg); }
+.bin-no { font-size: 0.66em; line-height: 1; color: var(--ink-dim); }
+.crate .meter-bar { flex: 1; align-self: stretch; height: auto; margin-top: 0.2em; border: 0; }
+.crate .meter-bar i {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: calc(100% * var(--p) / 100);
+  background: repeating-linear-gradient(to top, var(--ink) 0 0.2em, transparent 0.2em 0.3em);
+  transition: height 0.6s steps(8);
+}
+.bin.is-open .meter-bar i { transition: none; }   /* fills one notch per digit that goes in */
+.bin-name {
+  max-width: 100%;
+  padding: 0 0.3em;
+  font-size: 0.72em;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* Hot, hover and focus invert the crate and chip the name; an open crate shows its dark inside filling up. */
+.bin:hover .crate, .bin:focus-visible .crate, .bin.is-hot .crate { background: var(--ink); }
+.bin:hover .bin-no, .bin:focus-visible .bin-no, .bin.is-hot .bin-no { color: rgba(4, 16, 28, 0.7); text-shadow: none; }
+.bin:hover .meter-bar i, .bin:focus-visible .meter-bar i, .bin.is-hot .meter-bar i {
+  background: repeating-linear-gradient(to top, var(--navy) 0 0.2em, transparent 0.2em 0.3em);
+}
+.bin:hover .bin-name, .bin:focus-visible .bin-name, .bin.is-hot .bin-name, .bin.is-open .bin-name {
+  background: var(--ink);
+  color: var(--navy);
+  text-shadow: none;
+}
+.bin.is-open .crate { background: none; }
+.bin.is-open .bin-no { color: var(--ink-dim); text-shadow: var(--glow); }
+.bin.is-open .meter-bar i { background: repeating-linear-gradient(to top, var(--ink) 0 0.2em, transparent 0.2em 0.3em); }
+.bin:focus-visible .bin-name { outline: 1px dashed var(--ink); outline-offset: 2px; }
 
 .meter-bar { position: relative; display: block; flex: 1; height: 0.62em; border: 1px solid var(--ink); }
 .meter-bar i {
@@ -411,17 +483,6 @@ a { color: inherit; }
 .crt-foot a { color: var(--ink-dim); text-decoration: none; padding: 0.3em 0.2em; }
 .crt-foot a:hover, .crt-foot a:focus-visible { color: var(--ink); text-shadow: var(--glow); }
 
-.dead-pixel {
-  position: absolute;
-  z-index: 9;
-  right: 1.1%;
-  top: 41%;
-  width: 6px;
-  height: 6px;
-  background: var(--orange);
-  box-shadow: 0 0 6px rgba(255, 106, 43, 0.85);
-}
-
 /* ── Controls and lines ─────────────────────────────────────── */
 
 .btn {
@@ -431,12 +492,14 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--navy); text-shadow: none; outline: none; }
+/* The reward at 100%: the one control in the status row, so it is an inverse chip at rest. */
+.clock-out { margin-left: 0.6em; background: var(--ink); color: var(--navy); text-shadow: none; }
+.clock-out:hover, .clock-out:focus-visible { outline: 1px dashed var(--ink); outline-offset: 2px; }
 
 .ln { max-width: 64ch; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ln.pending { display: none; }
 .ln-p { margin-top: 1em; }
 .ln-item { margin-top: 1.1em; padding-left: 2ch; text-indent: -2ch; text-transform: uppercase; }
-.ln-meta { padding-left: 2ch; color: var(--ink-dim); text-transform: uppercase; font-size: 0.84em; }
 .ln-sub { margin-top: 0.4em; padding-left: 4ch; text-indent: -2ch; }
 .ln-fact { margin-top: 0.55em; padding-left: 2ch; text-indent: -2ch; }
 .ln-row { display: grid; grid-template-columns: 8ch 1fr; text-transform: uppercase; }
@@ -460,6 +523,19 @@ a { color: inherit; }
   animation: blink 1s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* A file outline that rises out of its crate and grows into the window. */
+.rise {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 14;
+  border: 2px solid var(--ink);
+  background: var(--navy);
+  box-shadow: 0 0 10px rgba(98, 216, 247, 0.35);
+  pointer-events: none;
+}
+.rise::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: min(34px, 30%); background: var(--ink); }
 
 /* Pixel-chrome file windows, opened over the field; the bins stay in view. */
 .win.file {
@@ -489,17 +565,30 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 1em;
-  padding: 0.04em 0.4em 0.04em 0.5em;
+  min-height: 34px;
+  padding: 0 0 0 0.6em;
   background: var(--ink) repeating-linear-gradient(to bottom, transparent 0 2px, rgba(4, 16, 28, 0.14) 2px 3px);
   color: var(--navy);
   text-shadow: none;
   font-size: 0.72em;
   letter-spacing: 0.06em;
 }
-.win-x { position: relative; display: grid; place-items: center; width: 1.15em; height: 1.15em; border: 1px solid var(--navy); }
-.win-x::before { content: ""; position: absolute; inset: -14px; }
-.win-x svg { width: 0.62em; height: 0.62em; display: block; }
-.win-x:hover, .win-x:focus-visible { background: var(--navy); outline: none; }
+/* The close tab: the bar's full height, pixel X plus a label; the whole tab is the button. */
+.win-x {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 44px;
+  padding: 0 1em;
+  border-left: 2px solid var(--navy);
+  color: var(--navy);
+  font: inherit;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.win-x svg { width: 0.8em; height: 0.8em; display: block; flex: none; }
+.win-x:hover, .win-x:focus-visible { background: var(--navy); color: var(--ink); outline: none; }
 .win-x:hover rect, .win-x:focus-visible rect { fill: var(--ink); }
 .win-tabs {
   flex-shrink: 0;
@@ -533,16 +622,17 @@ a { color: inherit; }
   .mdr-path #path { display: none; }
   .mdr-progress .meter-bar { display: none; }   /* the % text stays; the bar makes room for [?] and HUM */
   .hum-label { display: none; }
-  .mdr-bins, .mdr-bins[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4em; }
+  .mdr-bins { gap: 0.3em 0.4em; }
+  .bin { flex-basis: calc(25% - 0.4em); }
+  .crate { width: 3em; height: 2.2em; }
   .mdr-status #coords { display: none; }
   .mdr-status { flex-wrap: wrap; }
-  .bezel-plate { font-size: 8px; }
   .win.file {
     position: fixed;
     top: auto;
     left: var(--bezel);
     right: var(--bezel);
-    bottom: calc(var(--bezel) + 14px);
+    bottom: calc(var(--bezel) + var(--chin));
     transform: none;
     width: auto;
     height: auto;
@@ -551,11 +641,16 @@ a { color: inherit; }
   }
 }
 
+/* The curved glass (js/glass.js) holds the phone sheet: its filter makes the screen the sheet's frame. */
+@media (max-width: 600px) {
+  .glass .win.file { left: 0; right: 0; bottom: 0; }
+}
+
 @media (max-width: 340px) {
   .mdr-top { gap: 0.35em; padding-inline: 0.45em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .crt::after, .win.file, .cursor, .crt.booting .power-on, .crt.booting .power-on i, .welcome .meter-bar i { animation: none; }
-  .hum-switch::after, .bin .meter-bar i { transition: none; }
+  .hum-switch::after, .bin .meter-bar i, .crate::before, .crate::after { transition: none; }
 }

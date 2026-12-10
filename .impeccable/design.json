@@ -127,7 +127,7 @@
       "plastic": {
         "role": "neutral",
         "displayName": "Cassette Plastic",
-        "canonical": "oklch(91.3% 0.021 88.7)",
+        "canonical": "oklch(93.7% 0.010 93.6)",
         "tonalRamp": [
           "#0c0b09",
           "#27251f",
@@ -142,7 +142,7 @@
       "plastic-light": {
         "role": "neutral",
         "displayName": "Lit Plastic",
-        "canonical": "oklch(94.3% 0.018 89.4)",
+        "canonical": "oklch(97.0% 0.007 97.4)",
         "tonalRamp": [
           "#0c0b09",
           "#27251f",
@@ -157,37 +157,7 @@
       "plastic-shade": {
         "role": "neutral",
         "displayName": "Plastic Shade",
-        "canonical": "oklch(85.9% 0.028 88.8)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#27251f",
-          "#464236",
-          "#666154",
-          "#878274",
-          "#aaa597",
-          "#ccc9c1",
-          "#efeeec"
-        ]
-      },
-      "plastic-rim": {
-        "role": "neutral",
-        "displayName": "Glass Rim",
-        "canonical": "oklch(81.9% 0.027 87.9)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#27251f",
-          "#464236",
-          "#666154",
-          "#878274",
-          "#aaa597",
-          "#ccc9c1",
-          "#efeeec"
-        ]
-      },
-      "plastic-ink": {
-        "role": "neutral",
-        "displayName": "Plate Ink",
-        "canonical": "oklch(45.8% 0.028 88.3)",
+        "canonical": "oklch(88.2% 0.014 93.0)",
         "tonalRamp": [
           "#0c0b09",
           "#27251f",
@@ -229,10 +199,6 @@
         "displayName": "Footer link",
         "purpose": "Bracketed GitHub and LinkedIn links under the bins."
       },
-      "brand-plate": {
-        "displayName": "Brand plate",
-        "purpose": "GANDINI · MODEL 04 moulded into the bezel base; 8px on phones."
-      },
       "record-title": {
         "displayName": "Record title",
         "purpose": "The no-JavaScript record's h1."
@@ -264,24 +230,9 @@
         "purpose": "File window only: the one cast shadow on the glass."
       },
       {
-        "name": "dead-pixel-glow",
-        "value": "0 0 6px rgba(255, 106, 43, 0.85)",
-        "purpose": "Dead pixel."
-      },
-      {
-        "name": "power-led",
-        "value": "0 0 6px rgba(255, 106, 43, 0.9), inset 0 -1px 1px rgba(0, 0, 0, 0.25)",
-        "purpose": "Power LED on the bezel."
-      },
-      {
         "name": "glass-rim",
-        "value": "0 0 0 3px #cbc3b0, 0 0 0 5px #d8d0bc, inset 0 0 70px rgba(0, 0, 0, 0.75)",
-        "purpose": "Seam between plastic and glass, plus the vignette."
-      },
-      {
-        "name": "plate-emboss",
-        "value": "0 1px 0 rgba(255, 255, 255, 0.6)",
-        "purpose": "text-shadow under the brand plate lettering."
+        "value": "inset 0 0 0 1px rgba(24, 22, 17, 0.8), inset 0 0 90px rgba(0, 0, 0, 0.8), inset 0 0 16px rgba(0, 0, 0, 0.6)",
+        "purpose": "A 1px dark seam where tube meets plastic, inside the glass so it bends with it; the convex glass falls off into shadow at its edges."
       },
       {
         "name": "scanlines",
@@ -341,14 +292,24 @@
         "purpose": "Glass highlight dips to 60% for one beat."
       },
       {
-        "name": "refine-fly",
-        "value": "650ms in 8 hops, 35ms stagger",
-        "purpose": "Cluster digits arc into the bin (canvas, stepped progress)."
+        "name": "refine-pour",
+        "value": "90ms hold, 24ms stagger, 460ms per digit",
+        "purpose": "Cluster digits drain nearest-first into the open crate: sideways ease-out, then a quadratic ease-in plunge (canvas)."
       },
       {
-        "name": "bin-flash",
-        "value": "160ms toggle",
-        "purpose": "Bin toggles .is-flash (the hot inversion) while digits fly."
+        "name": "calm-sweep",
+        "value": "(x + y) × 0.9ms per digit",
+        "purpose": "At 100% refined the digits roll to zero in a sweep from the top-left, then rest at half strength."
+      },
+      {
+        "name": "crate-lid",
+        "value": "0.15s steps(3), flaps to ±125deg",
+        "purpose": "Bin .is-open: the crate's two lid flaps swing open while the pour goes in and stay open until the file has risen out."
+      },
+      {
+        "name": "file-rise",
+        "value": "440ms: steps(2) rise, then steps(4) grow; phones 280ms steps(4) straight to the sheet",
+        "purpose": "A file outline rises out of the crate and grows into the window's frame; the window then shows without a wipe."
       },
       {
         "name": "warm-up",
@@ -405,7 +366,7 @@
       "name": "Bin with Stepped Meter",
       "kind": "button",
       "refersTo": "bin",
-      "description": "Primary action under the field: number, name, meter in a 2px frame; hot, hover, focus and flash invert.",
+      "description": "Primary action under the field: a small 2px crate holding the number and the fill level, the name under it, two lid flaps as its top edge; hot, hover and focus invert the crate and chip the name; the lid opens during the pour.",
       "html": "<div class=\"ds-screen\"><a class=\"ds-bin\" href=\"#\"><span class=\"ds-no\">01</span><span class=\"ds-name\">PROJECTS</span><span class=\"ds-meter\"><i></i></span></a></div>",
       "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-meter{position:relative;display:block;height:.5em;border:1px solid var(--ink)} .ds-meter i{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) * .6);background:repeating-linear-gradient(90deg,var(--ink) 0 .5em,transparent .5em .64em)} .ds-bin{display:grid;gap:.15em;width:12em;padding:.2em .55em .45em;border:2px solid var(--ink);color:var(--ink);text-decoration:none} .ds-no{font-size:.74em;color:var(--ink-dim)} .ds-name{font-size:.8em;line-height:1.1;text-transform:uppercase} .ds-bin:hover,.ds-bin:focus-visible{background:var(--ink);color:var(--navy);text-shadow:none;outline:none} .ds-bin:hover .ds-no,.ds-bin:focus-visible .ds-no{color:rgba(4,16,28,.7)} .ds-bin:hover .ds-meter,.ds-bin:focus-visible .ds-meter{border-color:var(--navy)} .ds-bin:hover .ds-meter i,.ds-bin:focus-visible .ds-meter i{background:repeating-linear-gradient(90deg,var(--navy) 0 .5em,transparent .5em .64em)}"
     },
@@ -413,7 +374,7 @@
       "name": "Pixel-chrome File Window with Tabs",
       "kind": "card",
       "refersTo": "window",
-      "description": "Navy window over the field: ink title bar with the lowercase file name, 5x5 pixel close, role=tab tabs with an inverse active chip.",
+      "description": "Navy window over the field: 34px ink title bar with the lowercase file name and a full-height CLOSE tab (5x5 pixel X plus label), role=tab tabs with an inverse active chip.",
       "html": "<div class=\"ds-screen\"><div class=\"ds-win\"><div class=\"ds-bar\"><span>experience.file</span><button class=\"ds-x\" aria-label=\"Close experience.file\"><svg viewBox=\"0 0 5 5\" width=\"10\" height=\"10\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><g fill=\"#04101c\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\"/></g></svg></button></div><div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">WORK</button><button role=\"tab\" aria-selected=\"false\">SCHOOL</button></div><div class=\"ds-body\">&gt; PLC PROGRAMMER<br><span class=\"ds-meta\">SEP 2018 – DEC 2020</span></div></div></div>",
       "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-win{border:2px solid var(--ink);background:var(--navy);box-shadow:0 0 14px rgba(98,216,247,.22),0 18px 40px rgba(0,0,0,.55);max-width:28em} .ds-bar{display:flex;justify-content:space-between;align-items:center;padding:.04em .4em .04em .5em;background:var(--ink) repeating-linear-gradient(to bottom,transparent 0 2px,rgba(4,16,28,.14) 2px 3px);color:var(--navy);text-shadow:none;font-size:.72em;letter-spacing:.06em} .ds-x{display:grid;place-items:center;width:1.15em;height:1.15em;border:1px solid var(--navy);background:none;padding:0;cursor:pointer} .ds-x:hover,.ds-x:focus-visible{background:var(--navy);outline:none} .ds-x:hover rect,.ds-x:focus-visible rect{fill:var(--ink)} .ds-tabs{display:flex;gap:.2em;padding:.2em .5em;border-bottom:1px solid var(--ink-faint);font-size:.78em} .ds-tabs button{font:inherit;background:none;border:0;padding:.15em .45em;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;text-shadow:inherit} .ds-tabs button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em} .ds-tabs [aria-selected=true],.ds-tabs [aria-selected=true]:hover{background:var(--ink);color:var(--navy);text-shadow:none;text-decoration:none} .ds-tabs [aria-selected=true]:focus-visible{outline:1px dashed var(--ink);outline-offset:2px} .ds-body{padding:.7em .9em .9em;text-transform:uppercase} .ds-meta{padding-left:2ch;color:var(--ink-dim);font-size:.84em}"
     },
@@ -453,26 +414,26 @@
       "name": "Monitor Bezel",
       "kind": "custom",
       "refersTo": "brand-plate",
-      "description": "Cream plastic rim lit from above, rim rings around the glass, embossed brand plate and orange power LED.",
+      "description": "Old off-white plastic, a little grimy (noise grain, wear at the base and corners), lit from above; a thin bevel slopes into the tube and bends with the curved glass; a deeper chin carries the striped REFINEX maker's mark (a made-up brand), centred.",
       "html": "<div class=\"ds-mon\"><div class=\"ds-glass\"><span class=\"ds-status\">RECORD STATUS: SAMPLE DATA, PENDING REVIEW.</span></div><div class=\"ds-plate\">GANDINI <span>·</span> MODEL 04</div><span class=\"ds-led\"></span></div>",
       "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-mon{position:relative;height:220px;padding:24px 24px 38px;background:linear-gradient(180deg,var(--plastic-light) 0%,var(--plastic) 40%,var(--plastic-shade) 100%)} .ds-glass{height:100%;display:grid;place-items:center;border-radius:26px / 30px;background:radial-gradient(125% 100% at 50% 44%,#0b2338 0%,var(--navy) 60%,#020910 100%);box-shadow:0 0 0 3px var(--plastic-rim),0 0 0 5px var(--plastic-shade),inset 0 0 70px rgba(0,0,0,.75);background-clip:padding-box;position:relative;overflow:hidden} .ds-glass::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.26) 2px 4px)} .ds-status{font-family:VT323,monospace;font-size:15px;letter-spacing:.1em;color:var(--orange);text-shadow:0 0 8px rgba(255,106,43,.45)} .ds-plate{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-family:Michroma,Eurostile,sans-serif;font-size:10px;letter-spacing:.42em;color:var(--plastic-ink);text-shadow:0 1px 0 rgba(255,255,255,.6);white-space:nowrap} .ds-plate span{margin:0 .4em} .ds-led{position:absolute;right:42px;bottom:16px;width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 6px rgba(255,106,43,.9),inset 0 -1px 1px rgba(0,0,0,.25)}"
     }
   ],
   "narrative": {
     "northStar": "The Refinement Floor",
-    "overview": "**Creative North Star: \"The Refinement Floor\"**\n\nThe browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge and one orange power LED. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are \"scary\", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.\n\nThe world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Exactly one warm colour exists, and it marks what is off or alive: the power LED and the dead pixel.\n\nThe world is an homage, not a brand: the show is named only in the help file, and none of its logos or assets appear. The globe emblem is the one drawn homage, hand-made with the surname in place of the company name. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.",
+    "overview": "**Creative North Star: \"The Refinement Floor\"**\n\nThe browser window is the monitor. An old off-white moulded-plastic bezel, a little grimy, rims every edge of the viewport, lit from above and shaded toward its base. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are \"scary\", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.\n\nThe world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Nothing on the monitor is warm: the screen is all phosphor, the case all cream.\n\nThe world is an homage, not a brand: the show is named only in the help file, and none of its logos or assets appear. The globe emblem is the one drawn homage, hand-made with the surname in place of the company name. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.",
     "keyCharacteristics": [
-      "Two materials, never mixed: cream plastic outside the glass, navy and phosphor inside it.",
+      "Two materials, never mixed: off-white plastic outside the glass, navy and phosphor inside it.",
       "Two voices: VT323 for everything the screen says, Michroma for names pressed or printed on the hardware.",
       "A text-only symbol vocabulary: `[ ]`, `[n]`, `> `, `- `, `·`, a block cursor and one 5x5 pixel X. The globe emblem is the one drawn mark.",
       "Inversion is the only emphasis: tags, hot bins, the active tab and hovered controls are ink blocks.",
-      "One eased CRT power-on; every other transition is stepped.",
+      "Two continuous motions, the CRT power-on and the pour into a bin; every other transition is stepped.",
       "Phosphor glow and scanlines are the material of the glass, not decoration."
     ],
     "rules": [
       {
         "name": "The One Warm Thing Rule",
-        "body": "Orange is the only warm hue, and it marks what is off or alive: the power LED and the dead pixel. No orange buttons, links, headings, hovers or highlights.",
+        "body": "Orange is the only warm hue, and it stays in the favicon. Nothing on the page is orange: no buttons, links, headings, hovers, highlights or indicator lights.",
         "section": "colors"
       },
       {
@@ -482,12 +443,12 @@
       },
       {
         "name": "The Plastic Outside Rule",
-        "body": "Plastic tokens live only on the bezel (body, rim, plate, LED housing) and screen tokens only inside the glass. The two meet at the rim ring and nowhere else.",
+        "body": "Plastic tokens live only on the bezel (body and bevel) and screen tokens only inside the glass. The two meet at the rim ring and nowhere else.",
         "section": "colors"
       },
       {
         "name": "The Two Voices Rule",
-        "body": "VT323 speaks: every sentence, control, label, digit and file. Michroma names: the emblem's lettering, the brand plate and the record's title. Set as type, Michroma is always uppercase and tracked 0.3em or wider; the emblem's lettering is drawn artwork and keeps its own tight tracking. Michroma never sets a sentence.",
+        "body": "VT323 speaks: every sentence, control, label, digit and file. Michroma names: the emblem's lettering and the record's title. Set as type, Michroma is always uppercase and tracked 0.3em or wider; the emblem's lettering is drawn artwork and keeps its own tight tracking. Michroma never sets a sentence.",
         "section": "typography"
       },
       {
@@ -507,19 +468,19 @@
       },
       {
         "name": "The Glass Covers Everything Rule",
-        "body": "Scanlines and the highlight stack above the field, tags, windows and the dead pixel, so everything reads as an image on the same glass. Only the power-on flash sits above them. On phones the docked bottom sheet sits above the glass layers.",
+        "body": "Scanlines and the highlight stack above the field, tags and windows, so everything reads as an image on the same glass. Only the power-on flash sits above them. On phones the docked bottom sheet sits above the glass layers.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** frame the whole viewport in the cream bezel (`bezel` on the top and sides, plus the 14px plate strip at the base) and keep every screen element inside the glass.",
+      "**Do** frame the whole viewport in the off-white bezel (`bezel` on the top and sides, plus the deeper chin at the base) and keep every screen element inside the glass.",
       "**Do** show every hot, hovered or active state as the ink-block inversion: tags, bins, the active tab, buttons, the wordmark.",
       "**Do** mark refined work by going hollow (navy fill, dim text, dashed border), never by a new colour.",
       "**Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.",
-      "**Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on.",
+      "**Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on and the pour.",
       "**Do** keep Michroma uppercase, tracked 0.3em or wider when set as type, and on names only.",
-      "**Do** keep orange to the power LED and the dead pixel.",
-      "**Do** give reduced-motion visitors the same record: no power-on, no fly, no wipes, no blinking, instant typing.",
+      "**Do** keep orange off the page; it lives only in the favicon.",
+      "**Do** give reduced-motion visitors the same record: no power-on, no pour, no wipes, no blinking, instant typing.",
       "**Do** start sound only after a gesture, and keep HUM able to silence all of it."
     ],
     "donts": [
@@ -529,8 +490,8 @@
       "**Don't** set sentences, lowercase or body text in Michroma.",
       "**Don't** add rounded cards, filled panels or extra cast shadows on the glass. Frames are 2px or 1px square ink strokes, and the file window is the one object that lifts.",
       "**Don't** add icon fonts or pictogram glyphs; the symbol set is `[ ]`, `[n]`, `> `, `- `, `·`, the block cursor and the 5x5 pixel X, plus the globe emblem as the one drawn mark.",
-      "**Don't** ease UI transitions smoothly or add a second eased motion beside the power-on.",
-      "**Don't** remove the phosphor glow, the scanlines or the cream bezel to satisfy a generic dark-glow, stripes or cream-palette check. They are the world's materials and are sanctioned in `.impeccable/config.json`.",
+      "**Don't** ease UI transitions smoothly or add a third continuous motion beside the power-on and the pour.",
+      "**Don't** remove the phosphor glow, the scanlines or the plastic bezel to satisfy a generic dark-glow, stripes or cream-palette check. They are the world's materials and are sanctioned in `.impeccable/config.json`.",
       "**Don't** use the show's logos or assets, or name it outside the help file; the world is an homage, not a brand."
     ]
   }

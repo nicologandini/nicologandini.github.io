@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nicolò Gandini · Personnel File</title>
   <meta name="description" content="Nicolò Gandini: computer science and engineering student at Politecnico di Milano and KTH. Projects and experience.">
-  <meta name="theme-color" content="#04101c">
+  <meta name="theme-color" content="#f6f5f0">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/vt323-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/michroma-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,6 +26,11 @@
       </g>
       <text x="500" y="337" text-anchor="middle" font-family="Michroma, sans-serif" font-size="92" letter-spacing="8" fill="currentColor" stroke="currentColor" stroke-linejoin="round" style="stroke-width: var(--emblem-type, 9px)">GANDINI</text>
     </symbol>
+    <!-- The curved glass: js/glass.js draws the map and sizes it to the screen. -->
+    <filter id="glass" x="0" y="0" width="1" height="1" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feImage id="glass-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap id="glass-bend" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
   </svg>
 
   <!-- The monitor: the browser window is an MDR screen in its own bezel. js/terminal.js runs it. -->
@@ -57,11 +62,16 @@
         <svg class="welcome-mark" viewBox="0 0 1000 604"><use href="#emblem"/></svg>
         <span class="meter-bar"><i style="--p: 100"></i></span>
       </div>
-      <div class="dead-pixel" aria-hidden="true"></div>
       <div class="power-on" aria-hidden="true"><i></i></div>
     </div>
-    <div class="bezel-plate" aria-hidden="true">GANDINI <span>·</span> MODEL 04</div>
-    <span class="power-led" aria-hidden="true"></span>
+    <!-- A made-up maker's mark (REFINEX is fictional), pressed into the base like old monitors wore theirs. -->
+    <svg class="maker" viewBox="48 17 608 82" aria-hidden="true">
+      <mask id="maker-lines" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="100">
+        <rect width="700" height="100" fill="#fff"/>
+        <path fill="#000" d="M0 29.5h700v6H0zM0 46.5h700v6H0zM0 63.5h700v6H0zM0 80.5h700v6H0z"/>
+      </mask>
+      <text x="350" y="94" text-anchor="middle" font-family="Michroma, sans-serif" font-size="96" letter-spacing="4" fill="currentColor" stroke="currentColor" stroke-width="7" mask="url(#maker-lines)">REFINEX</text>
+    </svg>
   </div>
 
   <!--
@@ -141,22 +151,18 @@
         <h3>Work</h3>
         <article>
           <h4>AI Engineer, Scopes</h4>
-          <p class="meta">Sweden · present</p>
           <ul><li>Building an AI platform for EU sustainability reporting (CSRD/ESRS).</li></ul>
         </article>
         <article>
           <h4>Co-founder, SynergyAI</h4>
-          <p class="meta">Italy · Dec 2024 – Dec 2025</p>
           <ul><li>An AI platform that finds strategic partnerships for VC firms.</li></ul>
         </article>
         <article>
           <h4>Research contributor, I3Lab, Politecnico di Milano</h4>
-          <p class="meta">Italy · Sep 2024 – Jan 2025</p>
           <ul><li>An LLM assistant for Social MatchUP, a therapeutic VR/AR game.</li></ul>
         </article>
         <article>
           <h4>PLC Programmer &amp; Commissioner, Automation Solution S.r.l.</h4>
-          <p class="meta">Italy · Sep 2018 – Dec 2020</p>
           <ul><li>Programmed and commissioned 20+ automation systems for warehouses, power plants and cooling sites.</li></ul>
         </article>
       </section>
@@ -165,28 +171,27 @@
         <h3>School</h3>
         <article>
           <h4>MSc Computer Science and Engineering, KTH Royal Institute of Technology</h4>
-          <p class="meta">Stockholm, Sweden · EIT Digital double degree · in progress</p>
           <ul><li>Thesis: a self-correcting evaluation layer for a multi-agent LLM system.</li></ul>
         </article>
         <article>
           <h4>MSc Computer Science and Engineering, Politecnico di Milano</h4>
-          <p class="meta">Milano, Italy · EIT Digital double degree · in progress</p>
         </article>
         <article>
           <h4>BSc Engineering of Computing Systems, Politecnico di Milano</h4>
-          <p class="meta">Milano, Italy · Sep 2024</p>
         </article>
       </section>
 
       <section id="outside">
         <h3>Outside work</h3>
         <article>
+          <h4>Tech Europe Stockholm, Agentic AI Hackathon</h4>
+          <ul><li>Built Cacio e Pepe, a synthetic product-testing lab: simulated users stress-test a product before real customers do.</li></ul>
+        </article>
+        <article>
           <h4>Member, Entrepreneurship Club Polimi</h4>
-          <p class="meta">Milano</p>
         </article>
         <article>
           <h4>Volunteer, Fondazione Sun Leonardo</h4>
-          <p class="meta">Milano</p>
           <ul><li>Helped students with schoolwork and ran the till for school supplies.</li></ul>
         </article>
         <article>
@@ -229,18 +234,19 @@
       <h2>Help</h2>
       <section id="why">
         <h3>Why this design</h3>
-        <p>This site is a homage to Severance, the TV series. Its office looks like the future as imagined in the 1970s: beige plastic computers, glowing blue screens, long white corridors. The style has a name: cassette futurism.</p>
-        <p>In the show, the Macrodata Refinement team sorts "scary" numbers into bins without ever learning what they mean. Here it works the other way round: the numbers hide my work, and refining them shows you what is inside.</p>
-        <p>The rules come from that world. Navy and cyan like an old CRT, one warm orange for what needs your attention, a terminal typeface, and motion that steps like old hardware instead of gliding.</p>
+        <p>I am a big fan of Severance, the Apple TV+ series. So when I built my personal site, I built it inside that world: this page is the computer the characters work at, a cream plastic monitor with a glowing navy screen and a field of numbers to refine.</p>
+        <p>If you do not recognise any of this, go and watch Severance. Then come back: it will all make sense.</p>
+        <p>In the show, the Macrodata Refinement team sorts "scary" numbers into bins all day without ever learning what they mean. Here it works the other way round: the numbers hide my work, and refining them shows you what is inside.</p>
+        <p>The look has a name, cassette futurism: the future as imagined in the 1970s. Hence the rules: navy and cyan like an old CRT, a terminal typeface, cream plastic, and motion that steps like old hardware instead of gliding.</p>
       </section>
       <section id="how">
         <h3>How to use it</h3>
         <ul>
           <li>Move over the numbers, or tap them. The clusters that look nervous are the scary ones.</li>
-          <li>Click a cluster or its bin, or press its number, to refine it.</li>
+          <li>Click a cluster, its label or its crate, or press its number, to refine it. The numbers pour into the crate, and the file rises out of it.</li>
           <li>Projects opens a second floor with one cluster per project.</li>
-          <li>Esc, 0 or Backspace closes a file or goes back up.</li>
-          <li>The percentage at the top counts what you have refined on this visit.</li>
+          <li>CLOSE, Esc, 0 or Backspace closes a file or goes back up.</li>
+          <li>The percentage at the top counts what you have refined on this visit. At 100% the floor goes quiet, and you may clock out.</li>
           <li>HUM switches every sound on or off.</li>
           <li>[?] or the ? key opens this page.</li>
         </ul>
@@ -258,6 +264,7 @@
   </main>
 
   <script src="js/sound.js" defer></script>
+  <script src="js/glass.js" defer></script>
   <script src="js/refine.js" defer></script>
   <script src="js/terminal.js" defer></script>
 </body>
