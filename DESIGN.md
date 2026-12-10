@@ -172,7 +172,7 @@ A cream plastic case around navy-black glass lit by one cyan-white phosphor, wit
 - **Phosphor Halo** (`cyan`): light, not paint. It appears only inside glow (text-shadow, box-shadow and the field's drop-shadow, at 20% to 90% alpha) and never as a text or fill colour.
 
 ### Secondary
-- **Faded Phosphor** (`ink-dim`, ink at 64%): secondary text. The status row, bin numbers, row keys, metadata lines, tabs at rest, footer links at rest, the text of a refined tag, the HUM switch when off.
+- **Faded Phosphor** (`ink-dim`, ink at 64%): secondary text. The status row, bin numbers, row keys, tabs at rest, footer links at rest, the text of a refined tag, the HUM switch when off.
 - **Ghost Phosphor** (`ink-faint`, ink at 16%): hairlines only. The rule under the window tabs and the scrollbar thumb. Never text.
 
 ### Tertiary
