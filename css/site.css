@@ -212,23 +212,39 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   gap: 1.2em;
-  margin: clamp(12px, 2vw, 26px) var(--pad-x) 0;
+  /* At least the emblem badge's overhang, so it never leaves the glass. */
+  margin: max(clamp(12px, 2vw, 26px), calc(1em + 4px)) var(--pad-x) 0;
   padding: 0.25em 0.7em;
   border: 2px solid var(--ink);
   text-transform: uppercase;
   text-shadow: var(--glow);
 }
 .wordmark {
+  /* The emblem is a badge laid over the bar: its box keeps the bar's old height and
+     reserves the emblem's width, and the emblem overhangs above and below. */
+  position: relative;
+  z-index: 1;
   flex: none;
   display: block;
-  padding: 0.1em 0.2em;
-  border-radius: 50%;
-  /* The emblem at bar size: heavier lines so the name stays legible. */
-  --emblem-line: 22px;
-  --emblem-type: 16px;
+  width: 6.5em;
+  height: 1.4em;
+  --emblem-line: 16px;
+  --emblem-type: 12px;
 }
-.wordmark svg { display: block; height: 2.5em; width: auto; filter: drop-shadow(0 0 2px rgba(98, 216, 247, 0.8)); }
-.wordmark:hover, .wordmark:focus-visible { background: var(--ink); color: var(--navy); outline: none; }
+.wordmark::before, .wordmark svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 604;
+  transform: translateY(-50%);
+}
+/* A navy oval under the emblem hides the bar's frame where the badge sits on it. */
+.wordmark::before { content: ""; background: radial-gradient(closest-side, var(--navy) 92%, rgba(4, 16, 28, 0) 100%); }
+.wordmark svg { display: block; filter: drop-shadow(0 0 2px rgba(98, 216, 247, 0.8)); }
+.wordmark:hover, .wordmark:focus-visible { color: var(--navy); outline: none; }
+.wordmark:hover::before, .wordmark:focus-visible::before { background: radial-gradient(closest-side, var(--ink) 92%, rgba(196, 245, 255, 0) 100%); }
 .wordmark:hover svg, .wordmark:focus-visible svg { filter: none; }
 .mdr-path { flex: 1; display: flex; align-items: center; justify-content: center; gap: 1ch; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mdr-progress { display: flex; align-items: center; gap: 1ch; white-space: nowrap; }
@@ -513,6 +529,7 @@ a { color: inherit; }
 /* ── Small screens ──────────────────────────────────────────── */
 
 @media (max-width: 600px) {
+  .wordmark { width: 5.2em; }
   :root { --term-size: clamp(17px, 4.8vw, 20px); }
   .mdr-top { gap: 0.6em; }
   .mdr-path #path { display: none; }
