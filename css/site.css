@@ -41,7 +41,6 @@
   --ink-dim: rgba(196, 245, 255, 0.64);
   --ink-faint: rgba(196, 245, 255, 0.16);
   --cyan: #62d8f7;
-  --orange: #ff6a2b;
   --glow: 0 0 2px rgba(196, 245, 255, 0.9), 0 0 9px rgba(98, 216, 247, 0.5), 0 0 22px rgba(98, 216, 247, 0.2);
 
   /* Bezel: the toy-plastic monitor around the screen. */
@@ -121,17 +120,6 @@ a { color: inherit; }
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 .bezel-plate span { margin: 0 0.4em; }
-.power-led {
-  position: absolute;
-  right: calc(var(--bezel) + 18px);
-  bottom: calc(var(--bezel) * 0.5);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 6px rgba(255, 106, 43, 0.9), inset 0 -1px 1px rgba(0, 0, 0, 0.25);
-}
-
 /* The screen: curved glass inside the rim. */
 .crt {
   position: relative;
@@ -469,17 +457,6 @@ a { color: inherit; }
 .crt-foot a { color: var(--ink-dim); text-decoration: none; padding: 0.3em 0.2em; }
 .crt-foot a:hover, .crt-foot a:focus-visible { color: var(--ink); text-shadow: var(--glow); }
 
-.dead-pixel {
-  position: absolute;
-  z-index: 9;
-  right: 1.1%;
-  top: 41%;
-  width: 6px;
-  height: 6px;
-  background: var(--orange);
-  box-shadow: 0 0 6px rgba(255, 106, 43, 0.85);
-}
-
 /* ── Controls and lines ─────────────────────────────────────── */
 
 .btn {
@@ -529,7 +506,7 @@ a { color: inherit; }
   box-shadow: 0 0 10px rgba(98, 216, 247, 0.35);
   pointer-events: none;
 }
-.rise::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: min(44px, 30%); background: var(--ink); }
+.rise::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: min(34px, 30%); background: var(--ink); }
 
 /* Pixel-chrome file windows, opened over the field; the bins stay in view. */
 .win.file {
@@ -559,7 +536,7 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 1em;
-  min-height: 44px;
+  min-height: 34px;
   padding: 0 0 0 0.6em;
   background: var(--ink) repeating-linear-gradient(to bottom, transparent 0 2px, rgba(4, 16, 28, 0.14) 2px 3px);
   color: var(--navy);

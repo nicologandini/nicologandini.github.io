@@ -264,16 +264,6 @@
         "purpose": "File window only: the one cast shadow on the glass."
       },
       {
-        "name": "dead-pixel-glow",
-        "value": "0 0 6px rgba(255, 106, 43, 0.85)",
-        "purpose": "Dead pixel."
-      },
-      {
-        "name": "power-led",
-        "value": "0 0 6px rgba(255, 106, 43, 0.9), inset 0 -1px 1px rgba(0, 0, 0, 0.25)",
-        "purpose": "Power LED on the bezel."
-      },
-      {
         "name": "glass-rim",
         "value": "0 0 0 3px #cbc3b0, 0 0 0 5px #d8d0bc, inset 0 0 70px rgba(0, 0, 0, 0.75)",
         "purpose": "Seam between plastic and glass, plus the vignette."
@@ -418,7 +408,7 @@
       "name": "Pixel-chrome File Window with Tabs",
       "kind": "card",
       "refersTo": "window",
-      "description": "Navy window over the field: 44px ink title bar with the lowercase file name and a full-height CLOSE tab (5x5 pixel X plus label), role=tab tabs with an inverse active chip.",
+      "description": "Navy window over the field: 34px ink title bar with the lowercase file name and a full-height CLOSE tab (5x5 pixel X plus label), role=tab tabs with an inverse active chip.",
       "html": "<div class=\"ds-screen\"><div class=\"ds-win\"><div class=\"ds-bar\"><span>experience.file</span><button class=\"ds-x\" aria-label=\"Close experience.file\"><svg viewBox=\"0 0 5 5\" width=\"10\" height=\"10\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><g fill=\"#04101c\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\"/></g></svg></button></div><div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">WORK</button><button role=\"tab\" aria-selected=\"false\">SCHOOL</button></div><div class=\"ds-body\">&gt; PLC PROGRAMMER<br><span class=\"ds-meta\">SEP 2018 – DEC 2020</span></div></div></div>",
       "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-win{border:2px solid var(--ink);background:var(--navy);box-shadow:0 0 14px rgba(98,216,247,.22),0 18px 40px rgba(0,0,0,.55);max-width:28em} .ds-bar{display:flex;justify-content:space-between;align-items:center;padding:.04em .4em .04em .5em;background:var(--ink) repeating-linear-gradient(to bottom,transparent 0 2px,rgba(4,16,28,.14) 2px 3px);color:var(--navy);text-shadow:none;font-size:.72em;letter-spacing:.06em} .ds-x{display:grid;place-items:center;width:1.15em;height:1.15em;border:1px solid var(--navy);background:none;padding:0;cursor:pointer} .ds-x:hover,.ds-x:focus-visible{background:var(--navy);outline:none} .ds-x:hover rect,.ds-x:focus-visible rect{fill:var(--ink)} .ds-tabs{display:flex;gap:.2em;padding:.2em .5em;border-bottom:1px solid var(--ink-faint);font-size:.78em} .ds-tabs button{font:inherit;background:none;border:0;padding:.15em .45em;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;text-shadow:inherit} .ds-tabs button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em} .ds-tabs [aria-selected=true],.ds-tabs [aria-selected=true]:hover{background:var(--ink);color:var(--navy);text-shadow:none;text-decoration:none} .ds-tabs [aria-selected=true]:focus-visible{outline:1px dashed var(--ink);outline-offset:2px} .ds-body{padding:.7em .9em .9em;text-transform:uppercase} .ds-meta{padding-left:2ch;color:var(--ink-dim);font-size:.84em}"
     },
@@ -458,14 +448,14 @@
       "name": "Monitor Bezel",
       "kind": "custom",
       "refersTo": "brand-plate",
-      "description": "Cream plastic rim lit from above, rim rings around the glass, embossed brand plate and orange power LED.",
+      "description": "Cream plastic rim lit from above, rim rings around the glass, embossed brand plate.",
       "html": "<div class=\"ds-mon\"><div class=\"ds-glass\"><span class=\"ds-status\">RECORD STATUS: SAMPLE DATA, PENDING REVIEW.</span></div><div class=\"ds-plate\">GANDINI <span>·</span> MODEL 04</div><span class=\"ds-led\"></span></div>",
       "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-mon{position:relative;height:220px;padding:24px 24px 38px;background:linear-gradient(180deg,var(--plastic-light) 0%,var(--plastic) 40%,var(--plastic-shade) 100%)} .ds-glass{height:100%;display:grid;place-items:center;border-radius:26px / 30px;background:radial-gradient(125% 100% at 50% 44%,#0b2338 0%,var(--navy) 60%,#020910 100%);box-shadow:0 0 0 3px var(--plastic-rim),0 0 0 5px var(--plastic-shade),inset 0 0 70px rgba(0,0,0,.75);background-clip:padding-box;position:relative;overflow:hidden} .ds-glass::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.26) 2px 4px)} .ds-status{font-family:VT323,monospace;font-size:15px;letter-spacing:.1em;color:var(--orange);text-shadow:0 0 8px rgba(255,106,43,.45)} .ds-plate{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-family:Michroma,Eurostile,sans-serif;font-size:10px;letter-spacing:.42em;color:var(--plastic-ink);text-shadow:0 1px 0 rgba(255,255,255,.6);white-space:nowrap} .ds-plate span{margin:0 .4em} .ds-led{position:absolute;right:42px;bottom:16px;width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 6px rgba(255,106,43,.9),inset 0 -1px 1px rgba(0,0,0,.25)}"
     }
   ],
   "narrative": {
     "northStar": "The Refinement Floor",
-    "overview": "**Creative North Star: \"The Refinement Floor\"**\n\nThe browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge and one orange power LED. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are \"scary\", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.\n\nThe world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Exactly one warm colour exists, and it marks what is off or alive: the power LED and the dead pixel.\n\nThe world is an homage, not a brand: the show is named only in the help file, and none of its logos or assets appear. The globe emblem is the one drawn homage, hand-made with the surname in place of the company name. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.",
+    "overview": "**Creative North Star: \"The Refinement Floor\"**\n\nThe browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are \"scary\", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.\n\nThe world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Nothing on the monitor is warm: the screen is all phosphor, the case all cream.\n\nThe world is an homage, not a brand: the show is named only in the help file, and none of its logos or assets appear. The globe emblem is the one drawn homage, hand-made with the surname in place of the company name. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.",
     "keyCharacteristics": [
       "Two materials, never mixed: cream plastic outside the glass, navy and phosphor inside it.",
       "Two voices: VT323 for everything the screen says, Michroma for names pressed or printed on the hardware.",
@@ -477,7 +467,7 @@
     "rules": [
       {
         "name": "The One Warm Thing Rule",
-        "body": "Orange is the only warm hue, and it marks what is off or alive: the power LED and the dead pixel. No orange buttons, links, headings, hovers or highlights.",
+        "body": "Orange is the only warm hue, and it stays in the favicon. Nothing on the page is orange: no buttons, links, headings, hovers, highlights or indicator lights.",
         "section": "colors"
       },
       {
@@ -512,7 +502,7 @@
       },
       {
         "name": "The Glass Covers Everything Rule",
-        "body": "Scanlines and the highlight stack above the field, tags, windows and the dead pixel, so everything reads as an image on the same glass. Only the power-on flash sits above them. On phones the docked bottom sheet sits above the glass layers.",
+        "body": "Scanlines and the highlight stack above the field, tags and windows, so everything reads as an image on the same glass. Only the power-on flash sits above them. On phones the docked bottom sheet sits above the glass layers.",
         "section": "elevation"
       }
     ],
@@ -523,7 +513,7 @@
       "**Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.",
       "**Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on and the pour.",
       "**Do** keep Michroma uppercase, tracked 0.3em or wider when set as type, and on names only.",
-      "**Do** keep orange to the power LED and the dead pixel.",
+      "**Do** keep orange off the page; it lives only in the favicon.",
       "**Do** give reduced-motion visitors the same record: no power-on, no pour, no wipes, no blinking, instant typing.",
       "**Do** start sound only after a gesture, and keep HUM able to silence all of it."
     ],
