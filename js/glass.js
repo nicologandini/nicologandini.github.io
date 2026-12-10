@@ -4,7 +4,7 @@
 // If the browser cannot keep the screen smooth with the filter on, the glass goes flat.
 (() => {
   const K = 0.027;     // curvature on wide screens: how far the corners pull in, as a share of half the screen
-  const PHONE = 0.6;   // phones bend this share of K, so changing K moves both
+  const PHONE = 0.45;  // phones bend this share of K (lower = flatter), so changing K moves both
   const phone = matchMedia('(max-width: 600px)');   // same breakpoint as the CSS
   let k = K;
   const crt = document.getElementById('crt');
