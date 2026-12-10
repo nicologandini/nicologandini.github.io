@@ -240,7 +240,7 @@
       },
       onPoint: (p) => { coordsEl.textContent = `${hex(p.x)} : ${hex(p.y)}`; },
       // Tags sit in the clear gap between digit rows: below the cluster, else above, else a row further out.
-      onLayout: (centers, cell, oy, warp) => {
+      onLayout: (centers, cell, oy) => {
         const W = fieldEl.clientWidth, H = fieldEl.clientHeight, placed = [];
         centers.forEach((c, i) => {
           const t = tags[i], w = t.offsetWidth, h = t.offsetHeight;
@@ -255,9 +255,8 @@
           const free = (s) => !placed.some((p) => Math.abs(p.x - s.x) < (p.w + w) / 2 + 6 && Math.abs(p.y - s.y) < h + 4);
           const { x, y } = slots.find(free) ?? slots[0] ?? { x: cx(c.x), y: below };
           placed.push({ x, y, w });
-          const g = warp(x, y + h / 2);   // the tag bows with the glass, so it stays in its gap
-          t.style.left = `${g.x}px`;
-          t.style.top = `${g.y - h / 2}px`;
+          t.style.left = `${x}px`;
+          t.style.top = `${y}px`;
         });
         fitWin();
       },
@@ -510,6 +509,7 @@
 
   // ── Boot: the tube powers on, then the field warms up ─────────
   monitor.hidden = false;
+  if (window.Glass) Glass.start();
   if (!reduce.matches) {
     crt.classList.add('booting');
     setTimeout(() => crt.classList.remove('booting'), 1300);

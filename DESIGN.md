@@ -68,7 +68,7 @@ rounded:
 spacing:
   bezel: "clamp(10px, 2.4vw, 36px)"
   chin: "clamp(20px, 2.6vw, 34px)"
-  bevel: "clamp(4px, 0.9vw, 12px)"
+  bevel: "clamp(3px, 0.6vw, 8px)"
   pad-x: "clamp(14px, 3vw, 48px)"
   gap: "0.5em"
   indent: "2ch"
@@ -223,7 +223,7 @@ An off-white plastic case around navy-black glass lit by one cyan-white phosphor
 
 **File windows.** On wide screens a window covers the field exactly. Its top and height track the field (`--win-top`, `--win-h`), its width is `min(44em, 100% - 2 × pad-x)`, and it is centred. The bins stay in view below it.
 
-**At 600px and below.** The type steps down and the file path and coordinates hide. The progress meter hides (the percentage stays) and the HUM label hides, so `[?]` and HUM fit. Under 340px the top bar's gap and side padding tighten. Crates go four per row at 3em × 2.2em, the status row wraps, and the plate drops to 8px. A file window docks as a bottom sheet: fixed, inset by the bezel, resting on the plate strip, and up to 78% tall.
+**At 600px and below.** The type steps down and the file path and coordinates hide. The progress meter hides (the percentage stays) and the HUM label hides, so `[?]` and HUM fit. Under 340px the top bar's gap and side padding tighten. Crates go four per row at 3em × 2.2em, and the status row wraps. A file window docks as a bottom sheet at the foot of the glass, up to 78% tall. If the curved glass is off, the sheet is fixed, inset by the bezel and resting on the chin.
 
 **Without JavaScript.** No monitor. The record renders as a single 68ch column of VT323 on navy with glow, using the same 8ch key column for facts.
 
@@ -236,9 +236,10 @@ Two kinds of depth, one per material. The plastic is lit from above: a vertical 
 - **Field glow** (`filter: drop-shadow(0 0 3px rgba(98,216,247,.75))`): the canvas of digits.
 - **Small glow** (`box-shadow: 0 0 6px rgba(98,216,247,.8)`): the block cursor and the HUM knob.
 - **Window lift** (`box-shadow: 0 0 14px rgba(98,216,247,.22), 0 18px 40px rgba(0,0,0,.55)`): the file window only.
-- **Bevel** (`.monitor::before`, `bevel` wide): the plastic slopes down into the tube, a vertical gradient from shadow under the top lip (`#9f9b8e`) to light at the base (`#f5f3ed`), with a 2px inset shadow and a 1px white lip.
-- **Glass seam and bulge** (`box-shadow: 0 0 0 2px rgba(24,22,17,.8), inset 0 0 90px rgba(0,0,0,.8), inset 0 0 16px rgba(0,0,0,.6)`): a dark seam where tube meets plastic, and the convex glass falling off into shadow at its edges.
+- **Bevel** (`.monitor::before`, `bevel` wide, 3–8px): a thin slope down into the tube, a vertical gradient from shadow under the top lip (`#9f9b8e`) to light at the base (`#f5f3ed`), with a 1px inset shadow and a 1px white lip. With the curved glass on, it bends with the tube, so it stays a thin rim at the corners.
+- **Glass seam and bulge** (`box-shadow: inset 0 0 0 1px rgba(24,22,17,.8), inset 0 0 90px rgba(0,0,0,.8), inset 0 0 16px rgba(0,0,0,.6)`): a 1px dark seam where tube meets plastic, drawn inside the glass so it bends with it, and the convex glass falling off into shadow at its edges.
 - **Glass sheen** (`.crt::after`): a soft reflection at the top left, a faint dome of light across the top, and corners darkened to 32%, so the glass reads convex.
+- **Curved glass** (`js/glass.js`, an SVG `feDisplacementMap` on `.crt`): the whole screen, every layer of UI included, bends like a curved CRT tube seen through a wide-angle lens. Horizontal lines bow more the further they are from the middle row, vertical lines the further from the middle column, and the corners pull in by 4.5% of half the screen. Clicks go to what the visitor sees under the pointer, through the same curve. If frames average slower than 40ms, the glass goes flat.
 - **Scanlines** (`repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.26) 2px 4px)`): one layer over the whole glass.
 
 ### Named Rules
@@ -256,8 +257,8 @@ Every control on the glass is a bracketed word, a number, or a framed instrument
 
 ### Monitor Bezel
 - **Body:** the off-white plastic gradient on all four edges, with the grime grain and the corner and base wear. The base is deeper (`chin`).
-- **Bevel:** the slope down into the tube, in shadow at the top and lit at the base, with a dark seam at the glass.
-- **Maker's mark:** `REFINEX`, a made-up brand, in Michroma thickened by a 7-unit stroke and cut by four horizontal gaps into five bands, like the striped logos on old computers. Charcoal `#4a4842` with a 1px white drop shadow below, so it reads pressed into the plastic. It sits in the chin, aligned with the glass's left curve, 11–18px tall. Decorative and hidden from assistive tech.
+- **Bevel:** a thin slope down into the tube, in shadow at the top and lit at the base, with a 1px dark seam at the glass. Both bend with the curved glass.
+- **Maker's mark:** `REFINEX`, a made-up brand, in Michroma thickened by a 7-unit stroke and cut by four horizontal gaps into five bands, like the striped logos on old computers. Charcoal `#4a4842` with a 1px white drop shadow below, so it reads pressed into the plastic. It sits centred in the chin, 11–18px tall. Decorative and hidden from assistive tech.
 
 ### Top Bar
 A 2px ink frame holding the wordmark, the file path, the refined percentage with its meter, the `[?]` help link, and HUM, all uppercase with glow. Below 600px the percentage drops its meter so `[?]` and HUM fit.
@@ -266,7 +267,7 @@ A 2px ink frame holding the wordmark, the file path, the refined percentage with
 The top-left home link is the same globe emblem as the welcome screen, from one shared SVG `<symbol id="emblem">` drawn in `currentColor`. It is a badge laid over the top bar: its box keeps the bar's height (1.4em) and reserves the emblem's width (6.5em, 5.2em under 600px), and the emblem overhangs the bar above and below. A navy oval with a soft edge sits under it and hides the bar's frame where the badge covers it. The bar's top margin is at least the overhang (`1em + 4px`), so the badge never leaves the glass. Lines are heavier than on the welcome screen (`--emblem-line: 16px`, `--emblem-type: 12px` in emblem units), with a small cyan drop-shadow glow. Hover and focus invert it: a solid ink oval behind a navy emblem. The favicon still shows the older outlined capsule on navy with an orange pixel.
 
 ### Refinement Field (signature)
-- **Bulge:** the field is drawn on convex glass. Every point is pulled toward the field's middle by 3% of its squared distance from it (barrel), and digits shrink by up to 20% and dim by up to 36% toward the corners. Clicks, tags and the pour all use the bulged positions.
+- **Curved glass:** the field bends with the rest of the screen (see Elevation & Depth). Pointing, hover and clicks are mapped through the same curve, so they reach the digit the visitor sees.
 - **Digits:** VT323 digits on a grid, each drifting slightly on its own phase. Calm digits draw at 78% strength. Scary digits draw at full strength, render at 1.35x at rest and breathe by about 7%. They also jitter faintly.
 - **Hot:** pointing near a cluster, or at its bin, heats both. The cluster grows by another ×1.25 with a fast shiver. Its tag and bin turn hot, and the cursor changes from crosshair to pointer.
 - **Lens:** the pointer swells the digits under it, by up to 2.15x at the centre and falling off over about 1.4 cells.

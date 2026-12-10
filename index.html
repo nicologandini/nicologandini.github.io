@@ -26,6 +26,11 @@
       </g>
       <text x="500" y="337" text-anchor="middle" font-family="Michroma, sans-serif" font-size="92" letter-spacing="8" fill="currentColor" stroke="currentColor" stroke-linejoin="round" style="stroke-width: var(--emblem-type, 9px)">GANDINI</text>
     </symbol>
+    <!-- The curved glass: js/glass.js draws the map and sizes it to the screen. -->
+    <filter id="glass" x="0" y="0" width="1" height="1" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feImage id="glass-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap id="glass-bend" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
   </svg>
 
   <!-- The monitor: the browser window is an MDR screen in its own bezel. js/terminal.js runs it. -->
@@ -259,6 +264,7 @@
   </main>
 
   <script src="js/sound.js" defer></script>
+  <script src="js/glass.js" defer></script>
   <script src="js/refine.js" defer></script>
   <script src="js/terminal.js" defer></script>
 </body>

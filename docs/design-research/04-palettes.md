@@ -30,7 +30,6 @@ The browser window is drawn as the monitor. Its toy plastic is the same family a
 | Lit top edge | `#f6f5f0` | `--plastic-light` |
 | Shaded base | `#dbd8ce` | `--plastic-shade` |
 | Seam at the glass | `rgba(24,22,17,.8)` | (no token) |
-| Power LED | `#ff6a2b` | `--orange` |
 
 ## 2. This site: the corridor (lobby)
 
