@@ -279,8 +279,8 @@ Every control on the glass is a bracketed word, a number, or a framed instrument
 ### Top Bar
 A 2px ink frame holding the wordmark, the file path, the refined percentage with its meter, the `[?]` help link, and HUM, all uppercase with glow. Below 600px the percentage drops its meter so `[?]` and HUM fit.
 
-### Wordmark Capsule
-`GANDINI` in Michroma, tracked 0.34em, in a 2px ink pill. Hover and focus invert it to an ink pill with navy text. It links home. The favicon repeats it: an outlined capsule on navy with an orange pixel inside.
+### Wordmark Emblem
+The top-left home link is the same globe emblem as the welcome screen, from one shared SVG `<symbol id="emblem">` drawn in `currentColor`. In the bar it is 2.5em tall, with heavier lines (`--emblem-line: 22px`, `--emblem-type: 16px` in emblem units) so the name stays legible, and a small cyan drop-shadow glow. Hover and focus invert it: an ink oval behind a navy emblem. The favicon still shows the older outlined capsule on navy with an orange pixel.
 
 ### Refinement Field (signature)
 - **Digits:** VT323 digits on a grid, each drifting slightly on its own phase. Calm digits draw at 78% strength. Scary digits draw at full strength, render at 1.35x at rest and breathe by about 7%. They also jitter faintly.

@@ -14,11 +14,25 @@
 </head>
 <body>
 
+  <!-- The emblem, drawn once: the welcome screen and the top-left link both use it.
+       An oval globe (rim, two latitude lines, two meridian ovals broken around the name). -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <mask id="emblem-band"><rect width="1000" height="604" fill="#fff"/><rect x="150" y="222" width="700" height="160" fill="#000"/></mask>
+    <symbol id="emblem" viewBox="0 0 1000 604">
+      <g fill="none" stroke="currentColor" style="stroke-width: var(--emblem-line, 9px)">
+        <ellipse cx="500" cy="302" rx="435" ry="222"/>
+        <path d="M169 158 H831 M169 446 H831"/>
+        <g mask="url(#emblem-band)"><ellipse cx="500" cy="302" rx="125" ry="222"/><ellipse cx="500" cy="302" rx="290" ry="222"/></g>
+      </g>
+      <text x="500" y="337" text-anchor="middle" font-family="Michroma, sans-serif" font-size="92" letter-spacing="8" fill="currentColor" stroke="currentColor" stroke-linejoin="round" style="stroke-width: var(--emblem-type, 9px)">GANDINI</text>
+    </symbol>
+  </svg>
+
   <!-- The monitor: the browser window is an MDR screen in its own bezel. js/terminal.js runs it. -->
   <div id="monitor" class="monitor" hidden>
     <div id="crt" class="crt">
       <header class="mdr-top">
-        <a class="wordmark" href="#/" aria-label="Nicolò Gandini, home">GANDINI</a>
+        <a class="wordmark" href="#/" aria-label="Nicolò Gandini, home"><svg viewBox="0 0 1000 604" aria-hidden="true"><use href="#emblem"/></svg></a>
         <span class="mdr-path"><a id="up" class="btn" href="#/" hidden>[0] UP</a><span id="path">NICOLÒ GANDINI.MDR</span></span>
         <span class="mdr-progress"><span id="pct" aria-live="polite">0% refined</span><span class="meter-bar" aria-hidden="true"><i></i></span></span>
         <a id="help-btn" class="btn help-btn" href="#/help" aria-label="Help: why this design and how to use it">[?]</a>
@@ -41,16 +55,7 @@
       </footer>
       <!-- Welcome: shown once per visit. A hand-drawn homage to the show's emblem, with the surname inside. -->
       <div id="welcome" class="welcome" aria-hidden="true" hidden>
-        <svg class="welcome-mark" viewBox="0 0 1000 604">
-          <!-- Globe: oval rim, two latitude lines, two meridian ovals that stop around the name. -->
-          <mask id="welcome-band"><rect width="1000" height="604" fill="#fff"/><rect x="150" y="222" width="700" height="160" fill="#000"/></mask>
-          <g fill="none" stroke="#c4f5ff" stroke-width="9">
-            <ellipse cx="500" cy="302" rx="435" ry="222"/>
-            <path d="M169 158 H831 M169 446 H831"/>
-            <g mask="url(#welcome-band)"><ellipse cx="500" cy="302" rx="125" ry="222"/><ellipse cx="500" cy="302" rx="290" ry="222"/></g>
-          </g>
-          <text x="500" y="337" text-anchor="middle" font-family="Michroma, sans-serif" font-size="92" letter-spacing="8" fill="#c4f5ff" stroke="#c4f5ff" stroke-width="9" stroke-linejoin="round">GANDINI</text>
-        </svg>
+        <svg class="welcome-mark" viewBox="0 0 1000 604"><use href="#emblem"/></svg>
         <span class="meter-bar"><i style="--p: 100"></i></span>
       </div>
       <div class="dead-pixel" aria-hidden="true"></div>
@@ -230,7 +235,7 @@
         <h3>Credits</h3>
         <ul>
           <li>A fan homage, not affiliated with or endorsed by Apple TV+ or the makers of Severance.</li>
-          <li>The welcome emblem is a hand-drawn homage to the show's logo, with my surname in place of the company name. Every other drawing on the site is original.</li>
+          <li>The globe emblem (on the welcome screen and top left) is a hand-drawn homage to the show's logo, with my surname in place of the company name. Every other drawing on the site is original.</li>
           <li>Type: VT323 and Michroma, both under the SIL Open Font License.</li>
           <li>Plain HTML, CSS and JavaScript. The sounds are synthesised in the browser.</li>
         </ul>
