@@ -15,9 +15,13 @@
     };
   }
 
+  // The pour into a bin: the cluster holds still, then drains one digit every GAP ms,
+  // each taking FLY ms to reach the bin's mouth.
+  const HOLD = 90, GAP = 24, FLY = 460;
+
   // opts: maxCell (largest digit cell in px), warm (digits fade in as the tube warms up),
   // onLayout(centers) after every layout, with each cluster's centre in field coordinates.
-  function mount({ root, field, bins, refined, onPick, onHot, onPoint, onLayout, onLand = () => {}, maxCell = 52, warm = false }) {
+  function mount({ root, field, bins, refined, onPick, onHot, onPoint, onLayout, maxCell = 52, warm = false }) {
     const canvas = document.createElement('canvas');
     canvas.className = 'mdr-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -104,25 +108,39 @@
         if (scary) s *= 1.35 * (still ? 1 : 1 + 0.07 * Math.sin(t * 2.6 + d.c * 1.9));
         if (scary && d.c === hot) s *= 1.25 + (still ? 0 : 0.06 * Math.sin(t * 14 + d.ph));
 
+        let clip = null;
         if (d.fly) {
           const f = d.fly;
-          const p = Math.min(1, Math.max(0, Math.floor(((now - f.t0) / f.dur) * 8) / 8));   // stepped, 8 hops
-          const e = 1 - Math.pow(1 - p, 3);
-          x = f.x0 + (f.x1 - f.x0) * e;
-          y = f.y0 + (f.y1 - f.y0) * e - Math.sin(p * Math.PI) * cell * 1.2;
-          s = f.s0 * (1 - 0.6 * e);
-          a = 1 - p * p;
-          if (p >= 1) { onLand(d.c); d.fly = null; d.v = (Math.random() * 10) | 0; d.a = 0; d.born = now; }
           busy = true;
+          x = f.x0; y = f.y0; s = f.s0; a = 1;   // held: the cluster locks still before it drains
+          if (now >= f.t0) {
+            const p = Math.min(1, (now - f.t0) / f.dur);
+            if (p >= 1) { f.drop(); d.fly = null; d.v = (Math.random() * 10) | 0; d.a = 0; d.born = now; continue; }
+            // Sideways toward the bin at once, then a plunge into its mouth that keeps speeding up.
+            const ex = 1 - (1 - p) * (1 - p), ey = p * p;
+            x = f.x0 + (f.x1 - f.x0) * ex;
+            y = f.y0 + (f.y1 - f.y0) * ey;
+            s = f.s0 * (1 - 0.4 * ey);
+            clip = f;
+          }
         } else if (d.a < 1) {
           d.a = Math.max(0, Math.min(1, Math.floor(((now - d.born) / 700) * 4) / 4));
           a = d.a;
           busy = true;
         }
 
-        ctx.globalAlpha = a * (scary ? 1 : 0.78);
+        ctx.globalAlpha = a * (scary || d.fly ? 1 : 0.78);
+        if (clip) {
+          // Nothing shows below the mouth: the digit has gone in.
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.beginPath();
+          ctx.rect(0, 0, canvas.width, clip.mouth * dpr);
+          ctx.clip();
+        }
         ctx.setTransform(s * dpr, 0, 0, s * dpr, x * dpr, y * dpr);
         ctx.fillText(d.v, 0, 0);
+        if (clip) ctx.restore();
       }
       return busy;
     }
@@ -170,22 +188,25 @@
 
     return {
       setHot,
-      refine(i, then) {
+      // Pours cluster i into its bin, nearest digit first; drop(k, n) fires as the k-th of n goes in.
+      refine(i, then, drop = () => {}) {
         const b = bins[i].getBoundingClientRect();
         const r = field.getBoundingClientRect();
-        const x1 = b.left + b.width / 2 - r.left, y1 = b.top + b.height / 2 - r.top;
+        const mx = b.left + b.width / 2 - r.left, mouth = b.top - r.top;   // the middle of the bin's top edge
+        const far = (d) => Math.hypot(d.x - mx, mouth - d.y);
+        const mine = reduce.matches ? [] : digits.filter((d) => d.c === i && !d.fly).sort((p, q) => far(p) - far(q));
         const now = performance.now();
-        let n = 0;
-        if (!reduce.matches) {
-          for (const d of digits) {
-            if (d.c !== i || d.fly) continue;
-            d.fly = { x0: d.x, y0: d.y, x1, y1, s0: 1.35 * (hot === i ? 1.25 : 1), t0: now + n * 35, dur: 650 };
-            n++;
-          }
-        }
+        const s0 = 1.35 * (hot === i ? 1.25 : 1) * 1.12;
+        let landed = 0;
+        mine.forEach((d, k) => {
+          d.fly = {
+            x0: d.x, y0: d.y, x1: mx + ((k % 3) - 1) * cell * 0.2, y1: mouth + cell * 0.6, mouth, s0,
+            t0: now + HOLD + k * GAP, dur: FLY, drop: () => drop(++landed, mine.length),
+          };
+        });
         refined.add(i);
         kick();
-        setTimeout(then, reduce.matches ? 0 : 650 + n * 35);
+        setTimeout(then, mine.length ? HOLD + (mine.length - 1) * GAP + FLY + 40 : 0);
       },
       destroy() {
         live = false;

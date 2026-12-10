@@ -160,7 +160,7 @@ The world is an homage, not a brand: the show is named only in the help file, an
 - Two voices: VT323 for everything the screen says, Michroma for names pressed or printed on the hardware.
 - A text-only symbol vocabulary: `[ ]`, `[n]`, `> `, `- `, `·`, a block cursor and one 5x5 pixel X. The globe emblem is the one drawn mark.
 - Inversion is the only emphasis: tags, hot bins, the active tab and hovered controls are ink blocks.
-- One eased CRT power-on; every other transition is stepped.
+- Two continuous motions, the CRT power-on and the pour into a bin; every other transition is stepped.
 - Phosphor glow and scanlines are the material of the glass, not decoration.
 
 ## Colors
@@ -288,12 +288,13 @@ The top-left home link is the same globe emblem as the welcome screen, from one 
 - **Rest:** an inverse chip, with an ink fill, navy text and a 1px ink border, set at the label size and tracked 0.14em. The root projects tag carries its count (`PROJECTS · 7`).
 - **Hot:** adds a 2px ink outline at a 2px offset.
 - **Refined:** goes hollow, with a navy fill, dim text and a dashed border. When hot, its text returns to full ink. The inverse chip marks work still to do.
+- **Clickable:** a click on a tag picks its own cluster, never a neighbour's.
 - **Hidden** while a file window is open.
 
 ### Bins
 - **Shape:** a square 2px ink frame holding three rows: a dim two-digit number (`01`), the uppercase name and a stepped meter.
-- **Hot, hover, focus and flash:** all four share one inversion. The ink fills the bin, the text turns navy and the number turns navy at 70%. The meter frame turns navy and the meter cells are drawn in navy.
-- **Refining:** the cluster's digits fly into the bin, staggered 35ms apart and taking 650ms each. Each digit moves in 8 discrete hops along an arc that rises 1.2 cells, shrinks to 40% and fades out. Meanwhile the bin toggles its flash state every 160ms. The bin then drills the field down a level or opens its file. A bin that is already refined skips the fly.
+- **Hot, hover, focus, open and full:** all share one inversion. The ink fills the bin, the text turns navy and the number turns navy at 70%. The meter frame turns navy and the meter cells are drawn in navy.
+- **Refining (the pour):** the bin inverts and its mouth opens: a navy slot, 46% of the bin's width, cut into the middle of its top edge in `steps(3)`. The cluster locks still and lifts to 1.12× for 90ms, then drains nearest digit first, one every 24ms. Each digit takes 460ms: it moves sideways toward the bin at once (ease-out), then plunges into the mouth faster and faster (quadratic ease-in), shrinking to 60%. It vanishes at the mouth line; on phones, where bins stack in rows, it crosses over the bins above its own and visibly enters the open one. Each digit that goes in ticks the bin's meter up one share, with the drop sound. Then the mouth shuts while the bin stays lit, the bin sound plays, and 200ms later the bin drills the field down a level or opens its file. One pour at a time; a pour that ends after the visitor has moved elsewhere opens nothing. A bin that is already refined skips the pour.
 
 ### Stepped Meter
 A 1px ink frame with a 2px inset. The fill is a row of 0.5em ink cells with 0.14em gaps, set from a percentage. It appears in the top bar and in each bin. Bin meters fill in 8 steps over 0.6s.
@@ -334,11 +335,12 @@ A 0.55em × 0.95em ink block with the small glow. It blinks with `steps(1)` on a
 A 6px orange square with orange glow, fixed on the glass near the right edge at 41% down. Decorative and hidden from assistive tech.
 
 ### Motion Grammar
-- **Power-on (the single eased motion):** a bright line opens to fill the tube over 0.75s on `cubic-bezier(0.7, 0, 0.3, 1)`, then the flash fades over 0.5s with ease-out, and the field warms up.
-- **Stepped everything else:** windows wipe in `steps(6)`, meters fill in `steps(8)` and the HUM knob moves in `steps(3)`. The fly moves in 8 hops and the warm-up fades in quarter steps. The bins flash on a 160ms toggle. The cursor and the glass flicker use `steps(1)`; the flicker dims the highlight to 60% for one beat in an 8s loop. Colour swaps on controls are instant.
+- **The pour (the second continuous motion):** see Bins. It is the site's focal moment: the digits are visibly carried into the bin they belong to, and the meter fills as they arrive.
+- **Power-on (the first eased motion):** a bright line opens to fill the tube over 0.75s on `cubic-bezier(0.7, 0, 0.3, 1)`, then the flash fades over 0.5s with ease-out, and the field warms up.
+- **Stepped everything else:** windows wipe in `steps(6)`, meters fill in `steps(8)` and the HUM knob moves in `steps(3)`. The warm-up fades in quarter steps; the bin's mouth opens and shuts in `steps(3)`. The cursor and the glass flicker use `steps(1)`; the flicker dims the highlight to 60% for one beat in an 8s loop. Colour swaps on controls are instant.
 - **Living field:** the digits' drift, breathing and lens are continuous, because they are the material of the field rather than UI transitions.
 - **Typing:** files type at no less than 90 characters per second, and fast enough that none takes longer than about 2.2s. A key click plays every third character. Any key or click completes the typing.
-- **Reduced motion:** no power-on, no warm-up and no fly. The welcome emblem shows static for 1.4s, then cuts away. The field holds still but keeps the 1.35x and ×1.25 scaling. Windows appear without a wipe and typing is instant. The cursor and the glass do not flicker, and meters jump.
+- **Reduced motion:** no power-on, no warm-up and no pour. The welcome emblem shows static for 1.4s, then cuts away. The field holds still but keeps the 1.35x and ×1.25 scaling. Windows appear without a wipe and typing is instant. The cursor and the glass do not flicker, and meters jump.
 
 ### Sound
 All sound is synthesized with Web Audio; there are no audio files. Nothing plays before a visitor gesture. HUM silences everything, and the choice persists.
@@ -356,10 +358,10 @@ All sound is synthesized with Web Audio; there are no audio files. Nothing plays
 - **Do** show every hot, hovered or active state as the ink-block inversion: tags, bins, the active tab, buttons, the wordmark.
 - **Do** mark refined work by going hollow (navy fill, dim text, dashed border), never by a new colour.
 - **Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.
-- **Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on.
+- **Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on and the pour.
 - **Do** keep Michroma uppercase, tracked 0.3em or wider when set as type, and on names only.
 - **Do** keep orange to the power LED and the dead pixel.
-- **Do** give reduced-motion visitors the same record: no power-on, no fly, no wipes, no blinking, instant typing.
+- **Do** give reduced-motion visitors the same record: no power-on, no pour, no wipes, no blinking, instant typing.
 - **Do** start sound only after a gesture, and keep HUM able to silence all of it.
 
 ### Don't:
@@ -369,6 +371,6 @@ All sound is synthesized with Web Audio; there are no audio files. Nothing plays
 - **Don't** set sentences, lowercase or body text in Michroma.
 - **Don't** add rounded cards, filled panels or extra cast shadows on the glass. Frames are 2px or 1px square ink strokes, and the file window is the one object that lifts.
 - **Don't** add icon fonts or pictogram glyphs; the symbol set is `[ ]`, `[n]`, `> `, `- `, `·`, the block cursor and the 5x5 pixel X, plus the globe emblem as the one drawn mark.
-- **Don't** ease UI transitions smoothly or add a second eased motion beside the power-on.
+- **Don't** ease UI transitions smoothly or add a third continuous motion beside the power-on and the pour.
 - **Don't** remove the phosphor glow, the scanlines or the cream bezel to satisfy a generic dark-glow, stripes or cream-palette check. They are the world's materials and are sanctioned in `.impeccable/config.json`.
 - **Don't** use the show's logos or assets, or name it outside the help file; the world is an homage, not a brand.

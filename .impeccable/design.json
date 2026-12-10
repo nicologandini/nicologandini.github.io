@@ -341,14 +341,14 @@
         "purpose": "Glass highlight dips to 60% for one beat."
       },
       {
-        "name": "refine-fly",
-        "value": "650ms in 8 hops, 35ms stagger",
-        "purpose": "Cluster digits arc into the bin (canvas, stepped progress)."
+        "name": "refine-pour",
+        "value": "90ms hold, 24ms stagger, 460ms per digit",
+        "purpose": "Cluster digits drain nearest-first into the bin's mouth: sideways ease-out, then a quadratic ease-in plunge (canvas)."
       },
       {
-        "name": "bin-flash",
-        "value": "160ms toggle",
-        "purpose": "Bin toggles .is-flash (the hot inversion) while digits fly."
+        "name": "bin-mouth",
+        "value": "0.15s steps(3)",
+        "purpose": "Bin .is-open: inverted, with a navy slot cut into its top edge while the pour goes in; .is-full holds the inversion until the file opens."
       },
       {
         "name": "warm-up",
@@ -405,7 +405,7 @@
       "name": "Bin with Stepped Meter",
       "kind": "button",
       "refersTo": "bin",
-      "description": "Primary action under the field: number, name, meter in a 2px frame; hot, hover, focus and flash invert.",
+      "description": "Primary action under the field: number, name, meter in a 2px frame; hot, hover, focus, open and full invert.",
       "html": "<div class=\"ds-screen\"><a class=\"ds-bin\" href=\"#\"><span class=\"ds-no\">01</span><span class=\"ds-name\">PROJECTS</span><span class=\"ds-meter\"><i></i></span></a></div>",
       "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-meter{position:relative;display:block;height:.5em;border:1px solid var(--ink)} .ds-meter i{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) * .6);background:repeating-linear-gradient(90deg,var(--ink) 0 .5em,transparent .5em .64em)} .ds-bin{display:grid;gap:.15em;width:12em;padding:.2em .55em .45em;border:2px solid var(--ink);color:var(--ink);text-decoration:none} .ds-no{font-size:.74em;color:var(--ink-dim)} .ds-name{font-size:.8em;line-height:1.1;text-transform:uppercase} .ds-bin:hover,.ds-bin:focus-visible{background:var(--ink);color:var(--navy);text-shadow:none;outline:none} .ds-bin:hover .ds-no,.ds-bin:focus-visible .ds-no{color:rgba(4,16,28,.7)} .ds-bin:hover .ds-meter,.ds-bin:focus-visible .ds-meter{border-color:var(--navy)} .ds-bin:hover .ds-meter i,.ds-bin:focus-visible .ds-meter i{background:repeating-linear-gradient(90deg,var(--navy) 0 .5em,transparent .5em .64em)}"
     },
@@ -466,7 +466,7 @@
       "Two voices: VT323 for everything the screen says, Michroma for names pressed or printed on the hardware.",
       "A text-only symbol vocabulary: `[ ]`, `[n]`, `> `, `- `, `·`, a block cursor and one 5x5 pixel X. The globe emblem is the one drawn mark.",
       "Inversion is the only emphasis: tags, hot bins, the active tab and hovered controls are ink blocks.",
-      "One eased CRT power-on; every other transition is stepped.",
+      "Two continuous motions, the CRT power-on and the pour into a bin; every other transition is stepped.",
       "Phosphor glow and scanlines are the material of the glass, not decoration."
     ],
     "rules": [
@@ -516,10 +516,10 @@
       "**Do** show every hot, hovered or active state as the ink-block inversion: tags, bins, the active tab, buttons, the wordmark.",
       "**Do** mark refined work by going hollow (navy fill, dim text, dashed border), never by a new colour.",
       "**Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.",
-      "**Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on.",
+      "**Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on and the pour.",
       "**Do** keep Michroma uppercase, tracked 0.3em or wider when set as type, and on names only.",
       "**Do** keep orange to the power LED and the dead pixel.",
-      "**Do** give reduced-motion visitors the same record: no power-on, no fly, no wipes, no blinking, instant typing.",
+      "**Do** give reduced-motion visitors the same record: no power-on, no pour, no wipes, no blinking, instant typing.",
       "**Do** start sound only after a gesture, and keep HUM able to silence all of it."
     ],
     "donts": [
@@ -529,7 +529,7 @@
       "**Don't** set sentences, lowercase or body text in Michroma.",
       "**Don't** add rounded cards, filled panels or extra cast shadows on the glass. Frames are 2px or 1px square ink strokes, and the file window is the one object that lifts.",
       "**Don't** add icon fonts or pictogram glyphs; the symbol set is `[ ]`, `[n]`, `> `, `- `, `·`, the block cursor and the 5x5 pixel X, plus the globe emblem as the one drawn mark.",
-      "**Don't** ease UI transitions smoothly or add a second eased motion beside the power-on.",
+      "**Don't** ease UI transitions smoothly or add a third continuous motion beside the power-on and the pour.",
       "**Don't** remove the phosphor glow, the scanlines or the cream bezel to satisfy a generic dark-glow, stripes or cream-palette check. They are the world's materials and are sanctioned in `.impeccable/config.json`.",
       "**Don't** use the show's logos or assets, or name it outside the help file; the world is an homage, not a brand."
     ]

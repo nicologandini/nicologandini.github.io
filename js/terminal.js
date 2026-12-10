@@ -214,7 +214,13 @@
     });
     binsEl.replaceChildren(...bins);
     binsEl.dataset.count = items.length;
-    tags = items.map((it) => el('span', 'tag', it.tag));
+    // A tag picks its own cluster: the field's nearest-cluster rule could pick a neighbour.
+    tags = items.map((it, i) => {
+      const t = el('span', 'tag', it.tag);
+      t.addEventListener('click', (e) => { e.stopPropagation(); pick(i); });
+      t.addEventListener('pointermove', (e) => { e.stopPropagation(); if (field) field.setHot(i); });
+      return t;
+    });
     fieldEl.append(...tags);
 
     pathEl.textContent = lv === 'root' ? 'NICOLÒ GANDINI.MDR' : 'NICOLÒ GANDINI.MDR / PROJECTS';
@@ -228,7 +234,6 @@
       maxCell: 66,
       warm: !reduce.matches,
       onPick: pick,
-      onLand: () => Sound.drop(),
       onHot: (i) => {
         bins.forEach((b, j) => b.classList.toggle('is-hot', j === i));
         tags.forEach((t, j) => t.classList.toggle('is-hot', j === i));
@@ -285,16 +290,35 @@
     else location.hash = hash;
   }
 
-  // Refining flies the cluster into its bin, then opens what the bin holds.
+  // Refining pours the cluster into its bin, then opens what the bin holds.
+  // One pour at a time; a pour that ends after the visitor went elsewhere opens nothing.
+  let pouring = false;
+  let navs = 0;
   function pick(i) {
     const it = items[i];
-    if (!it) return;
+    if (!it || pouring) return;
     Sound.start();
     if (!refined.has(it.key) && field && !reduce.matches) {
       const bin = bins[i];
-      const blink = setInterval(() => bin.classList.toggle('is-flash'), 160);
+      const fill = bin.querySelector('.meter-bar i');
+      const from = binPct(it), to = it.key === 'projects' ? from : 100;   // the projects meter counts files
+      const nav = navs;
+      pouring = true;
+      bin.classList.add('is-open');
       Sound.refine();
-      field.refine(i, () => { clearInterval(blink); bin.classList.remove('is-flash'); Sound.bin(); go(it.hash); });
+      field.refine(i, () => {
+        bin.classList.replace('is-open', 'is-full');   // the mouth shuts; the bin stays lit until the file opens
+        if (nav === navs) Sound.bin();
+        setTimeout(() => {
+          pouring = false;
+          bin.classList.remove('is-full');
+          if (nav === navs) go(it.hash);
+          else paint();
+        }, 200);   // the mouth's steps(3) close, plus one beat
+      }, (k, n) => {
+        Sound.drop();
+        fill.style.setProperty('--p', from + ((to - from) * k) / n);
+      });
     } else {
       Sound.select();
       go(it.hash);
@@ -389,6 +413,7 @@
 
   // ── Routing ───────────────────────────────────────────────────
   function route() {
+    navs++;
     const [id, sub] = location.hash.replace(/^#\/?/, '').split('/');
     const view = views.find((v) => v.id === id) || (id === 'help' ? help : null);
     if (id && !view) history.replaceState(null, '', '#/');

@@ -337,7 +337,7 @@ a { color: inherit; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
-  pointer-events: none;
+  cursor: pointer;
   color: var(--navy);
   border: 1px solid var(--ink);
   background: var(--ink);
@@ -368,6 +368,7 @@ a { color: inherit; }
 }
 .mdr-bins[data-count="4"] { grid-template-columns: repeat(4, 1fr); }
 .bin {
+  position: relative;
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 0.15em;
@@ -380,10 +381,24 @@ a { color: inherit; }
 .bin-name { font-size: 0.8em; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; }
 .bin .meter-bar { max-width: none; height: 0.5em; }
 .bin .meter-bar i { transition: width 0.6s steps(8); }
-.bin:hover, .bin:focus-visible, .bin.is-hot, .bin.is-flash { background: var(--ink); color: var(--navy); text-shadow: none; outline: none; }
-.bin:hover .bin-no, .bin:focus-visible .bin-no, .bin.is-hot .bin-no, .bin.is-flash .bin-no { color: rgba(4, 16, 28, 0.7); }
-.bin:hover .meter-bar, .bin:focus-visible .meter-bar, .bin.is-hot .meter-bar, .bin.is-flash .meter-bar { border-color: var(--navy); }
-.bin:hover .meter-bar i, .bin:focus-visible .meter-bar i, .bin.is-hot .meter-bar i, .bin.is-flash .meter-bar i {
+.bin.is-open .meter-bar i { transition: none; }   /* fills one notch per digit that goes in */
+/* The mouth: the middle of the top edge parts while a cluster pours in. */
+.bin::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 0;
+  height: calc(2px + 0.32em);
+  transform: translateX(-50%);
+  background: var(--navy);
+  transition: width 0.15s steps(3);
+}
+.bin.is-open::before { width: 46%; }
+.bin:hover, .bin:focus-visible, .bin.is-hot, .bin.is-open, .bin.is-full { background: var(--ink); color: var(--navy); text-shadow: none; outline: none; }
+.bin:hover .bin-no, .bin:focus-visible .bin-no, .bin.is-hot .bin-no, .bin.is-open .bin-no, .bin.is-full .bin-no { color: rgba(4, 16, 28, 0.7); }
+.bin:hover .meter-bar, .bin:focus-visible .meter-bar, .bin.is-hot .meter-bar, .bin.is-open .meter-bar, .bin.is-full .meter-bar { border-color: var(--navy); }
+.bin:hover .meter-bar i, .bin:focus-visible .meter-bar i, .bin.is-hot .meter-bar i, .bin.is-open .meter-bar i, .bin.is-full .meter-bar i {
   background: repeating-linear-gradient(90deg, var(--navy) 0 0.5em, transparent 0.5em 0.64em);
 }
 
