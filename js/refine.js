@@ -17,7 +17,7 @@
 
   // opts: maxCell (largest digit cell in px), warm (digits fade in as the tube warms up),
   // onLayout(centers) after every layout, with each cluster's centre in field coordinates.
-  function mount({ root, field, bins, refined, onPick, onHot, onPoint, onLayout, maxCell = 52, warm = false }) {
+  function mount({ root, field, bins, refined, onPick, onHot, onPoint, onLayout, onLand = () => {}, maxCell = 52, warm = false }) {
     const canvas = document.createElement('canvas');
     canvas.className = 'mdr-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -112,7 +112,7 @@
           y = f.y0 + (f.y1 - f.y0) * e - Math.sin(p * Math.PI) * cell * 1.2;
           s = f.s0 * (1 - 0.6 * e);
           a = 1 - p * p;
-          if (p >= 1) { d.fly = null; d.v = (Math.random() * 10) | 0; d.a = 0; d.born = now; }
+          if (p >= 1) { onLand(d.c); d.fly = null; d.v = (Math.random() * 10) | 0; d.a = 0; d.born = now; }
           busy = true;
         } else if (d.a < 1) {
           d.a = Math.max(0, Math.min(1, Math.floor(((now - d.born) / 700) * 4) / 4));

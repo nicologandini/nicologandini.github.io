@@ -3,6 +3,7 @@
 (() => {
   let ctx = null;
   let hum = null;
+  let lastDrop = 0;
   let on = localStorage.getItem('hum') !== 'off';
 
   function audio() {
@@ -106,5 +107,14 @@
     key() { burst(0.012, 3200, 0.1); },
     select() { tone(360, 0.08, 0.12); burst(0.02, 1800, 0.05); },
     refine() { [520, 660, 880].forEach((f, i) => setTimeout(() => tone(f, 0.09, 0.07), i * 70)); },
+    // A digit lands in its bin: a short plink, at most one every 45 ms so a cluster patters instead of buzzing.
+    drop() {
+      const t = performance.now();
+      if (t - lastDrop < 45) return;
+      lastDrop = t;
+      tone(300 + Math.random() * 180, 0.05, 0.05);
+    },
+    // The bin takes the last digit and closes.
+    bin() { tone(150, 0.2, 0.12); burst(0.05, 500, 0.08); },
   };
 })();
