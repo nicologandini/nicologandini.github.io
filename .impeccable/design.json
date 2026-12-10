@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T14:40:06.787Z",
+  "generatedAt": "2026-12-10T15:06:20.000Z",
   "title": "Design System: Nicolò Gandini · Personnel File",
   "extensions": {
     "colorMeta": {
@@ -229,10 +229,6 @@
         "displayName": "Footer link",
         "purpose": "Bracketed GitHub and LinkedIn links under the bins."
       },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "GANDINI in the top-bar capsule."
-      },
       "brand-plate": {
         "displayName": "Brand plate",
         "purpose": "GANDINI · MODEL 04 moulded into the bezel base; 8px on phones."
@@ -296,6 +292,21 @@
         "name": "scanlines",
         "value": "repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.26) 2px 4px)",
         "purpose": "One background layer over the whole glass, above windows."
+      },
+      {
+        "name": "emblem-glow",
+        "value": "drop-shadow(0 0 2px rgba(98, 216, 247, 0.8))",
+        "purpose": "filter on the top-bar emblem badge at rest; removed on hover and focus."
+      },
+      {
+        "name": "welcome-glow",
+        "value": "drop-shadow(0 0 3px rgba(98, 216, 247, 0.8)) drop-shadow(0 0 10px rgba(98, 216, 247, 0.35))",
+        "purpose": "filter on the welcome emblem."
+      },
+      {
+        "name": "badge-occluder",
+        "value": "radial-gradient(closest-side, #04101c 92%, rgba(4, 16, 28, 0) 100%)",
+        "purpose": "Navy oval under the emblem badge that hides the top bar's frame; turns to a solid ink oval (border-radius 50%) on hover and focus. Not a glow."
       }
     ],
     "motion": [
@@ -353,12 +364,36 @@
         "name": "typing",
         "value": ">= 90 chars/s, <= ~2.2s per file",
         "purpose": "Files type in; any key or click completes."
+      },
+      {
+        "name": "welcome-meter",
+        "value": "1.4s steps(8), 1.1s delay",
+        "purpose": "The welcome meter fills under the emblem; static under reduced motion."
+      },
+      {
+        "name": "welcome-hold",
+        "value": "2.8s from boot (1.4s with reduced motion)",
+        "purpose": "Once per visit (sessionStorage welcomed), about 1.5s after power-on; any key or click skips it at once, and the skip key never picks a bin."
+      },
+      {
+        "name": "welcome-out",
+        "value": "0.36s steps(6)",
+        "purpose": "The welcome layer wipes away top to bottom (clip-path); skipped or reduced-motion exits are instant."
+      },
+      {
+        "name": "emblem-hover",
+        "value": "instant",
+        "purpose": "Hover and focus swap the badge to a solid ink oval behind a navy emblem, with no transition."
       }
     ],
     "breakpoints": [
       {
         "name": "phone",
         "value": "600px"
+      },
+      {
+        "name": "narrow",
+        "value": "340px"
       }
     ]
   },
@@ -388,12 +423,12 @@
       "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-win{border:2px solid var(--ink);background:var(--navy);box-shadow:0 0 14px rgba(98,216,247,.22),0 18px 40px rgba(0,0,0,.55);max-width:28em} .ds-bar{display:flex;justify-content:space-between;align-items:center;padding:.04em .4em .04em .5em;background:var(--ink) repeating-linear-gradient(to bottom,transparent 0 2px,rgba(4,16,28,.14) 2px 3px);color:var(--navy);text-shadow:none;font-size:.72em;letter-spacing:.06em} .ds-x{display:grid;place-items:center;width:1.15em;height:1.15em;border:1px solid var(--navy);background:none;padding:0;cursor:pointer} .ds-x:hover,.ds-x:focus-visible{background:var(--navy);outline:none} .ds-x:hover rect,.ds-x:focus-visible rect{fill:var(--ink)} .ds-tabs{display:flex;gap:.2em;padding:.2em .5em;border-bottom:1px solid var(--ink-faint);font-size:.78em} .ds-tabs button{font:inherit;background:none;border:0;padding:.15em .45em;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;text-shadow:inherit} .ds-tabs button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em} .ds-tabs [aria-selected=true],.ds-tabs [aria-selected=true]:hover{background:var(--ink);color:var(--navy);text-shadow:none;text-decoration:none} .ds-tabs [aria-selected=true]:focus-visible{outline:1px dashed var(--ink);outline-offset:2px} .ds-body{padding:.7em .9em .9em;text-transform:uppercase} .ds-meta{padding-left:2ch;color:var(--ink-dim);font-size:.84em}"
     },
     {
-      "name": "Top Bar: Wordmark, Progress, HUM",
+      "name": "Top Bar: Emblem Badge, Progress, Help, HUM",
       "kind": "nav",
       "refersTo": "wordmark",
-      "description": "2px-framed bar: Michroma capsule wordmark, file path, percent refined with meter, HUM toggle.",
-      "html": "<div class=\"ds-screen\"><header class=\"ds-top\"><a class=\"ds-word\" href=\"#\">GANDINI</a><span class=\"ds-path\">NICOLÒ GANDINI.MDR</span><span class=\"ds-pct\">27% REFINED <span class=\"ds-meter\" style=\"width:5em\"><i></i></span></span><button class=\"ds-hum\" aria-pressed=\"true\">HUM <span class=\"ds-sw\"></span></button></header></div>",
-      "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-meter{position:relative;display:block;height:.5em;border:1px solid var(--ink)} .ds-meter i{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) * .6);background:repeating-linear-gradient(90deg,var(--ink) 0 .5em,transparent .5em .64em)} .ds-top{display:flex;align-items:center;gap:1.2em;padding:.25em .7em;border:2px solid var(--ink);text-transform:uppercase;font-size:18px} .ds-word{font-family:Michroma,Eurostile,sans-serif;font-size:12px;letter-spacing:.34em;padding:.5em .3em .5em .64em;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none} .ds-word:hover,.ds-word:focus-visible{background:var(--ink);color:var(--navy);text-shadow:none;outline:none} .ds-path{flex:1;text-align:center} .ds-pct{display:flex;align-items:center;gap:1ch} .ds-hum{font:inherit;color:inherit;background:none;border:0;display:flex;align-items:center;gap:.45em;font-size:.8em;letter-spacing:.12em;cursor:pointer;text-shadow:inherit} .ds-sw{position:relative;width:1.9em;height:.9em;border:1px solid var(--ink)} .ds-sw::after{content:'';position:absolute;top:.13em;left:1.05em;width:.62em;height:.5em;background:var(--ink);box-shadow:0 0 6px rgba(98,216,247,.8);transition:left .2s steps(3)} .ds-hum[aria-pressed=false]{color:var(--ink-dim)} .ds-hum[aria-pressed=false] .ds-sw{border-color:var(--ink-dim)} .ds-hum[aria-pressed=false] .ds-sw::after{left:.13em;background:var(--ink-dim);box-shadow:none} .ds-hum:focus-visible{outline:1px dashed currentColor;outline-offset:3px}"
+      "description": "2px-framed bar: the globe emblem as a home badge overhanging the bar on a navy occluder, file path, percent refined with meter, [?] help and the HUM toggle. Badge hover and focus: solid ink oval, navy emblem.",
+      "html": "<div class=\"ds-screen\"><header class=\"ds-top\"><a class=\"ds-word\" href=\"#\" aria-label=\"Home\"><svg viewBox=\"0 0 1000 604\" aria-hidden=\"true\"><mask id=\"ds-band-top\"><rect width=\"1000\" height=\"604\" fill=\"#fff\"/><rect x=\"150\" y=\"222\" width=\"700\" height=\"160\" fill=\"#000\"/></mask><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><ellipse cx=\"500\" cy=\"302\" rx=\"435\" ry=\"222\"/><path d=\"M169 158 H831 M169 446 H831\"/><g mask=\"url(#ds-band-top)\"><ellipse cx=\"500\" cy=\"302\" rx=\"125\" ry=\"222\"/><ellipse cx=\"500\" cy=\"302\" rx=\"290\" ry=\"222\"/></g></g><text x=\"500\" y=\"337\" text-anchor=\"middle\" font-family=\"Michroma, sans-serif\" font-size=\"92\" letter-spacing=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"12\">GANDINI</text></svg></a><span class=\"ds-path\">NICOLÒ GANDINI.MDR</span><span class=\"ds-pct\">27% REFINED <span class=\"ds-meter\" style=\"width:5em\"><i></i></span></span><a class=\"ds-btn\" href=\"#\">[?]</a><button class=\"ds-hum\" aria-pressed=\"true\">HUM <span class=\"ds-sw\"></span></button></header></div>",
+      "css": ":host{--navy:#04101c;--navy-lift:#0b2338;--navy-deep:#020910;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-meter{position:relative;display:block;height:.62em;border:1px solid var(--ink)} .ds-meter i{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) * .6);background:repeating-linear-gradient(90deg,var(--ink) 0 .5em,transparent .5em .64em)} .ds-screen{padding-top:34px} .ds-top{display:flex;align-items:center;gap:1.2em;padding:.25em .7em;border:2px solid var(--ink);text-transform:uppercase;font-size:18px} .ds-word{position:relative;z-index:1;flex:none;display:block;width:6.5em;height:1.4em;color:var(--ink)} .ds-word::before,.ds-word svg{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1000/604;transform:translateY(-50%)} .ds-word::before{content:'';background:radial-gradient(closest-side,var(--navy) 92%,rgba(4,16,28,0) 100%)} .ds-word svg{display:block;filter:drop-shadow(0 0 2px rgba(98,216,247,.8))} .ds-word:hover,.ds-word:focus-visible{color:var(--navy);outline:none} .ds-word:hover::before,.ds-word:focus-visible::before{background:var(--ink);border-radius:50%} .ds-word:hover svg,.ds-word:focus-visible svg{filter:none} .ds-path{flex:1;text-align:center} .ds-pct{display:flex;align-items:center;gap:1ch} .ds-btn{font-size:.8em;letter-spacing:.12em;padding:.15em .35em;color:var(--ink);text-decoration:none} .ds-btn:hover,.ds-btn:focus-visible{background:var(--ink);color:var(--navy);text-shadow:none;outline:none} .ds-hum{font:inherit;color:inherit;background:none;border:0;display:flex;align-items:center;gap:.45em;font-size:.8em;letter-spacing:.12em;cursor:pointer;text-shadow:inherit} .ds-sw{position:relative;width:1.9em;height:.9em;border:1px solid var(--ink)} .ds-sw::after{content:'';position:absolute;top:.13em;left:1.05em;width:.62em;height:.5em;background:var(--ink);box-shadow:0 0 6px rgba(98,216,247,.8);transition:left .2s steps(3)} .ds-hum[aria-pressed=false]{color:var(--ink-dim)} .ds-hum[aria-pressed=false] .ds-sw{border-color:var(--ink-dim)} .ds-hum[aria-pressed=false] .ds-sw::after{left:.13em;background:var(--ink-dim);box-shadow:none} .ds-hum:focus-visible{outline:1px dashed currentColor;outline-offset:3px}"
     },
     {
       "name": "Bracketed Button and Footer Link",
@@ -412,6 +447,14 @@
       "css": ":host{--navy:#04101c;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--plastic:#e8e2d3;--plastic-light:#f1ecdf;--plastic-shade:#d8d0bc;--plastic-rim:#cbc3b0;--plastic-ink:#5e5746;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-item{padding-left:2ch;text-indent:-2ch;text-transform:uppercase} .ds-row{display:grid;grid-template-columns:8ch 1fr;text-transform:uppercase} .ds-row .k{color:var(--ink-dim)} .ds-sub{margin-top:.4em;padding-left:4ch;text-indent:-2ch} .ds-cur{display:inline-block;width:.55em;height:.95em;margin-left:2px;vertical-align:-.1em;background:var(--ink);box-shadow:0 0 6px rgba(98,216,247,.8);animation:ds-blink 1s steps(1) infinite} @keyframes ds-blink{50%{opacity:0}} @media (prefers-reduced-motion:reduce){.ds-cur{animation:none}}"
     },
     {
+      "name": "Welcome Emblem",
+      "kind": "custom",
+      "refersTo": "welcome",
+      "description": "Once per visit after power-on: the oval globe with GANDINI in Michroma on the glass ground, over a meter that fills in steps(8); holds about 1.5s, then wipes away in steps(6).",
+      "html": "<div class=\"ds-welcome\"><svg class=\"ds-mark\" viewBox=\"0 0 1000 604\" aria-hidden=\"true\"><mask id=\"ds-band-wel\"><rect width=\"1000\" height=\"604\" fill=\"#fff\"/><rect x=\"150\" y=\"222\" width=\"700\" height=\"160\" fill=\"#000\"/></mask><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"><ellipse cx=\"500\" cy=\"302\" rx=\"435\" ry=\"222\"/><path d=\"M169 158 H831 M169 446 H831\"/><g mask=\"url(#ds-band-wel)\"><ellipse cx=\"500\" cy=\"302\" rx=\"125\" ry=\"222\"/><ellipse cx=\"500\" cy=\"302\" rx=\"290\" ry=\"222\"/></g></g><text x=\"500\" y=\"337\" text-anchor=\"middle\" font-family=\"Michroma, sans-serif\" font-size=\"92\" letter-spacing=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"9\">GANDINI</text></svg><span class=\"ds-meter\"><i></i></span></div>",
+      "css": ":host{--navy:#04101c;--navy-lift:#0b2338;--navy-deep:#020910;--ink:#c4f5ff;--ink-dim:rgba(196,245,255,.64);--ink-faint:rgba(196,245,255,.16);--orange:#ff6a2b;--glow:0 0 2px rgba(196,245,255,.9),0 0 9px rgba(98,216,247,.5),0 0 22px rgba(98,216,247,.2)} .ds-screen{background:var(--navy);color:var(--ink);font-family:VT323,ui-monospace,monospace;font-size:22px;line-height:1.3;font-variant-ligatures:none;padding:18px;text-shadow:var(--glow)} .ds-meter{position:relative;display:block;height:.62em;border:1px solid var(--ink)} .ds-meter i{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) * .6);background:repeating-linear-gradient(90deg,var(--ink) 0 .5em,transparent .5em .64em)} .ds-welcome{display:grid;place-content:center;justify-items:center;gap:1.1em;min-height:300px;padding:24px;background:radial-gradient(120% 90% at 50% 45%,var(--navy-lift),var(--navy) 60%,var(--navy-deep));font-size:22px} .ds-mark{width:min(360px,80%);height:auto;color:var(--ink);filter:drop-shadow(0 0 3px rgba(98,216,247,.8)) drop-shadow(0 0 10px rgba(98,216,247,.35))} .ds-welcome .ds-meter{width:160px} .ds-welcome .ds-meter i{width:calc(100% - 4px);animation:ds-fill 1.4s steps(8) .4s both} @keyframes ds-fill{from{width:0}} @media (prefers-reduced-motion:reduce){.ds-welcome .ds-meter i{animation:none}}"
+    },
+    {
       "name": "Monitor Bezel",
       "kind": "custom",
       "refersTo": "brand-plate",
@@ -422,11 +465,11 @@
   ],
   "narrative": {
     "northStar": "The Refinement Floor",
-    "overview": "**Creative North Star: \"The Refinement Floor\"**\n\nThe browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge and one orange power LED. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are \"scary\", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.\n\nThe world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Exactly one warm colour exists, and it marks what is off or alive: the power LED, the dead pixel, the sample-data line.\n\nThe world is an homage, not a brand: no show names, logos or assets appear anywhere. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.",
+    "overview": "**Creative North Star: \"The Refinement Floor\"**\n\nThe browser window is the monitor. A cream, toy-like moulded-plastic bezel rims every edge of the viewport, lit from above and shaded toward its base, with a brand plate pressed into the bottom edge and one orange power LED. Inside the bezel is curved navy glass with cyan phosphor, scanlines and a soft highlight. The whole site is one refinement file on that glass: a field of drifting digits in which a few clusters are \"scary\", tagged with the section they hold. Refining a cluster flies its digits into a bin below; the bin then drills the field down one level (sections, then projects) or opens a pixel-chrome file window over the field. Text only ever arrives inside those files.\n\nThe world is calm, cold, orderly and faintly funny. The field leads and the record follows. Everything on the glass is one phosphor ink, and every active state is the same inversion: an ink block with navy text. After one CRT power-on, motion is stepped, the way a cheap terminal redraws. Exactly one warm colour exists, and it marks what is off or alive: the power LED, the dead pixel, the sample-data line.\n\nThe world is an homage, not a brand: the show is named only in the help file, and none of its logos or assets appear. The globe emblem is the one drawn homage, hand-made with the surname in place of the company name. The research behind it (palettes, symbols, references) is archived in `docs/design-research/`; this file records only what the build ships.",
     "keyCharacteristics": [
       "Two materials, never mixed: cream plastic outside the glass, navy and phosphor inside it.",
       "Two voices: VT323 for everything the screen says, Michroma for names pressed or printed on the hardware.",
-      "A text-only symbol vocabulary: `[ ]`, `[n]`, `> `, `- `, `·`, a block cursor and one 5x5 pixel X.",
+      "A text-only symbol vocabulary: `[ ]`, `[n]`, `> `, `- `, `·`, a block cursor and one 5x5 pixel X. The globe emblem is the one drawn mark.",
       "Inversion is the only emphasis: tags, hot bins, the active tab and hovered controls are ink blocks.",
       "One eased CRT power-on; every other transition is stepped.",
       "Phosphor glow and scanlines are the material of the glass, not decoration."
@@ -449,7 +492,7 @@
       },
       {
         "name": "The Two Voices Rule",
-        "body": "VT323 speaks: every sentence, control, label, digit and file. Michroma names: the wordmark, the brand plate and the record's title. Michroma is always uppercase, tracked 0.3em or wider, and never sets a sentence.",
+        "body": "VT323 speaks: every sentence, control, label, digit and file. Michroma names: the emblem's lettering, the brand plate and the record's title. Set as type, Michroma is always uppercase and tracked 0.3em or wider; the emblem's lettering is drawn artwork and keeps its own tight tracking. Michroma never sets a sentence.",
         "section": "typography"
       },
       {
@@ -479,7 +522,7 @@
       "**Do** mark refined work by going hollow (navy fill, dim text, dashed border), never by a new colour.",
       "**Do** keep text on the glass to one ink at full and 64% strength, with 16% for rules only. Keep the phosphor glow on at rest and off inside inverse blocks.",
       "**Do** step every UI transition with `steps()` or discrete hops, and reserve easing for the CRT power-on.",
-      "**Do** keep Michroma uppercase, tracked 0.3em or wider, and on names only.",
+      "**Do** keep Michroma uppercase, tracked 0.3em or wider when set as type, and on names only.",
       "**Do** keep orange to the power LED, the dead pixel and the sample-data marker, and remove the marker with the mock content.",
       "**Do** give reduced-motion visitors the same record: no power-on, no fly, no wipes, no blinking, instant typing.",
       "**Do** start sound only after a gesture, and keep HUM able to silence all of it."
@@ -490,10 +533,10 @@
       "**Don't** bring plastic tokens onto the glass or screen tokens onto the bezel.",
       "**Don't** set sentences, lowercase or body text in Michroma.",
       "**Don't** add rounded cards, filled panels or extra cast shadows on the glass. Frames are 2px or 1px square ink strokes, and the file window is the one object that lifts.",
-      "**Don't** add icon fonts or pictogram glyphs; the symbol set is `[ ]`, `[n]`, `> `, `- `, `·`, the block cursor and the 5x5 pixel X.",
+      "**Don't** add icon fonts or pictogram glyphs; the symbol set is `[ ]`, `[n]`, `> `, `- `, `·`, the block cursor and the 5x5 pixel X, plus the globe emblem as the one drawn mark.",
       "**Don't** ease UI transitions smoothly or add a second eased motion beside the power-on.",
       "**Don't** remove the phosphor glow, the scanlines or the cream bezel to satisfy a generic dark-glow, stripes or cream-palette check. They are the world's materials and are sanctioned in `.impeccable/config.json`.",
-      "**Don't** use show names, logos or assets; the world is an homage, not a brand."
+      "**Don't** use the show's logos or assets, or name it outside the help file; the world is an homage, not a brand."
     ]
   }
 }
