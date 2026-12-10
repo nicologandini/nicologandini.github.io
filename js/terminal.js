@@ -167,7 +167,6 @@
         } else if (c.matches('article')) walk(c, true);
         else if (c.matches('h4')) out.push(line('ln-item', '> ', ...clones(c)));
         else if (c.matches('p.links')) out.push(linksLine(c));
-        else if (c.matches('p.meta')) out.push(line('ln-meta', ...clones(c)));
         else if (c.matches('p')) out.push(line('ln-p', ...clones(c)));
         else if (c.matches('ul')) for (const li of c.children) out.push(line(inArticle ? 'ln-sub' : 'ln-fact', inArticle ? '- ' : '> ', ...clones(li)));
         else if (c.matches('dl')) out.push(...rows(c));
