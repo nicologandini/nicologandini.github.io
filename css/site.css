@@ -360,47 +360,90 @@ a { color: inherit; }
   color: var(--ink-dim);
 }
 
+/* Bins are small crates in a row: the number and the fill level inside, the name under it.
+   The top edge is two lid flaps that swing open while a cluster pours in. */
 .mdr-bins {
   flex-shrink: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(5.4em, 1fr));
-  gap: 0.5em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35em 1.2em;
+  padding-top: 0.9em;   /* room for the open flaps */
 }
-.mdr-bins[data-count="4"] { grid-template-columns: repeat(4, 1fr); }
 .bin {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 0.15em;
+  flex: 0 1 7em;
   min-width: 0;
-  padding: 0.2em 0.55em 0.45em;
-  border: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
   text-decoration: none;
+  outline: none;
 }
-.bin-no { font-size: 0.74em; color: var(--ink-dim); }
-.bin-name { font-size: 0.8em; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; }
-.bin .meter-bar { max-width: none; height: 0.5em; }
-.bin .meter-bar i { transition: width 0.6s steps(8); }
-.bin.is-open .meter-bar i { transition: none; }   /* fills one notch per digit that goes in */
-/* The mouth: the middle of the top edge parts while a cluster pours in. */
-.bin::before {
+.crate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 3.4em;
+  height: 2.5em;
+  padding: 0.2em 0.3em 0.3em;
+  border: 2px solid var(--ink);
+  border-top-color: transparent;   /* the flaps are the top edge */
+}
+.crate::before,
+.crate::after {
   content: '';
   position: absolute;
-  left: 50%;
   top: -2px;
-  width: 0;
-  height: calc(2px + 0.32em);
-  transform: translateX(-50%);
-  background: var(--navy);
-  transition: width 0.15s steps(3);
+  width: calc(50% + 2px);
+  height: 2px;
+  background: var(--ink);
+  transition: transform 0.15s steps(3);
 }
-.bin.is-open::before { width: 46%; }
-.bin:hover, .bin:focus-visible, .bin.is-hot, .bin.is-open, .bin.is-full { background: var(--ink); color: var(--navy); text-shadow: none; outline: none; }
-.bin:hover .bin-no, .bin:focus-visible .bin-no, .bin.is-hot .bin-no, .bin.is-open .bin-no, .bin.is-full .bin-no { color: rgba(4, 16, 28, 0.7); }
-.bin:hover .meter-bar, .bin:focus-visible .meter-bar, .bin.is-hot .meter-bar, .bin.is-open .meter-bar, .bin.is-full .meter-bar { border-color: var(--navy); }
-.bin:hover .meter-bar i, .bin:focus-visible .meter-bar i, .bin.is-hot .meter-bar i, .bin.is-open .meter-bar i, .bin.is-full .meter-bar i {
-  background: repeating-linear-gradient(90deg, var(--navy) 0 0.5em, transparent 0.5em 0.64em);
+.crate::before { left: -2px; transform-origin: 1px 50%; }
+.crate::after { right: -2px; transform-origin: calc(100% - 1px) 50%; }
+.bin.is-open .crate::before { transform: rotate(-125deg); }
+.bin.is-open .crate::after { transform: rotate(125deg); }
+.bin-no { font-size: 0.66em; line-height: 1; color: var(--ink-dim); }
+.crate .meter-bar { flex: 1; align-self: stretch; height: auto; margin-top: 0.2em; border: 0; }
+.crate .meter-bar i {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: calc(100% * var(--p) / 100);
+  background: repeating-linear-gradient(to top, var(--ink) 0 0.2em, transparent 0.2em 0.3em);
+  transition: height 0.6s steps(8);
 }
+.bin.is-open .meter-bar i { transition: none; }   /* fills one notch per digit that goes in */
+.bin-name {
+  max-width: 100%;
+  padding: 0 0.3em;
+  font-size: 0.72em;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* Hot, hover and focus invert the crate and chip the name; an open crate shows its dark inside filling up. */
+.bin:hover .crate, .bin:focus-visible .crate, .bin.is-hot .crate { background: var(--ink); }
+.bin:hover .bin-no, .bin:focus-visible .bin-no, .bin.is-hot .bin-no { color: rgba(4, 16, 28, 0.7); text-shadow: none; }
+.bin:hover .meter-bar i, .bin:focus-visible .meter-bar i, .bin.is-hot .meter-bar i {
+  background: repeating-linear-gradient(to top, var(--navy) 0 0.2em, transparent 0.2em 0.3em);
+}
+.bin:hover .bin-name, .bin:focus-visible .bin-name, .bin.is-hot .bin-name, .bin.is-open .bin-name {
+  background: var(--ink);
+  color: var(--navy);
+  text-shadow: none;
+}
+.bin.is-open .crate { background: none; }
+.bin.is-open .bin-no { color: var(--ink-dim); text-shadow: var(--glow); }
+.bin.is-open .meter-bar i { background: repeating-linear-gradient(to top, var(--ink) 0 0.2em, transparent 0.2em 0.3em); }
+.bin:focus-visible .bin-name { outline: 1px dashed var(--ink); outline-offset: 2px; }
 
 .meter-bar { position: relative; display: block; flex: 1; height: 0.62em; border: 1px solid var(--ink); }
 .meter-bar i {
@@ -475,6 +518,19 @@ a { color: inherit; }
 }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* A file outline that rises out of its crate and grows into the window. */
+.rise {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 14;
+  border: 2px solid var(--ink);
+  background: var(--navy);
+  box-shadow: 0 0 10px rgba(98, 216, 247, 0.35);
+  pointer-events: none;
+}
+.rise::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: min(44px, 30%); background: var(--ink); }
+
 /* Pixel-chrome file windows, opened over the field; the bins stay in view. */
 .win.file {
   position: absolute;
@@ -503,17 +559,30 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 1em;
-  padding: 0.04em 0.4em 0.04em 0.5em;
+  min-height: 44px;
+  padding: 0 0 0 0.6em;
   background: var(--ink) repeating-linear-gradient(to bottom, transparent 0 2px, rgba(4, 16, 28, 0.14) 2px 3px);
   color: var(--navy);
   text-shadow: none;
   font-size: 0.72em;
   letter-spacing: 0.06em;
 }
-.win-x { position: relative; display: grid; place-items: center; width: 1.15em; height: 1.15em; border: 1px solid var(--navy); }
-.win-x::before { content: ""; position: absolute; inset: -14px; }
-.win-x svg { width: 0.62em; height: 0.62em; display: block; }
-.win-x:hover, .win-x:focus-visible { background: var(--navy); outline: none; }
+/* The close tab: the bar's full height, pixel X plus a label; the whole tab is the button. */
+.win-x {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 44px;
+  padding: 0 1em;
+  border-left: 2px solid var(--navy);
+  color: var(--navy);
+  font: inherit;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.win-x svg { width: 0.8em; height: 0.8em; display: block; flex: none; }
+.win-x:hover, .win-x:focus-visible { background: var(--navy); color: var(--ink); outline: none; }
 .win-x:hover rect, .win-x:focus-visible rect { fill: var(--ink); }
 .win-tabs {
   flex-shrink: 0;
@@ -547,7 +616,9 @@ a { color: inherit; }
   .mdr-path #path { display: none; }
   .mdr-progress .meter-bar { display: none; }   /* the % text stays; the bar makes room for [?] and HUM */
   .hum-label { display: none; }
-  .mdr-bins, .mdr-bins[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4em; }
+  .mdr-bins { gap: 0.3em 0.4em; }
+  .bin { flex-basis: calc(25% - 0.4em); }
+  .crate { width: 3em; height: 2.2em; }
   .mdr-status #coords { display: none; }
   .mdr-status { flex-wrap: wrap; }
   .bezel-plate { font-size: 8px; }
@@ -571,5 +642,5 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .crt::after, .win.file, .cursor, .crt.booting .power-on, .crt.booting .power-on i, .welcome .meter-bar i { animation: none; }
-  .hum-switch::after, .bin .meter-bar i { transition: none; }
+  .hum-switch::after, .bin .meter-bar i, .crate::before, .crate::after { transition: none; }
 }

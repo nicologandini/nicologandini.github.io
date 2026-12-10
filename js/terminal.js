@@ -74,7 +74,7 @@
     const x = el('button', 'win-x');
     x.type = 'button';
     x.setAttribute('aria-label', `Close ${title}`);
-    x.innerHTML = PIXEL_X;
+    x.innerHTML = `${PIXEL_X}<span>Close</span>`;
     x.addEventListener('click', onClose);
     const body = el('div', 'win-body');
     w.append(el('div', 'win-bar', el('span', '', title), x), body);
@@ -203,7 +203,7 @@
     items = levelItems(lv);
 
     bins = items.map((it, i) => {
-      const b = el('a', 'bin', el('span', 'bin-no', pad(i + 1)), el('span', 'bin-name', it.label), meter(binPct(it)));
+      const b = el('a', 'bin', el('span', 'crate', el('span', 'bin-no', pad(i + 1)), meter(binPct(it))), el('span', 'bin-name', it.label));
       b.href = it.hash;
       b.setAttribute('aria-label', `${pad(i + 1)} ${it.label}`);
       b.addEventListener('click', (e) => { e.preventDefault(); pick(i); });
@@ -212,7 +212,6 @@
       return b;
     });
     binsEl.replaceChildren(...bins);
-    binsEl.dataset.count = items.length;
     // A tag picks its own cluster: the field's nearest-cluster rule could pick a neighbour.
     tags = items.map((it, i) => {
       const t = el('span', 'tag', it.tag);
@@ -228,7 +227,7 @@
     field = Refine.mount({
       root: floor,
       field: fieldEl,
-      bins,
+      bins: bins.map((b) => b.querySelector('.crate')),   // digits pour into the crate's top
       refined: local,
       maxCell: 66,
       warm: !reduce.matches,
@@ -293,10 +292,12 @@
   // One pour at a time; a pour that ends after the visitor went elsewhere opens nothing.
   let pouring = false;
   let navs = 0;
+  let riseFrom = null;   // the crate the next file rises out of
   function pick(i) {
     const it = items[i];
     if (!it || pouring) return;
     Sound.start();
+    const crate = bins[i].querySelector('.crate');
     if (!refined.has(it.key) && field && !reduce.matches) {
       const bin = bins[i];
       const fill = bin.querySelector('.meter-bar i');
@@ -306,20 +307,18 @@
       bin.classList.add('is-open');
       Sound.refine();
       field.refine(i, () => {
-        bin.classList.replace('is-open', 'is-full');   // the mouth shuts; the bin stays lit until the file opens
-        if (nav === navs) Sound.bin();
-        setTimeout(() => {
-          pouring = false;
-          bin.classList.remove('is-full');
-          if (nav === navs) go(it.hash);
-          else paint();
-        }, 200);   // the mouth's steps(3) close, plus one beat
+        pouring = false;
+        if (nav !== navs) { bin.classList.remove('is-open'); paint(); return; }
+        Sound.bin();
+        riseFrom = crate;   // the lid stays open: the file rises out of it
+        go(it.hash);
       }, (k, n) => {
         Sound.drop();
         fill.style.setProperty('--p', from + ((to - from) * k) / n);
       });
     } else {
       Sound.select();
+      riseFrom = crate;
       go(it.hash);
     }
   }
@@ -328,6 +327,7 @@
   function closeWin() {
     if (!openWin) return;
     if (finishTyping) finishTyping();
+    if (openWin.rise) { openWin.rise.remove(); openWin.lid.classList.remove('is-open'); }
     openWin.w.remove();
     openWin = null;
     fieldEl.classList.remove('has-win');
@@ -385,11 +385,50 @@
       typed = [...intro, ...panels[0].children];
     } else body.append(...lines);
     floor.append(w);
-    openWin = { w, back };
+    openWin = { w, back, rise: null };
     fieldEl.classList.add('has-win');
     fitWin();
-    w.focus({ preventScroll: true });
-    type(typed);
+    const open = () => { w.focus({ preventScroll: true }); type(typed); };
+    const from = riseFrom;
+    riseFrom = null;
+    if (from && from.isConnected && !reduce.matches) {
+      for (const ln of typed) ln.classList.add('pending');   // measure the window as typing starts it (phone sheets grow as they type)
+      rise(from, w, open);
+    } else open();
+  }
+
+  // The file rises out of its crate as an outline, then grows into the window in six steps.
+  function rise(crate, w, open) {
+    const bin = crate.closest('.bin');
+    w.style.visibility = 'hidden';
+    w.style.animation = 'none';   // the outline replaces the wipe
+    const o = el('div', 'rise');
+    floor.append(o);
+    openWin.rise = o;
+    openWin.lid = bin;
+    const base = o.getBoundingClientRect();   // where left: 0, top: 0 lands
+    const at = (r) => ({ left: `${r.left - base.left}px`, top: `${r.top - base.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    const c = crate.getBoundingClientRect();
+    const t = w.getBoundingClientRect();
+    const inner = { left: c.left + 4, top: c.top + 4, width: c.width - 8, height: c.height - 8 };
+    const out = { ...inner, top: inner.top - c.height * 1.4 };
+    // Open from a pour, the lid is already up; otherwise it opens first so the file never passes through it.
+    const delay = bin.classList.contains('is-open') ? 0 : 100;
+    bin.classList.add('is-open');
+    // A phone sheet docks over the crates, so the file grows straight to it instead of rising first.
+    const sheet = t.bottom > c.top;
+    const frames = sheet
+      ? [{ ...at(inner), easing: 'steps(4, end)' }, at(t)]
+      : [{ ...at(inner), easing: 'steps(2, end)' }, { ...at(out), offset: 0.36, easing: 'steps(4, end)' }, at(t)];
+    const anim = o.animate(frames, { duration: sheet ? 280 : 440, delay, fill: 'both' });
+    setTimeout(() => bin.classList.remove('is-open'), delay + (sheet ? 120 : 160));   // the lid shuts behind the file
+    anim.onfinish = () => {
+      o.remove();
+      if (!openWin || openWin.w !== w) return;
+      openWin.rise = null;
+      w.style.visibility = '';
+      open();
+    };
   }
 
   function openSection(view) {
@@ -429,6 +468,8 @@
       document.title = view ? `${view.dataset.label} · ${NAME}` : `${NAME} · Personnel File`;
     }
     if (!openWin) floor.focus({ preventScroll: true });
+    if (riseFrom) riseFrom.closest('.bin').classList.remove('is-open');   // a drill-down opens no file
+    riseFrom = null;
   }
   addEventListener('hashchange', route);
 
