@@ -4,6 +4,7 @@
   let ctx = null;
   let hum = null;
   let lastDrop = 0;
+  let calm = false;   // the floor is fully refined: the office air stays off
   let on = localStorage.getItem('hum') !== 'off';
 
   function audio() {
@@ -18,7 +19,7 @@
 
   // Office air: low brown noise plus the faint 120 Hz buzz of fluorescent tubes.
   function startHum() {
-    if (hum || !on) return;
+    if (hum || !on || calm) return;
     const c = audio();
     if (!c) return;
     const len = c.sampleRate * 4;
@@ -53,13 +54,13 @@
     hum = { out, sources: [noise, ...tubes] };
   }
 
-  function stopHum() {
+  function stopHum(fade = 0.12) {
     if (!hum) return;
     const h = hum;
     hum = null;
     h.out.gain.cancelScheduledValues(ctx.currentTime);
-    h.out.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
-    setTimeout(() => h.sources.forEach((s) => s.stop()), 700);
+    h.out.gain.setTargetAtTime(0, ctx.currentTime, fade);
+    setTimeout(() => h.sources.forEach((s) => s.stop()), fade * 6000);
   }
 
   function burst(dur, freq, gain) {
@@ -116,5 +117,7 @@
     },
     // The bin takes the last digit and closes.
     bin() { tone(150, 0.2, 0.12); burst(0.05, 500, 0.08); },
+    // Everything is refined: the hum fades out over a few seconds and stays off. Clicks still sound.
+    quiet() { calm = true; stopHum(0.8); },
   };
 })();
